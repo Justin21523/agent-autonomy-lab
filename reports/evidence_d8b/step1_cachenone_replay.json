@@ -1,0 +1,57 @@
+{
+ "graph": "reports/evidence_d8a_verify/h3/h3_c78_reference_graph.json",
+ "journal_since": "2026-12-18 21:36:39",
+ "runs": [
+  {
+   "tag": "cold",
+   "prompt_id": "d31e1d71-6afa-4945-99ea-d22e36437906",
+   "seed": 7169096508041528945,
+   "status": "success",
+   "exec_s": 95.37,
+   "wall_s": 96.15,
+   "outputs": [
+    "cold_00003_.mp4"
+   ],
+   "error": null
+  },
+  {
+   "tag": "warm1",
+   "prompt_id": "0e3a333e-d6c2-4c62-b8e0-1d1f0e322531",
+   "seed": 6845129386501298213,
+   "status": "success",
+   "exec_s": 92.58,
+   "wall_s": 94.14,
+   "outputs": [
+    "warm1_00003_.mp4"
+   ],
+   "error": null
+  },
+  {
+   "tag": "warm2",
+   "prompt_id": "424c241f-1056-4c3a-823b-d7233feb695f",
+   "seed": 2385548299890098711,
+   "status": "success",
+   "exec_s": 92.68,
+   "wall_s": 94.14,
+   "outputs": [
+    "warm2_00003_.mp4"
+   ],
+   "error": null
+  },
+  {
+   "tag": "warm3",
+   "prompt_id": "055a03db-3db9-49b5-801f-473dab9bda68",
+   "seed": 7693705451754258838,
+   "status": "success",
+   "exec_s": 92.62,
+   "wall_s": 94.13,
+   "outputs": [
+    "warm3_00003_.mp4"
+   ],
+   "error": null
+  }
+ ],
+ "ready_after_restart_s": 5.0,
+ "comfy_log_hits": [],
+ "kernel_hits": []
+}

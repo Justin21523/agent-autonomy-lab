@@ -1,0 +1,11 @@
+# M18-D8b 8b-2 (2026-12-18): AI memory pool. Members: ai-llm-* (R9700 LLM), ai-comfyui, ai-llm-sidecar, mcp-gateway
+# (gateway spawns Blender/3d-factory children). Desktop (KDE, Brave, Konsole, opencode-server) stays in app.slice.
+# Rollback: agent-autonomy-lab/scripts/rollback_d8b.sh
+[Unit]
+Description=AI workload pool (54G cap; LLM/ComfyUI/MCP gateway)
+
+[Slice]
+MemoryAccounting=yes
+MemoryMax=54G
+MemoryHigh=50G
+MemoryLow=14G

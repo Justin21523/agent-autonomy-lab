@@ -1,0 +1,2 @@
+{"http": 200, "wall_s": 35.69, "prompt_tokens": 95, "completion_tokens": 1536, "predicted_per_second": 46.8, "prompt_per_second": 33.2, "predicted_n": 1536, "prompt_n": 95, "wall_tok_s": 43.03, "finish_reason": "length"}
+{"http": 200, "wall_s": 31.65, "prompt_tokens": 95, "completion_tokens": 1536, "predicted_per_second": 48.6, "prompt_per_second": 99.2, "predicted_n": 1536, "prompt_n": 7, "wall_tok_s": 48.53, "finish_reason": "length"}

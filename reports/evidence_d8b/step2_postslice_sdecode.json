@@ -1,0 +1,51 @@
+{
+ "ts": "2026-12-18 21:47:28",
+ "port": 8080,
+ "max_tokens": 1536,
+ "temperature": 0,
+ "enable_thinking": false,
+ "runs": [
+  {
+   "http": 200,
+   "wall_s": 32.93,
+   "prompt_tokens": 95,
+   "completion_tokens": 1536,
+   "predicted_per_second": 49.5,
+   "prompt_per_second": 51.1,
+   "predicted_n": 1536,
+   "prompt_n": 95,
+   "wall_tok_s": 46.65,
+   "finish_reason": "length",
+   "run": 1
+  },
+  {
+   "http": 200,
+   "wall_s": 31.14,
+   "prompt_tokens": 95,
+   "completion_tokens": 1536,
+   "predicted_per_second": 49.4,
+   "prompt_per_second": 99.4,
+   "predicted_n": 1536,
+   "prompt_n": 7,
+   "wall_tok_s": 49.32,
+   "finish_reason": "length",
+   "run": 2
+  },
+  {
+   "http": 200,
+   "wall_s": 31.13,
+   "prompt_tokens": 95,
+   "completion_tokens": 1536,
+   "predicted_per_second": 49.5,
+   "prompt_per_second": 95.2,
+   "predicted_n": 1536,
+   "prompt_n": 7,
+   "wall_tok_s": 49.34,
+   "finish_reason": "length",
+   "run": 3
+  }
+ ],
+ "median_predicted_per_second": 49.5,
+ "median_wall_tok_s": 49.32,
+ "all_ge_1024_tokens": true
+}

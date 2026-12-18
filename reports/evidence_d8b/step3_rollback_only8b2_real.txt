@@ -1,0 +1,30 @@
++ rm -f /home/justin/.config/systemd/user/ai.slice
++ rm -f /home/justin/.config/systemd/user/ai-llm-iq3s.service.d/zz-d8b-slice.conf
++ rm -f /home/justin/.config/systemd/user/ai-llm-iq3s-max.service.d/zz-d8b-slice.conf
++ rm -f /home/justin/.config/systemd/user/ai-llm-q6.service.d/zz-d8b-slice.conf
++ rm -f /home/justin/.config/systemd/user/ai-llm-fast.service.d/zz-d8b-slice.conf
++ rm -f /home/justin/.config/systemd/user/ai-llm-fast-mx.service.d/zz-d8b-slice.conf
++ rm -f /home/justin/.config/systemd/user/ai-llm-cydonia.service.d/zz-d8b-slice.conf
++ rm -f /home/justin/.config/systemd/user/ai-comfyui.service.d/zz-d8b-slice.conf
++ rm -f /home/justin/.config/systemd/user/ai-llm-sidecar.service.d/zz-d8b-slice.conf
++ rm -f /home/justin/.config/systemd/user/mcp-gateway.service.d/zz-d8b-slice.conf
++ rmdir --ignore-fail-on-non-empty /home/justin/.config/systemd/user/mcp-gateway.service.d
++ sudo -n /usr/local/sbin/asudo rm -f /etc/systemd/system/user.slice.d/zz-d8b-memorylow.conf
++ sudo -n /usr/local/sbin/asudo rmdir --ignore-fail-on-non-empty /etc/systemd/system/user.slice.d
++ sudo -n /usr/local/sbin/asudo rm -f /etc/systemd/system/user-1000.slice.d/zz-d8b-memorylow.conf
++ sudo -n /usr/local/sbin/asudo rmdir --ignore-fail-on-non-empty /etc/systemd/system/user-1000.slice.d
++ sudo -n /usr/local/sbin/asudo rm -f /etc/systemd/system/user@1000.service.d/zz-d8b-memorylow.conf
++ sudo -n /usr/local/sbin/asudo rmdir --ignore-fail-on-non-empty /etc/systemd/system/user@1000.service.d
++ sudo -n /usr/local/sbin/asudo systemctl daemon-reload
++ systemctl --user daemon-reload
++ systemctl --user restart ai-llm-iq3s
++ systemctl --user restart ai-llm-sidecar
++ systemctl --user restart mcp-gateway
++ systemctl --user restart ai-comfyui
+ai-llm-iq3s: active (slice=app.slice)
+ai-llm-sidecar: active (slice=app.slice)
+mcp-gateway: active (slice=app.slice)
+ai-comfyui: active (slice=app.slice)
+user.slice MemoryLow=0
+user-1000.slice MemoryLow=0
+user@1000.service MemoryLow=0

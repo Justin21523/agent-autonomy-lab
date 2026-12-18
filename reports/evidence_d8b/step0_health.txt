@@ -1,0 +1,89 @@
+西元2026年12月18日 (星期五) 21時36分25秒 CST
+cgroup2 on /sys/fs/cgroup type cgroup2 (rw,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot,memory_hugetlb_accounting)
+cpu memory pids
+Dry Run: no
+Swap Used Limit: 90.00%
+Default Memory Pressure Limit: 60.00%
+Default Memory Pressure Duration: 20s
+System Context:
+	Memory: Used: 24.1G, Total: 61.9G
+	Swap: Used: 6.9G, Total: 15.9G
+Swap Monitored CGroups:
+Memory Pressure Monitored CGroups:
+	Path: /user.slice/user-1000.slice/user@1000.service/app.slice/app-org.kde.konsole-6516.scope
+		Memory Pressure Limit: 60.00%
+		Memory Pressure Duration: 20s
+		Pressure: Avg10: 0.00, Avg60: 0.00, Avg300: 0.00, Total: 0
+		Current Memory Usage: 24.6M
+		Memory Min: 0B
+		Memory Low: 0B
+		Pgscan: 35894
+		Last Pgscan: 35894
+● systemd-oomd.service - Userspace Out-Of-Memory (OOM) Killer
+     Loaded: loaded (/usr/lib/systemd/system/systemd-oomd.service; enabled; preset: enabled)
+     Active: active (running) since Fri 2026-12-18 20:04:37 CST; 1h 31min ago
+ Invocation: 97796292c9f24706b21dff22105c18df
+TriggeredBy: ● systemd-oomd.socket
+       Docs: man:systemd-oomd.service(8)
+             man:org.freedesktop.oom1(5)
+   Main PID: 860 (systemd-oomd)
+     Status: "Processing requests..."
+      Tasks: 1 (limit: 69645)
+     Memory: 1.6M (min: 64M, low: 64M, peak: 4.7M, swap: 44K, swap peak: 44K)
+        CPU: 765ms
+ManagedOOMMemoryPressure=kill
+ManagedOOMMemoryPressureLimit=2147483648
+               total        used        free      shared  buff/cache   available
+Mem:            61Gi        24Gi       1.6Gi       4.6Gi        41Gi        37Gi
+Swap:           15Gi       7.0Gi       9.0Gi
+NAME       ALGORITHM DISKSIZE  DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 zstd            8G  5.8G  1.7G    2G         [SWAP]
+49338 MiB app.slice
+110 MiB background.slice
+489 MiB session.slice
+6934 MiB ai-comfyui.service
+29456 MiB ai-llm-iq3s.service
+12 MiB ai-llm-proxy.service
+33 MiB ai-llm-sidecar.service
+4575 MiB app-brave\x2dbrowser@6c5029d40c5140a581d3b69eb10f8b61.service
+4579 MiB app-com.anthropic.Claude-12977.scope
+632 MiB app-com.anthropic.Claude@bfe792212db64e85af8d9c9b08570b4c.service
+16 MiB app-com.discordapp.Discord@0440e926423a43f8b27c319a6a88d25e.service
+535 MiB app-flatpak-com.discordapp.Discord-1003646277.scope
+16 MiB app-flatpak-com.discordapp.Discord-1702106506.scope
+5 MiB app-flatpak-com.discordapp.Discord-2782531337.scope
+0 MiB app-geoclue\x2ddemo\x2dagent@autostart.service
+17 MiB app-kup\x2ddaemon@autostart.service
+477 MiB app-org.chromium.Chromium-6524.scope
+29 MiB app-org.kde.discover.notifier@autostart.service
+208 MiB app-org.kde.dolphin@2b0d736640c54c99bf8d4a9fc95835c3.service
+16 MiB app-org.kde.konsole@20db17c353504a0b994f546d1e6cf306.service
+24 MiB app-org.kde.konsole-6516.scope
+154 MiB app-org.kde.plasma\x2dsystemmonitor@338292c0d81c4734a4cbaaad3c1b5fb9.service
+0 MiB dbus.socket
+0 MiB dconf.service
+51 MiB drive-git-sync.service
+52 MiB dsh-web.service
+3 MiB flatpak-portal.service
+8 MiB flatpak-session-helper.service
+3 MiB gcr-ssh-agent.service
+0 MiB gcr-ssh-agent.socket
+3 MiB gnome-keyring-daemon.service
+0 MiB gpg-agent.socket
+0 MiB gpg-agent-ssh.socket
+17 MiB gpu-lease.service
+14 MiB gpu-monitor-resume.service
+19 MiB gpu-safe-telemetry.service
+368 MiB hermes-gateway.service
+20 MiB mcp-gateway.service
+0 MiB mpris-proxy.service
+8 MiB obex.service
+22 MiB onedrive.service
+86 MiB opencode-server.service
+11 MiB r9700-sensor-watchdog.service
+20 MiB snap.snapd-desktop-integration.snapd-desktop-integration.service
+1 MiB ssh-agent.service
+0 MiB ssh-agent.socket
+16 MiB tool-factory-bot.service
+14 MiB workstation-agent.service
+13 MiB xdg-desktop-portal-gtk.service

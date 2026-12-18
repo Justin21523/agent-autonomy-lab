@@ -1,0 +1,12 @@
+{
+ "input_path": "/mnt/c/ai_projects/3d-factory/artifacts/staging/witch_gnarled_birch_tree_8ad99ac6/generated_raw.glb",
+ "asset_id": "d8b_loop_33",
+ "t_submit": "2026-12-18 22:01:27",
+ "elapsed_s": 20.1,
+ "result": {
+  "job_id": "d8b_loop_33_392b0ed4",
+  "status": "FAILED",
+  "current_stage": "TIER1_QC",
+  "published_dir": null
+ }
+}

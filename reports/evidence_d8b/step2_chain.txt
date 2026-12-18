@@ -1,0 +1,45 @@
+西元2026年12月18日 (星期五) 21時43分59秒 CST
+Unit ai.slice (/user.slice/user-1000.slice/user@1000.service/ai.slice):
+├─ai-llm-iq3s.service
+│ ├─84813 /mnt/c/ai_tools/llm/strata/venv_strata/bin/python -m serve.server --e…
+│ ├─84819 /home/justin/strata_v0145_lab/build-vision-vulkan/bin/strata-vision -…
+│ └─84865 /home/justin/strata_v0145_lab/build-gfx1201/strata --serve --pack /ho…
+├─mcp-gateway.service
+│ └─84769 /mnt/c/ai_tools/mcp-gateway/venv/bin/python /mnt/c/ai_tools/mcp-gatew…
+├─ai-llm-sidecar.service
+│ └─84765 /usr/bin/python3 /mnt/c/ai_tools/ai-llm/sidecar/sidecar.py --listen-p…
+└─ai-comfyui.service
+  └─84774 /mnt/c/ai_tools/comfyui-next/venv/bin/python main.py --listen 127.0.0…
+MemoryCurrent=36401938432
+MemoryLow=15032385536
+MemoryHigh=53687091200
+MemoryMax=57982058496
+user.slice: low=15032385536 high=max max=max cur=56961191936
+user.slice/user-1000.slice: low=15032385536 high=max max=max cur=56932102144
+user.slice/user-1000.slice/user@1000.service: low=15032385536 high=max max=max cur=56918208512
+user.slice/user-1000.slice/user@1000.service/ai.slice: low=15032385536 high=53687091200 max=57982058496 cur=36401938432
+user.slice/user-1000.slice/user@1000.service/ai.slice/ai-llm-iq3s.service: low=15032385536 high=40802189312 max=50465865728 cur=35610775552
+user.slice/user-1000.slice/user@1000.service/ai.slice/ai-comfyui.service: low=0 high=42949672960 max=51539607552 cur=655495168
+iq3s pid 84813 python adj=100
+iq3s pid 84819 strata-vision adj=100
+iq3s pid 84865 strata adj=100
+/bin/bash: line 1: getfattr: command not found
+Dry Run: no
+Swap Used Limit: 90.00%
+Default Memory Pressure Limit: 60.00%
+Default Memory Pressure Duration: 20s
+System Context:
+	Memory: Used: 20G, Total: 61.9G
+	Swap: Used: 3G, Total: 15.9G
+Swap Monitored CGroups:
+Memory Pressure Monitored CGroups:
+	Path: /user.slice/user-1000.slice/user@1000.service/app.slice/app-org.kde.konsole-6516.scope
+		Memory Pressure Limit: 60.00%
+		Memory Pressure Duration: 20s
+		Pressure: Avg10: 0.00, Avg60: 0.00, Avg300: 0.00, Total: 0
+		Current Memory Usage: 23.2M
+		Memory Min: 0B
+		Memory Low: 0B
+		Pgscan: 36244
+		Last Pgscan: 36244
+{'user.oomd_avoid': b'1'}
