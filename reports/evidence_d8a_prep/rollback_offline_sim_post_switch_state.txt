@@ -1,0 +1,32 @@
+0 upgraded, 16 newly installed, 15 to remove and 0 not upgraded.
+Remv nvidia-driver-580-open [580.196.07-0ubuntu0.26.04.1]
+Remv xserver-xorg-video-nvidia-580 [580.196.07-0ubuntu0.26.04.1]
+Remv libnvidia-cfg1-580 [580.196.07-0ubuntu0.26.04.1]
+Remv libnvidia-gl-580 [580.196.07-0ubuntu0.26.04.1]
+Remv libnvidia-common-580 [580.196.07-0ubuntu0.26.04.1]
+Remv nvidia-utils-580 [580.196.07-0ubuntu0.26.04.1]
+Remv nvidia-dkms-580-open [580.196.07-0ubuntu0.26.04.1]
+Remv libnvidia-fbc1-580 [580.196.07-0ubuntu0.26.04.1]
+Remv nvidia-compute-utils-580 [580.196.07-0ubuntu0.26.04.1]
+Remv libnvidia-compute-580 [580.196.07-0ubuntu0.26.04.1] [libnvidia-decode-580:amd64 libcuinj64-12.4:amd64 nvidia-cuda-dev:amd64 libnvidia-ml-dev:amd64 ]
+Inst libnvidia-compute-595 (595.112.07-0ubuntu0.26.04.1 local-deb [amd64]) [libnvidia-decode-580:amd64 ]
+Remv nvidia-kernel-common-580 [580.196.07-0ubuntu0.26.04.1] [libnvidia-extra-580:amd64 libnvidia-encode-580:amd64 libnvidia-decode-580:amd64 ]
+Inst nvidia-kernel-common-595 (595.112.07-0ubuntu0.26.04.1 local-deb [amd64]) [libnvidia-extra-580:amd64 libnvidia-encode-580:amd64 libnvidia-decode-580:amd64 ]
+Remv libnvidia-encode-580 [580.196.07-0ubuntu0.26.04.1] [libnvidia-extra-580:amd64 libnvidia-decode-580:amd64 ]
+Remv libnvidia-decode-580 [580.196.07-0ubuntu0.26.04.1] [libnvidia-extra-580:amd64 ]
+Remv libnvidia-extra-580 [580.196.07-0ubuntu0.26.04.1]
+Remv nvidia-kernel-source-580-open [580.196.07-0ubuntu0.26.04.1]
+Inst libnvidia-cfg1-595 (595.112.07-0ubuntu0.26.04.1 local-deb [amd64])
+Inst libnvidia-common-595 (595.112.07-0ubuntu0.26.04.1 local-deb [amd64])
+Inst libnvidia-decode-595 (595.112.07-0ubuntu0.26.04.1 local-deb [amd64])
+Inst libnvidia-encode-595 (595.112.07-0ubuntu0.26.04.1 local-deb [amd64])
+Inst libnvidia-extra-595 (595.112.07-0ubuntu0.26.04.1 local-deb [amd64])
+Inst libnvidia-fbc1-595 (595.112.07-0ubuntu0.26.04.1 local-deb [amd64])
+Inst libnvidia-gl-595 (595.112.07-0ubuntu0.26.04.1 local-deb [amd64])
+Inst nvidia-compute-utils-595 (595.112.07-0ubuntu0.26.04.1 local-deb [amd64])
+Inst nvidia-kernel-source-595-open (595.112.07-0ubuntu0.26.04.1 local-deb [amd64])
+Inst nvidia-dkms-595-open (595.112.07-0ubuntu0.26.04.1 local-deb [amd64])
+Inst nvidia-utils-595 (595.112.07-0ubuntu0.26.04.1 local-deb [amd64])
+Inst xserver-xorg-video-nvidia-595 (595.112.07-0ubuntu0.26.04.1 local-deb [amd64])
+Inst nvidia-driver-595-open (595.112.07-0ubuntu0.26.04.1 local-deb [amd64])
+Inst nvidia-driver-590-open (595.112.07-0ubuntu0.26.04.1 local-deb [amd64])
