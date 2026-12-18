@@ -1,0 +1,40 @@
+....................................                                     [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_sidecar_w1_01.py::test_case1_empty_content_rescue[True]
+PASSED tests/test_sidecar_w1_01.py::test_case1_empty_content_rescue[False]
+PASSED tests/test_sidecar_w1_01.py::test_case2_think_swallows_tool_call[True-reasoning_content]
+PASSED tests/test_sidecar_w1_01.py::test_case2_think_swallows_tool_call[True-content_unclosed_think]
+PASSED tests/test_sidecar_w1_01.py::test_case2_think_swallows_tool_call[False-reasoning_content]
+PASSED tests/test_sidecar_w1_01.py::test_case2_think_swallows_tool_call[False-content_unclosed_think]
+PASSED tests/test_sidecar_w1_01.py::test_case2_unclosed_tool_block_not_executed
+PASSED tests/test_sidecar_w1_01.py::test_case3_truncated_tool_call_retry_once
+PASSED tests/test_sidecar_w1_01.py::test_case3_retry_is_bounded
+PASSED tests/test_sidecar_w1_01.py::test_case3_first_tool_chunk_has_role
+PASSED tests/test_sidecar_w1_01.py::test_case3_nonstream_truncated_tool_call
+PASSED tests/test_sidecar_w1_01.py::test_case4_resize_32px_and_two_round_window
+PASSED tests/test_sidecar_w1_01.py::test_case4_photo_becomes_jpeg_q85
+PASSED tests/test_sidecar_w1_01.py::test_case4_pixel_cap_rejects_before_decode
+PASSED tests/test_sidecar_w1_01.py::test_case4_blind_vlm_linter_alerts
+PASSED tests/test_sidecar_w1_01.py::test_case4_heal_l1_keep_latest_image
+PASSED tests/test_sidecar_w1_01.py::test_case4_heal_l2_slot_reset_without_origin
+PASSED tests/test_sidecar_w1_01.py::test_case4_circuit_breaker_no_silent_text_fallback
+PASSED tests/test_sidecar_w1_01.py::test_case4_rss_peak_with_4k_images
+PASSED tests/test_sidecar_w1_01.py::test_case5_invariant_formula[6144-16384-6144]
+PASSED tests/test_sidecar_w1_01.py::test_case5_invariant_formula[6144-4096-2048]
+PASSED tests/test_sidecar_w1_01.py::test_case5_invariant_formula[2048-2048-0]
+PASSED tests/test_sidecar_w1_01.py::test_case5_invariant_formula[1024-1000-0]
+PASSED tests/test_sidecar_w1_01.py::test_case5_invariant_formula[5000-None-5000]
+PASSED tests/test_sidecar_w1_01.py::test_case5_invariant_formula[0-8192-0]
+PASSED tests/test_sidecar_w1_01.py::test_case5_effort_map[none-0]
+PASSED tests/test_sidecar_w1_01.py::test_case5_effort_map[low-1024]
+PASSED tests/test_sidecar_w1_01.py::test_case5_effort_map[medium-2048]
+PASSED tests/test_sidecar_w1_01.py::test_case5_effort_map[xhigh-6144]
+PASSED tests/test_sidecar_w1_01.py::test_case5_phase_overrides_effort
+PASSED tests/test_sidecar_w1_01.py::test_case5_engine_formats[llama_cpp-thinking_budget_tokens]
+PASSED tests/test_sidecar_w1_01.py::test_case5_engine_formats[vllm-thinking_token_budget]
+PASSED tests/test_sidecar_w1_01.py::test_case5_engine_formats[strata-reasoning_budget_tokens]
+PASSED tests/test_sidecar_w1_01.py::test_case5_strata_via_proxy
+PASSED tests/test_sidecar_w1_01.py::test_case5_reasoning_mirror_and_schema_anchor
+PASSED tests/test_sidecar_w1_01.py::test_telemetry_fields_usage_client_session
+36 passed in 4.40s

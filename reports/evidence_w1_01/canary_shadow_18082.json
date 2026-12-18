@@ -1,0 +1,37 @@
+{
+ "text_nonstream": {
+  "status": 200,
+  "sec": 1.4,
+  "finish": "stop",
+  "content": "pong",
+  "usage": {
+   "prompt_tokens": 17,
+   "completion_tokens": 2,
+   "total_tokens": 19,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  }
+ },
+ "text_stream": {
+  "status": 200,
+  "sec": 0.1,
+  "finish": "stop",
+  "content": "pong",
+  "has_done": true
+ },
+ "image_64": {
+  "status": 200,
+  "sec": 7.3,
+  "finish": "stop",
+  "content": " Red",
+  "usage": {
+   "prompt_tokens": 35,
+   "completion_tokens": 2,
+   "total_tokens": 37,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   }
+  }
+ }
+}

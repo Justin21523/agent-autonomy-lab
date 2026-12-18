@@ -1,0 +1,14 @@
+{
+ "text": {
+  "status": 200,
+  "sec": 0.8,
+  "content": "pong",
+  "finish": "stop"
+ },
+ "image_64": {
+  "status": 200,
+  "sec": 3.0,
+  "content": "Blue",
+  "finish": "stop"
+ }
+}

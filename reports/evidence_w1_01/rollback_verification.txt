@@ -1,0 +1,13 @@
+== run rollback 2026-12-18 16:05:30
+ROLLBACK OK：服務 active、:8082 health/models、:8083 正常（失敗版另存 /mnt/c/ai_tools/ai-llm/sidecar.failed_20261218_160530）
+active
+exit=0
+ls: cannot access 'budget.py': No such file or directory
+ls: cannot access 'stream_guard.py': No such file or directory
+ls: cannot access 'vision_guard.py': No such file or directory
+{"ok": true, "engine": "iq3s", "default_model": "llm-local/iq3s", "upstream": 8080, "started": 1797581130.5603764, "requests": 3, "chat": 0, "fixed": 0, "errors": 0}
+MemoryHigh=infinity
+MemoryMax=268435456
+ls: cannot access '/home/justin/.config/systemd/user/ai-llm-sidecar.service.d': No such file or directory
+files identical to snapshot
+re-deployed after rollback drill

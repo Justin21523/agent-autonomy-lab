@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="34" skipped="0" tests="36" time="3.705" timestamp="2026-12-18T16:00:28.703528+08:00" hostname="justin-Computer"><testcase classname="tests.test_sidecar_w1_01" name="test_case1_empty_content_rescue[True]" time="0.124"><failure message="AssertionError: client must receive the rescued answer, not an empty body&#10;assert '' == 'OK-ANSWER'&#10;  &#10;  - OK-ANSWER">tests/test_sidecar_w1_01.py:260: in test_case1_empty_content_rescue
+    assert r["content"] == "OK-ANSWER", "client must receive the rescued answer, not an empty body"
+E   AssertionError: client must receive the rescued answer, not an empty body
+E   assert '' == 'OK-ANSWER'
+E     
+E     - OK-ANSWER</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case1_empty_content_rescue[False]" time="0.112"><failure message="AssertionError: client must receive the rescued answer, not an empty body&#10;assert '' == 'OK-ANSWER'&#10;  &#10;  - OK-ANSWER">tests/test_sidecar_w1_01.py:260: in test_case1_empty_content_rescue
+    assert r["content"] == "OK-ANSWER", "client must receive the rescued answer, not an empty body"
+E   AssertionError: client must receive the rescued answer, not an empty body
+E   assert '' == 'OK-ANSWER'
+E     
+E     - OK-ANSWER</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case2_think_swallows_tool_call[True-reasoning_content]" time="0.111"><failure message="AssertionError: tool call must be rescued, got [] / content=''&#10;assert 0 == 1&#10; +  where 0 = len([])">tests/test_sidecar_w1_01.py:294: in test_case2_think_swallows_tool_call
+    assert len(r["tool_calls"]) == 1, f"tool call must be rescued, got {r['tool_calls']} / content={r['content']!r}"
+E   AssertionError: tool call must be rescued, got [] / content=''
+E   assert 0 == 1
+E    +  where 0 = len([])</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case2_think_swallows_tool_call[True-content_unclosed_think]" time="0.112" /><testcase classname="tests.test_sidecar_w1_01" name="test_case2_think_swallows_tool_call[False-reasoning_content]" time="0.112"><failure message="AssertionError: tool call must be rescued, got [] / content=''&#10;assert 0 == 1&#10; +  where 0 = len([])">tests/test_sidecar_w1_01.py:294: in test_case2_think_swallows_tool_call
+    assert len(r["tool_calls"]) == 1, f"tool call must be rescued, got {r['tool_calls']} / content={r['content']!r}"
+E   AssertionError: tool call must be rescued, got [] / content=''
+E   assert 0 == 1
+E    +  where 0 = len([])</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case2_think_swallows_tool_call[False-content_unclosed_think]" time="0.112" /><testcase classname="tests.test_sidecar_w1_01" name="test_case2_unclosed_tool_block_not_executed" time="0.001"><failure message="AssertionError: sidecar module 'stream_guard' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'stream_guard'">tests/test_sidecar_w1_01.py:39: in load
+    return __import__(name)
+E   ModuleNotFoundError: No module named 'stream_guard'
+
+During handling of the above exception, another exception occurred:
+tests/test_sidecar_w1_01.py:303: in test_case2_unclosed_tool_block_not_executed
+    sg = load("stream_guard")
+tests/test_sidecar_w1_01.py:41: in load
+    raise AssertionError(f"sidecar module '{name}' not available in {SIDECAR_DIR}: {ex}")
+E   AssertionError: sidecar module 'stream_guard' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'stream_guard'</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case3_truncated_tool_call_retry_once" time="0.112"><failure message="AssertionError: assert {'path': 'big...AAAABBBBBBBB'} == {'path': 'a.p...content': 'x'}&#10;  &#10;  Differing items:&#10;  {'content': 'AAAABBBBBBBB'} != {'content': 'x'}&#10;  {'path': 'big.py'} != {'path': 'a.py'}&#10;  Use -v to get more diff">tests/test_sidecar_w1_01.py:327: in test_case3_truncated_tool_call_retry_once
+    assert args == {"path": "a.py", "content": "x"}
+E   AssertionError: assert {'path': 'big...AAAABBBBBBBB'} == {'path': 'a.p...content': 'x'}
+E     
+E     Differing items:
+E     {'content': 'AAAABBBBBBBB'} != {'content': 'x'}
+E     {'path': 'big.py'} != {'path': 'a.py'}
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case3_retry_is_bounded" time="0.112"><failure message="AssertionError: at most ONE internal retry&#10;assert 1 == 2&#10; +  where 1 = len([{'path': '/v1/chat/completions', 'headers': {'host': '127.0.0.1:49241', 'accept-encoding': 'identity', 'content-type'...: 'function', 'function': {'name': 'write_file', 'description': 'w', 'parameters': {...}}}], ...}, 'case': 'c3b', ...}])&#10; +    where [{'path': '/v1/chat/completions', 'headers': {'host': '127.0.0.1:49241', 'accept-encoding': 'identity', 'content-type'...: 'function', 'function': {'name': 'write_file', 'description': 'w', 'parameters': {...}}}], ...}, 'case': 'c3b', ...}] = chat_requests()&#10; +      where chat_requests = &lt;test_sidecar_w1_01.Mock object at 0x7b6b27f20190&gt;.chat_requests">tests/test_sidecar_w1_01.py:343: in test_case3_retry_is_bounded
+    assert len(mock.chat_requests()) == 2, "at most ONE internal retry"
+E   AssertionError: at most ONE internal retry
+E   assert 1 == 2
+E    +  where 1 = len([{'path': '/v1/chat/completions', 'headers': {'host': '127.0.0.1:49241', 'accept-encoding': 'identity', 'content-type'...: 'function', 'function': {'name': 'write_file', 'description': 'w', 'parameters': {...}}}], ...}, 'case': 'c3b', ...}])
+E    +    where [{'path': '/v1/chat/completions', 'headers': {'host': '127.0.0.1:49241', 'accept-encoding': 'identity', 'content-type'...: 'function', 'function': {'name': 'write_file', 'description': 'w', 'parameters': {...}}}], ...}, 'case': 'c3b', ...}] = chat_requests()
+E    +      where chat_requests = &lt;test_sidecar_w1_01.Mock object at 0x7b6b27f20190&gt;.chat_requests</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case3_first_tool_chunk_has_role" time="0.112"><failure message="assert (None == 'assistant' or ([]))&#10; +  where None = &lt;built-in method get of dict object at 0x7b6b27bab940&gt;('role')&#10; +    where &lt;built-in method get of dict object at 0x7b6b27bab940&gt; = {'tool_calls': [{'index': 0, 'id': 'call_9', 'type': 'function', 'function': {'name': 'write_file', 'arguments': '{&quot;path&quot;:&quot;a.py&quot;,&quot;content&quot;:&quot;x&quot;}'}}]}.get">tests/test_sidecar_w1_01.py:354: in test_case3_first_tool_chunk_has_role
+    assert first_tool["choices"][0]["delta"].get("role") == "assistant" or (r["role_chunks"] and r["role_chunks"][0] &lt; r["chunks"].index(first_tool))
+E   assert (None == 'assistant' or ([]))
+E    +  where None = &lt;built-in method get of dict object at 0x7b6b27bab940&gt;('role')
+E    +    where &lt;built-in method get of dict object at 0x7b6b27bab940&gt; = {'tool_calls': [{'index': 0, 'id': 'call_9', 'type': 'function', 'function': {'name': 'write_file', 'arguments': '{"path":"a.py","content":"x"}'}}]}.get</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case3_nonstream_truncated_tool_call" time="0.111"><failure message="assert (1 == 1 and 'big.py' == 'a.py'&#10; +  where 1 = len([{'id': 'call_1', 'name': 'write_file', 'arguments': '{&quot;path&quot;:&quot;big.py&quot;,&quot;content&quot;:&quot;AAAA&quot;}'}])&#10;  &#10;  - a.py&#10;  + big.py)">tests/test_sidecar_w1_01.py:362: in test_case3_nonstream_truncated_tool_call
+    assert len(r["tool_calls"]) == 1 and json.loads(r["tool_calls"][0]["arguments"])["path"] == "a.py"
+E   assert (1 == 1 and 'big.py' == 'a.py'
+E    +  where 1 = len([{'id': 'call_1', 'name': 'write_file', 'arguments': '{"path":"big.py","content":"AAAA"}'}])
+E     
+E     - a.py
+E     + big.py)</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case4_resize_32px_and_two_round_window" time="0.247"><failure message="AssertionError: only the newest 2 rounds stay as pixels&#10;assert 3 == 2&#10; +  where 3 = len(['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAADwAAAAhwCAIAAAAf3FwlAADVlklEQVR4nOzca3iV5bng8WeRFUgIIFjBIwGUIongqSCpoP...AAAAAAAAAAKIhgAYAAAAAAAAAAAAAoiGABgAAAAAAAAAAAACiIYAGAAAAAAAAAAAAAKIhgAYAAAAAAAAAAAAAovF/AVlVT4Sor89OAAAAAElFTkSuQmCC'])">tests/test_sidecar_w1_01.py:419: in test_case4_resize_32px_and_two_round_window
+    assert len(urls) == 2, "only the newest 2 rounds stay as pixels"
+E   AssertionError: only the newest 2 rounds stay as pixels
+E   assert 3 == 2
+E    +  where 3 = len(['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAADwAAAAhwCAIAAAAf3FwlAADVlklEQVR4nOzca3iV5bng8WeRFUgIIFjBIwGUIongqSCpoP...AAAAAAAAAAKIhgAYAAAAAAAAAAAAAoiGABgAAAAAAAAAAAACiIYAGAAAAAAAAAAAAAKIhgAYAAAAAAAAAAAAAovF/AVlVT4Sor89OAAAAAElFTkSuQmCC'])</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case4_photo_becomes_jpeg_q85" time="0.396"><failure message="AssertionError: photo/3D render -&gt; JPEG&#10;assert ('PNG' == 'JPEG'&#10;  &#10;  - JPEG&#10;  + PNG)">tests/test_sidecar_w1_01.py:437: in test_case4_photo_becomes_jpeg_q85
+    assert fmt == "JPEG" and "image/jpeg" in head and size == (1408, 768), "photo/3D render -&gt; JPEG"
+E   AssertionError: photo/3D render -&gt; JPEG
+E   assert ('PNG' == 'JPEG'
+E     
+E     - JPEG
+E     + PNG)</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case4_pixel_cap_rejects_before_decode" time="0.443"><failure message="assert (200 == 413)">tests/test_sidecar_w1_01.py:445: in test_case4_pixel_cap_rejects_before_decode
+    assert r["status"] == 413 and "MP" in r["raw"].decode()
+E   assert (200 == 413)</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case4_blind_vlm_linter_alerts" time="0.113"><failure message="assert 404 == 200">tests/test_sidecar_w1_01.py:454: in test_case4_blind_vlm_linter_alerts
+    assert st == 200
+E   assert 404 == 200</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case4_heal_l1_keep_latest_image" time="0.131"><failure message="assert (400 == 200)">tests/test_sidecar_w1_01.py:470: in test_case4_heal_l1_keep_latest_image
+    assert r["status"] == 200 and r["content"] == "seen"
+E   assert (400 == 200)</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case4_heal_l2_slot_reset_without_origin" time="0.132"><failure message="assert (400 == 200)">tests/test_sidecar_w1_01.py:483: in test_case4_heal_l2_slot_reset_without_origin
+    assert r["status"] == 200 and r["content"] == "seen"
+E   assert (400 == 200)</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case4_circuit_breaker_no_silent_text_fallback" time="0.132"><failure message="assert (400 in (502, 503))">tests/test_sidecar_w1_01.py:497: in test_case4_circuit_breaker_no_silent_text_fallback
+    assert r["status"] in (502, 503) and "VLM_CIRCUIT_FAILOVER" in r["raw"].decode()
+E   assert (400 in (502, 503))</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case4_rss_peak_with_4k_images" time="0.183"><failure message="AssertionError: health must expose rss_peak_kb&#10;assert None&#10; +  where None = &lt;built-in method get of dict object at 0x7b6b145d0d40&gt;('rss_peak_kb')&#10; +    where &lt;built-in method get of dict object at 0x7b6b145d0d40&gt; = {'ok': True, 'engine': 'iq3s', 'default_model': 'llm-local/iq3s', 'upstream': 49241, ...}.get">tests/test_sidecar_w1_01.py:516: in test_case4_rss_peak_with_4k_images
+    assert h.get("rss_peak_kb"), "health must expose rss_peak_kb"
+E   AssertionError: health must expose rss_peak_kb
+E   assert None
+E    +  where None = &lt;built-in method get of dict object at 0x7b6b145d0d40&gt;('rss_peak_kb')
+E    +    where &lt;built-in method get of dict object at 0x7b6b145d0d40&gt; = {'ok': True, 'engine': 'iq3s', 'default_model': 'llm-local/iq3s', 'upstream': 49241, ...}.get</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case5_invariant_formula[6144-16384-6144]" time="0.001"><failure message="AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'">tests/test_sidecar_w1_01.py:39: in load
+    return __import__(name)
+E   ModuleNotFoundError: No module named 'budget'
+
+During handling of the above exception, another exception occurred:
+tests/test_sidecar_w1_01.py:527: in test_case5_invariant_formula
+    b = load("budget")
+tests/test_sidecar_w1_01.py:41: in load
+    raise AssertionError(f"sidecar module '{name}' not available in {SIDECAR_DIR}: {ex}")
+E   AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case5_invariant_formula[6144-4096-2048]" time="0.001"><failure message="AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'">tests/test_sidecar_w1_01.py:39: in load
+    return __import__(name)
+E   ModuleNotFoundError: No module named 'budget'
+
+During handling of the above exception, another exception occurred:
+tests/test_sidecar_w1_01.py:527: in test_case5_invariant_formula
+    b = load("budget")
+tests/test_sidecar_w1_01.py:41: in load
+    raise AssertionError(f"sidecar module '{name}' not available in {SIDECAR_DIR}: {ex}")
+E   AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case5_invariant_formula[2048-2048-0]" time="0.001"><failure message="AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'">tests/test_sidecar_w1_01.py:39: in load
+    return __import__(name)
+E   ModuleNotFoundError: No module named 'budget'
+
+During handling of the above exception, another exception occurred:
+tests/test_sidecar_w1_01.py:527: in test_case5_invariant_formula
+    b = load("budget")
+tests/test_sidecar_w1_01.py:41: in load
+    raise AssertionError(f"sidecar module '{name}' not available in {SIDECAR_DIR}: {ex}")
+E   AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case5_invariant_formula[1024-1000-0]" time="0.001"><failure message="AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'">tests/test_sidecar_w1_01.py:39: in load
+    return __import__(name)
+E   ModuleNotFoundError: No module named 'budget'
+
+During handling of the above exception, another exception occurred:
+tests/test_sidecar_w1_01.py:527: in test_case5_invariant_formula
+    b = load("budget")
+tests/test_sidecar_w1_01.py:41: in load
+    raise AssertionError(f"sidecar module '{name}' not available in {SIDECAR_DIR}: {ex}")
+E   AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case5_invariant_formula[5000-None-5000]" time="0.001"><failure message="AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'">tests/test_sidecar_w1_01.py:39: in load
+    return __import__(name)
+E   ModuleNotFoundError: No module named 'budget'
+
+During handling of the above exception, another exception occurred:
+tests/test_sidecar_w1_01.py:527: in test_case5_invariant_formula
+    b = load("budget")
+tests/test_sidecar_w1_01.py:41: in load
+    raise AssertionError(f"sidecar module '{name}' not available in {SIDECAR_DIR}: {ex}")
+E   AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case5_invariant_formula[0-8192-0]" time="0.001"><failure message="AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'">tests/test_sidecar_w1_01.py:39: in load
+    return __import__(name)
+E   ModuleNotFoundError: No module named 'budget'
+
+During handling of the above exception, another exception occurred:
+tests/test_sidecar_w1_01.py:527: in test_case5_invariant_formula
+    b = load("budget")
+tests/test_sidecar_w1_01.py:41: in load
+    raise AssertionError(f"sidecar module '{name}' not available in {SIDECAR_DIR}: {ex}")
+E   AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case5_effort_map[none-0]" time="0.001"><failure message="AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'">tests/test_sidecar_w1_01.py:39: in load
+    return __import__(name)
+E   ModuleNotFoundError: No module named 'budget'
+
+During handling of the above exception, another exception occurred:
+tests/test_sidecar_w1_01.py:533: in test_case5_effort_map
+    b = load("budget")
+tests/test_sidecar_w1_01.py:41: in load
+    raise AssertionError(f"sidecar module '{name}' not available in {SIDECAR_DIR}: {ex}")
+E   AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case5_effort_map[low-1024]" time="0.001"><failure message="AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'">tests/test_sidecar_w1_01.py:39: in load
+    return __import__(name)
+E   ModuleNotFoundError: No module named 'budget'
+
+During handling of the above exception, another exception occurred:
+tests/test_sidecar_w1_01.py:533: in test_case5_effort_map
+    b = load("budget")
+tests/test_sidecar_w1_01.py:41: in load
+    raise AssertionError(f"sidecar module '{name}' not available in {SIDECAR_DIR}: {ex}")
+E   AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case5_effort_map[medium-2048]" time="0.001"><failure message="AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'">tests/test_sidecar_w1_01.py:39: in load
+    return __import__(name)
+E   ModuleNotFoundError: No module named 'budget'
+
+During handling of the above exception, another exception occurred:
+tests/test_sidecar_w1_01.py:533: in test_case5_effort_map
+    b = load("budget")
+tests/test_sidecar_w1_01.py:41: in load
+    raise AssertionError(f"sidecar module '{name}' not available in {SIDECAR_DIR}: {ex}")
+E   AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case5_effort_map[xhigh-6144]" time="0.001"><failure message="AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'">tests/test_sidecar_w1_01.py:39: in load
+    return __import__(name)
+E   ModuleNotFoundError: No module named 'budget'
+
+During handling of the above exception, another exception occurred:
+tests/test_sidecar_w1_01.py:533: in test_case5_effort_map
+    b = load("budget")
+tests/test_sidecar_w1_01.py:41: in load
+    raise AssertionError(f"sidecar module '{name}' not available in {SIDECAR_DIR}: {ex}")
+E   AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case5_phase_overrides_effort" time="0.001"><failure message="AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'">tests/test_sidecar_w1_01.py:39: in load
+    return __import__(name)
+E   ModuleNotFoundError: No module named 'budget'
+
+During handling of the above exception, another exception occurred:
+tests/test_sidecar_w1_01.py:539: in test_case5_phase_overrides_effort
+    b = load("budget")
+tests/test_sidecar_w1_01.py:41: in load
+    raise AssertionError(f"sidecar module '{name}' not available in {SIDECAR_DIR}: {ex}")
+E   AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case5_engine_formats[llama_cpp-thinking_budget_tokens]" time="0.001"><failure message="AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'">tests/test_sidecar_w1_01.py:39: in load
+    return __import__(name)
+E   ModuleNotFoundError: No module named 'budget'
+
+During handling of the above exception, another exception occurred:
+tests/test_sidecar_w1_01.py:545: in test_case5_engine_formats
+    b = load("budget")
+tests/test_sidecar_w1_01.py:41: in load
+    raise AssertionError(f"sidecar module '{name}' not available in {SIDECAR_DIR}: {ex}")
+E   AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case5_engine_formats[vllm-thinking_token_budget]" time="0.001"><failure message="AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'">tests/test_sidecar_w1_01.py:39: in load
+    return __import__(name)
+E   ModuleNotFoundError: No module named 'budget'
+
+During handling of the above exception, another exception occurred:
+tests/test_sidecar_w1_01.py:545: in test_case5_engine_formats
+    b = load("budget")
+tests/test_sidecar_w1_01.py:41: in load
+    raise AssertionError(f"sidecar module '{name}' not available in {SIDECAR_DIR}: {ex}")
+E   AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case5_engine_formats[strata-reasoning_budget_tokens]" time="0.001"><failure message="AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'">tests/test_sidecar_w1_01.py:39: in load
+    return __import__(name)
+E   ModuleNotFoundError: No module named 'budget'
+
+During handling of the above exception, another exception occurred:
+tests/test_sidecar_w1_01.py:545: in test_case5_engine_formats
+    b = load("budget")
+tests/test_sidecar_w1_01.py:41: in load
+    raise AssertionError(f"sidecar module '{name}' not available in {SIDECAR_DIR}: {ex}")
+E   AssertionError: sidecar module 'budget' not available in /mnt/c/ai_tools/ai-llm/sidecar.bak_m18_w1_01: No module named 'budget'</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case5_strata_via_proxy" time="0.112"><failure message="KeyError: 'reasoning_budget_tokens'">tests/test_sidecar_w1_01.py:561: in test_case5_strata_via_proxy
+    assert j["reasoning_budget_tokens"] == 2048 and j["reasoning_effort"] == "xhigh"        # 6144 clamped to 4096-2048
+E   KeyError: 'reasoning_budget_tokens'</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_case5_reasoning_mirror_and_schema_anchor" time="0.112"><failure message="AssertionError: assert '[a-z_./]+\\.py' == '^(?:[a-z_./]+\\.py)$'&#10;  &#10;  - ^(?:[a-z_./]+\.py)$&#10;  ? ----             --&#10;  + [a-z_./]+\.py">tests/test_sidecar_w1_01.py:580: in test_case5_reasoning_mirror_and_schema_anchor
+    assert pat == "^(?:[a-z_./]+\\.py)$"
+E   AssertionError: assert '[a-z_./]+\\.py' == '^(?:[a-z_./]+\\.py)$'
+E     
+E     - ^(?:[a-z_./]+\.py)$
+E     ? ----             --
+E     + [a-z_./]+\.py</failure></testcase><testcase classname="tests.test_sidecar_w1_01" name="test_telemetry_fields_usage_client_session" time="0.113"><failure message="AssertionError: assert None is True&#10; +  where None = &lt;built-in method get of dict object at 0x7b6b16f5f080&gt;('include_usage')&#10; +    where &lt;built-in method get of dict object at 0x7b6b16f5f080&gt; = {}.get&#10; +      where {} = &lt;built-in method get of dict object at 0x7b6b16f5f640&gt;('stream_options', {})&#10; +        where &lt;built-in method get of dict object at 0x7b6b16f5f640&gt; = {'model': 'qwen-local', 'messages': [{'role': 'system', 'content': 'sys'}, {'role': 'user', 'content': 'hello'}], 'stream': True, 'reasoning_effort': 'medium'}.get">tests/test_sidecar_w1_01.py:589: in test_telemetry_fields_usage_client_session
+    assert mock.chat_requests()[-1]["json"].get("stream_options", {}).get("include_usage") is True
+E   AssertionError: assert None is True
+E    +  where None = &lt;built-in method get of dict object at 0x7b6b16f5f080&gt;('include_usage')
+E    +    where &lt;built-in method get of dict object at 0x7b6b16f5f080&gt; = {}.get
+E    +      where {} = &lt;built-in method get of dict object at 0x7b6b16f5f640&gt;('stream_options', {})
+E    +        where &lt;built-in method get of dict object at 0x7b6b16f5f640&gt; = {'model': 'qwen-local', 'messages': [{'role': 'system', 'content': 'sys'}, {'role': 'user', 'content': 'hello'}], 'stream': True, 'reasoning_effort': 'medium'}.get</failure></testcase></testsuite></testsuites>
