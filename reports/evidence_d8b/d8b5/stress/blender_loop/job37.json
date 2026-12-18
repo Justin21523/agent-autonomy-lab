@@ -1,0 +1,12 @@
+{
+ "input_path": "/mnt/c/ai_projects/3d-factory/artifacts/published/prop/steam_brass_pine_topiary/generated_raw.glb",
+ "asset_id": "d8b5_loop_37",
+ "t_submit": "2026-12-19 01:27:31",
+ "elapsed_s": 12.5,
+ "result": {
+  "job_id": "d8b5_loop_37_02d63e6d",
+  "status": "PUBLISHED",
+  "current_stage": "TIER2_VLM",
+  "published_dir": "/mnt/c/ai_projects/agent_work/d8b_blender_artifacts/published/prop/d8b5_loop_37"
+ }
+}

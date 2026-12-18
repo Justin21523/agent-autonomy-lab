@@ -1,0 +1,8 @@
+before {"cur_gib": 27.75, "psi": "some avg10=0.00 avg60=0.00 avg300=0.03 total=181470118", "low_ev": "low 3734089"}
+warm 32768 {"http": 200, "prompt_tokens": 36205, "predicted_per_second": 47.9, "wall_s": 46.24} {"cur_gib": 28.01, "psi": "some avg10=1.18 avg60=4.09 avg300=1.40 total=186113679", "low_ev": "low 3734089"}
+warm 49152 {"http": 200, "prompt_tokens": 53318, "predicted_per_second": 50.2, "wall_s": 62.41} {"cur_gib": 28.13, "psi": "some avg10=0.00 avg60=1.40 avg300=1.12 total=186113679", "low_ev": "low 3734089"}
+warm 40960 {"http": 200, "prompt_tokens": 44379, "predicted_per_second": 50.3, "wall_s": 48.81} {"cur_gib": 28.02, "psi": "some avg10=0.00 avg60=0.62 avg300=0.94 total=186113679", "low_ev": "low 3734089"}
+warm 65536 {"http": 200, "prompt_tokens": 73949, "predicted_per_second": 50.3, "wall_s": 78.09} {"cur_gib": 28.24, "psi": "some avg10=0.00 avg60=0.16 avg300=0.71 total=186113679", "low_ev": "low 3734089"}
+warm 49152 {"http": 200, "prompt_tokens": 54264, "predicted_per_second": 50.7, "wall_s": 60.76} {"cur_gib": 28.13, "psi": "some avg10=0.00 avg60=0.05 avg300=0.57 total=186113679", "low_ev": "low 3734089"}
+short 50.4 {"cur_gib": 27.8, "psi": "some avg10=0.00 avg60=0.02 avg300=0.50 total=186115599", "low_ev": "low 3734089"}
+START_POINT {"cur_gib": 27.8, "psi": "some avg10=0.00 avg60=0.02 avg300=0.48 total=186115599", "low_ev": "low 3734089"}

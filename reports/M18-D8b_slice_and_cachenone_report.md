@@ -6,6 +6,8 @@
 - 狀態標記：8b-1 **verified（PASS）**；8b-2 設定與保護鏈 **verified**；30 分鐘併發壓測 **安全類門檻 PASS、iq3s 解碼門檻 FAIL（44.3 \< 45.27）**  
 - 因為「8b-1 與 8b-2 全數達標」這個條件沒有成立，**沒有更新** `workstation_ops/docs/CURRENT_STATE.md`（見 §8）  
 - **追加 8b-3（`CPUWeight`，§11）**：安全類門檻 PASS，iq3s 門檻仍然 **FAIL（42.7 \< 45.27）**，CURRENT\_STATE 仍然不更新
+- **追加 8b-4（`MemoryLow` 14G→32G＋固定暖機，§12）**：併發短探針 **46.0 ≥ 45.27 PASS**；但 iq3s 常駐 ≥32 GiB、PSI≈0、無併發高上下文 ≥50 三項 **FAIL**，CURRENT_STATE 仍然不更新
+- **追加 8b-5（保留 `--cache-none`＋ComfyUI `MemoryHigh=9G`，§13）**：iq3s 卡頓 −86%、併發短探針 **47.7**（有 Blender 47.6）；代價是 H3 +6.9%，桌面與 zram 指標沒有改善。依指示**暫不更新** CURRENT_STATE，等定案
 
 ## 0\. 總表
 
@@ -484,3 +486,131 @@
 - 8b-1（`--cache-none`）、8b-2（ai.slice）、8b-3（CPUWeight）、8b-4（MemoryLow 32G）**全部都還套用在實機上**。  
 - 32G 保護的副作用：桌面的 page cache 和匿名記憶體會優先被回收或換進 zram（SwapFree 最低 3.1 GiB）。如果覺得桌面變慢，可以執行 `scripts/rollback_d8b.sh` 全部回滾，或只把 5 份 conf 改回 `MemoryLow=14G`（再做 `daemon-reload`，不用重啟服務）。  
 - `CURRENT_STATE.md` 沒有更新。
+---
+
+## 13. 附錄：M18-D8b-5（單一變因：保留 `--cache-none`＋ComfyUI `MemoryHigh=9G`）
+
+- 日期：2026-12-19 00:20–01:50 CST
+- 證據：`reports/evidence_d8b/d8b5/`（`comfy_anon_probe.txt`、`comfy_anon_series.json`、`warmup.txt`、`stress/`、`stats.txt`、`swap_by_unit.txt`、`rollback_dryrun.txt`）
+- 依使用者指示，本輪結束**不更新 CURRENT_STATE.md**，等雙架構師看完 8b-4 vs 8b-5 一次定案。
+
+### 13.0 先說明：中途撤回的 8b-5a（只當參考）
+
+這一輪原本的變因是「拿掉 `--cache-none`」（8b-5a）。壓測跑到一半時，使用者改成本節的變因。8b-5a 當時只剩幾分鐘，所以讓它跑完，資料保存在 `evidence_d8b/d8b5a_no_cachenone_reference/`，**只當參考，不作為任何判定依據**。重點數字如下：
+
+- 短探針中位數 **39.85**（有 Blender 40.8）
+- iq3s 卡頓累計 **99.5 s**、`low` 突破增加 509 萬次
+- H3 19/19 success，中位數 93.44 s
+- 0 oom_kill／oomd／Xid
+
+也就是說，**拿掉 `--cache-none` 沒有改善 iq3s，反而更差**。跑完後已把 `zz-d8b-cachenone.conf` 放回原位，並確認 ComfyUI 的 cmdline 有帶 `--cache-none`。
+
+### 13.1 定值：實測 ComfyUI anon 峰值
+
+`--cache-none` 放回後，跑 2 段 H3（93.58 s／92.61 s，都 success），每秒取樣 `ai-comfyui.service/memory.stat`：
+
+| 項目 | 峰值 |
+| :-- | :-- |
+| `memory.current` | 15.01 GiB |
+| **anon** | **4.75 GiB** |
+| file（page cache） | 10.17 GiB |
+| shmem／file_mapped／kernel | 0.20／0.48／0.10 GiB |
+
+`MemoryHigh` = anon 峰值＋4G = 4.75＋4 ≈ **9G**。**這比預期的「16G 左右」低很多**：ComfyUI 帳上大多是權重的 page cache，anon 只有不到 5 GiB。我照公式定為 9G。8b-4 壓測時 ComfyUI 的 `memory.current` 峰值 16.5 GiB，其中大部分也是 file。
+
+### 13.2 變因與生效確認
+
+- 只在 `ai-comfyui.service.d/zz-d8b-slice.conf` 追加 `MemoryHigh=9G`。`zz-` 前綴排序在 `memguard.conf`（40G）之後，所以會覆蓋它。
+- `zz-d8b-cachenone.conf`、8b-2／8b-3／8b-4 的其他設定都沒動：iq3s `memory.low`=34359738368、iq3s `cpu.weight`=1000、gateway 50、ai.slice `memory.max`=54G。
+- `daemon-reload` 後，`ai-comfyui.service/memory.high` = **9663676416**，服務沒有重啟。ComfyUI 從 13.4 GiB 被回收到 8 GiB，期間 `high` 事件 856 次。
+- 回滾腳本 dry-run 仍然列出 14 個 `rm -f`。`MemoryHigh=9G` 寫在 `zz-d8b-slice.conf` 裡，回滾時會一起被移除。
+
+### 13.3 固定暖機起點（和 8b-4 同一程序：5 次長文＋1 次短探針）
+
+起點：iq3s `memory.current` **27.75 GiB**、memory PSI some avg10 **0.00**，閒置短探針 **51.3 tok/s**。暖機期間 5 次長文 decode 是 50.2–51.2。和 8b-4 的起點（28.06 GiB、PSI 0）相當。
+
+### 13.4 30 分鐘併發壓測結果
+
+時間：01:14:22–01:45:02（30.68 分鐘），183 筆採樣。Blender 91 件（30 件 PUBLISHED，其餘都是輸入網格沒過 Tier-1 QC）。ComfyUI 輸出 36 個檔、Blender 隔離產物都已刪除。
+
+| 指標 | 8b-4 | 8b-5a（參考） | **8b-5（MemoryHigh=9G）** | 判讀 |
+| :-- | :-- | :-- | :-- | :-- |
+| **iq3s 記憶體卡頓累計** | 81.44 s | 99.48 s | **11.57 s（−86%）** | ✅ 明顯下降 |
+| iq3s PSI ≥ 5 的採樣數 | 44／189 | 57／183 | **6／183**（都在開始後 10 分鐘內） | ✅ |
+| iq3s PSI some avg10 最高 | 36.28 | 27.89 | 28.08（只在開始後 0–5 分鐘；10 分鐘後最高 1.3） | |
+| iq3s `low` 被突破次數（增量） | 3,378,915 | 5,094,431 | **278,402（−92%）** | ✅ |
+| iq3s `high` 事件（memguard 38G） | 0 | 0 | **0** | 記錄 |
+| iq3s 常駐（最低／中位數／最高） | 25.92／27.84／28.28 | 23.91／27.66／28.22 | **27.53／27.69／28.13**（波動最小） | |
+| **iq3s 短探針中位數** | 46.0 | 39.85 | **47.7**（n=19，47.1–49.5） | ✅ ≥ 45.27 |
+| └ 有 Blender | 45.3（n=12） | 40.8 | **47.6**（n=14） | ✅ |
+| └ 沒有 Blender | 47.0（n=5） | 34.6 | **48.8**（n=5） | ✅ |
+| 短探針 wall tok/s 中位數 | 43.29 | 37.63 | **44.99** | |
+| 32K–64K 長文 | 17/17 × 200，中位數 47.1（最低 16.1） | 16/16 × 200，中位數 47.0 | **18/18 × 200，中位數 48.95（43.1–50.1）** | ✅ |
+| 長文 prefill 中位數 | 837 tok/s | 828 | **890** | |
+| **H3** | 20/20，中位數 93.17 s（88.82–100.45） | 19/19，93.44 | **18/18，中位數 99.56 s（95.20–112.57）** | ⚠ 全 success，但 +6.39 s（+6.9%） |
+| Blender 單件中位數 | 17.3 s | 18.75 | **15.5 s** | 比較快 |
+| ComfyUI `memory.current` 峰值 | 16.51 GiB | 16.11 | **9.00 GiB**（被鎖在 high） | |
+| ComfyUI `high` 事件（增量） | 0 | 0 | **535,598** | 回收確實鎖在 ComfyUI 內部 |
+| ComfyUI 記憶體卡頓累計 | 5.77 s | 9.38 | **29.61 s** | 代價轉移到 ComfyUI |
+| ai.slice 峰值 | 43.54 GiB | 44.02 | **40.07 GiB** | |
+| `oom_kill`／oomd／kernel OOM／Xid | 0 | 0 | **0／0／0／0** | ✅ |
+| 桌面 app.slice（最低／中位數／最高） | 2.81／3.87／6.16 GiB | 2.43／3.83／8.10 | **4.51／5.08／5.96 GiB** | ❌ 沒回到 ≥ 10 GiB |
+| app.slice 被換出的 swap（開始→最高→結束） | 2.86→6.54→4.80 GiB | 2.84→6.45→4.60 | **4.31→4.49→4.22 GiB**（壓測中沒再被換出） | ✅ 桌面沒被進一步擠壓 |
+| ComfyUI 被換出的 swap（開始→最高→結束） | 4.67→4.81→2.84 | 0→4.08→3.94 | **1.38→4.59→2.50 GiB** | ComfyUI 自己的 anon 換進 zram |
+| zram data（最高） | 7.0 G／8G | 7.0 G | **7.4 G／8G** | ❌ 仍然接近滿 |
+| SwapFree（最低／結束） | 3.12／6.05 GiB | 4.08／4.91 | **4.79／7.18 GiB** | 部分改善 |
+| `pswpin`／`pswpout`（30 分鐘增量，4 KiB pages） | 沒有記錄（8b-5 才新增） | 3.48M／5.35M（13.3／20.4 GiB） | **4.10M／6.46M（15.6／24.6 GiB）** | ⚠ 換頁量大，見 §13.6 |
+| `pgmajfault`／`workingset_refault_file` | 沒有記錄 | 4.38M／163M | **1.91M／329M** | |
+| 系統 PSI some／full 最高 | 10.45／6.81 | 16.49／10.46 | **8.18／7.66** | |
+| plasmashell 存活／Brave 最少程序數 | ✅／30 | ✅／34 | **✅／34** | ✅（桌面順暢度沒有人工確認） |
+
+#### 8b-5 時間序列摘要（每 5 分鐘）
+
+|分鐘|ai.slice 峰值|iq3s 最低/最高|ComfyUI 峰值|ComfyUI high 事件增量|iq3s mem PSI 最高|app.slice 峰值|SwapFree 最低|pswpout 增量 (GiB)|
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+|0–5|39.8|27.6/28.0|9.0|59230|28.1|6.0|5.0|8.6|
+|5–10|39.4|27.6/28.1|9.0|73332|6.2|5.7|4.8|5.1|
+|10–15|40.1|27.6/28.1|9.0|76314|0.0|5.6|5.1|5.4|
+|15–20|39.8|27.6/28.1|9.0|89005|0.0|5.9|5.1|3.4|
+|20–25|39.6|27.5/28.1|9.0|107323|1.3|5.7|6.0|2.0|
+|25–30|39.4|27.5/28.1|9.0|110123|0.0|5.9|6.8|0.1|
+|30–31|38.5|27.6/27.6|9.0|7516|0.0|5.9|7.2|0.0|
+
+### 13.5 判讀（對照 8b-4）
+
+| 判讀標準 | 結果 |
+| :-- | :-- |
+| iq3s 卡頓累計明顯低於 81.4 s | **11.6 s**（−86%） ✅ |
+| iq3s `low` 被突破次數大幅下降 | **27.8 萬 vs 337.9 萬**（−92%） ✅ |
+| 併發短探針中位數 ≥ 45.27（分列有無 Blender） | **47.7**（有 47.6／無 48.8） ✅ |
+| 32K–64K 長文速度 | 18/18 × 200，中位數 48.95，最低 43.1（8b-4 最低 16.1） ✅ |
+| 桌面 app.slice 回到 ≥ 10 GiB | **5.08 GiB（中位數）** ❌ |
+| zram 不再衝到 7G/8G | **最高 7.4G** ❌ |
+| SwapFree 明顯改善 | 最低 3.12 → **4.79**，結束 6.05 → **7.18 GiB** ⚠ 部分改善 |
+| H3 全部 success、中位數沒有明顯拉長 | 18/18 success；**中位數 +6.39 s（+6.9%），最長 112.57 s** ⚠ |
+| `oom_kill`／oomd／Xid = 0 | ✅ |
+
+### 13.6 分析
+
+1. **源頭找對了**：ComfyUI 每段 H3 讀進的約 25 GiB 權重 page cache，就是把 iq3s 擠出去的主因。把 ComfyUI 限制在 9G 後，回收主要發生在 ComfyUI 自己的 cgroup 裡（`high` 事件 53.6 萬次）。iq3s 的卡頓從 81 s 降到 12 s，短探針也變得很穩定（19 次都在 47.1–49.5）。兩輪起點條件相同（iq3s 都約 28 GiB、PSI 0），而且差距遠大於前幾輪之間的自然變動（±2 tok/s），**這次可以合理歸因到 `MemoryHigh=9G`**。
+2. **代價轉移到 H3**：ComfyUI 的卡頓從 5.8 s 增加到 29.6 s，`workingset_refault_file` 也翻倍（329M pages）。每段 H3 都要更頻繁地從磁碟重新讀權重，H3 中位數 +6.9%，最長一段 112.57 s。H3 的 SLA 如果比 iq3s 重要，可以考慮把上限提高到 12–14G 再量一次（新的單一變因）。
+3. **換頁量很大，主要來自 ComfyUI 自己**：ComfyUI 在 9G 上限內，anon 4.75 GiB 跟 page cache 搶 4G 的空間，所以會把自己的 anon 換進 zram 再換回來（ComfyUI 的 swap 從 1.38 升到 4.59 GiB）。這些換頁集中在開始後 15 分鐘（8.6 → 0.1 GiB／5 分鐘），之後趨於穩定。**桌面的 swap 在壓測期間沒有增加**（app.slice 4.31 → 4.22 GiB），表示桌面沒有被進一步擠壓。
+4. **桌面 ≥ 10 GiB、zram 不滿這兩項沒有達成**：app.slice 約 5 GiB，是桌面目前實際常駐的量。另外約 4.3 GiB 是在前面幾輪就被換進 zram 的桌面記憶體，壓測期間沒有被換回來，因為沒人在用。zram 的 8G 是由桌面約 4.3G、ComfyUI 約 2.5–4.6G 和其他約 0.7G（iq3s）一起占滿的。這兩項要改善，需要的是 zram 加大，或 ComfyUI 的上限再調整，不是 `MemoryLow`。
+
+### 13.7 給定案的建議（不更新 CURRENT_STATE，等雙架構師拍板）
+
+| 決策 | 建議 | 依據 |
+| :-- | :-- | :-- |
+| 保留 `--cache-none`？ | **保留** | 拿掉它的 8b-5a 讓 iq3s 更差（39.85、卡頓 99.5 s） |
+| ComfyUI `MemoryHigh` | **9G**（iq3s 優先）；如果 H3 +6.9% 不能接受，改 12–14G 再量一輪 | §13.6 第 1、2 點 |
+| `MemoryLow` | **32G 可以保留，但效果有限**；真正有效的是限制 ComfyUI。如果想把桌面能回收的空間還回去，可以測一輪 14G＋ComfyUI 9G（單一變因） | §12.6、§13.6 |
+| `ai.slice MemoryMax` | **54G 維持**；這輪峰值 40.07 GiB，還有 14 GiB 的餘裕 | §13.4 |
+| `AllowedCPUs` | **目前不需要**；有 Blender 和沒有 Blender 只差 1.2 tok/s（47.6 對 48.8），都高於門檻 | §13.4 |
+| zram | 建議另開工單評估加大到 16G（系統層） | §13.6 第 4 點 |
+| 無併發高上下文 ≥ 50 tok/s | 這是引擎在長上下文下的計算成本（§12.4），需要重新定義門檻 | §12.4 |
+
+### 13.8 目前實機狀態
+
+- 生效中：8b-1 `--cache-none`、8b-2 ai.slice 54G、8b-3 CPUWeight 1000／50、8b-4 MemoryLow 32G（5 層）、**8b-5 ComfyUI MemoryHigh=9G**。
+- 回滾：`scripts/rollback_d8b.sh` 會全部移除。如果只想撤掉 8b-5，就刪掉 `ai-comfyui.service.d/zz-d8b-slice.conf` 最後三行，再做 `daemon-reload`，不用重啟服務。
+- 備註：這份報告每次 commit 後，都會被 `drive-git-sync` 從 Drive 拉回一份重新格式化的版本（跳脫 `<`／`_`、行尾加兩個空白）。我核對過 5ea997a 這次同步，只有格式變動，內容沒有改變。

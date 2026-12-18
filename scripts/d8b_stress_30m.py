@@ -69,6 +69,8 @@ def sampler(outdir, t_since):
                        "swap": int(rd(f"{p}/memory.swap.current") or 0)}
         mi = kv(re.sub(r":|kB", "", rd("/proc/meminfo") or ""))
         s["meminfo_gib"] = {k: round(mi.get(k, 0) / 1048576, 2) for k in ("MemTotal", "MemAvailable", "Cached", "SwapFree", "Shmem")}
+        vm = dict(l.split() for l in (rd("/proc/vmstat") or "").splitlines() if len(l.split()) == 2)
+        s["vmstat"] = {k: int(vm.get(k, 0)) for k in ("pswpin", "pswpout", "pgmajfault", "workingset_refault_file")}  # D8b-5
         s["zram"] = sh("zramctl --raw --noheadings -o NAME,DATA,COMPR,TOTAL").strip()
         s["free"] = sh("free -m | sed -n 2,3p").strip()
         s["nvidia"] = sh("nvidia-smi --query-gpu=memory.used,utilization.gpu,temperature.gpu,power.draw --format=csv,noheader").strip()

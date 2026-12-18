@@ -1,0 +1,3 @@
+{"tag": "anonprobe1", "seed": 5991185639964682813, "prompt_id": "5e05a64f-d3c5-4e7c-aca9-bca4881435b5", "status": "success", "exec_s": 93.58, "wall_s": 94.2, "error": null}
+{"tag": "anonprobe2", "seed": 7981843230701338943, "prompt_id": "786a61d3-f511-4083-aa5f-7840da2431e4", "status": "success", "exec_s": 92.61, "wall_s": 94.1, "error": null}
+PEAK_GiB {'current': 15.01, 'anon': 4.75, 'file': 10.17, 'shmem': 0.2, 'file_mapped': 0.48, 'kernel': 0.1}

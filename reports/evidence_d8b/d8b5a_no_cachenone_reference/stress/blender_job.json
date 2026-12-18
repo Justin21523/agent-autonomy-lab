@@ -1,0 +1,12 @@
+{
+ "input_path": "/mnt/c/ai_projects/3d-factory/artifacts/staging/forge_ember_ash_tree_1dc47d8c/generated_raw.glb",
+ "asset_id": "d8b_stress_blender_003604",
+ "t_submit": "2026-12-19 00:36:05",
+ "elapsed_s": 31.7,
+ "result": {
+  "job_id": "d8b_stress_blender_003604_3f1654bb",
+  "status": "FAILED",
+  "current_stage": "TIER1_QC",
+  "published_dir": null
+ }
+}
