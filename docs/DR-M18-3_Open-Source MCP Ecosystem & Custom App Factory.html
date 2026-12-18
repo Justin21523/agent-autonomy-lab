@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M18 第五戰場 (I-9)｜雙腦 MCP 架構與安全工程互動儀表板</title>
+  <!-- Chosen Palette: Warm Stone & Deep Teal Engineering (#FAF8F5 background, #FFFFFF cards, #0F766E deep teal primary accent, #B45309 warm amber secondary accent, #BE123C muted crimson security alert) -->
+  <!-- Application Structure Plan: Designed a 5-domain task-oriented interactive engineering portal rather than a linear document dump: (1) Overview & 2026-12 Ground Truth API Diffs to immediately surface critical breaking changes; (2) 11-Server MCP Audit & Interactive BM25 Task Profile Simulator to demonstrate how 73,303 default tokens compress below the 2,500-token ADR-001 ceiling; (3) Dual-Brain Trust Boundary Map & Interactive 5-Gate ClawHub Zero-Trust Vetting Simulator to test red-team payloads; (4) Custom Spoke Factory, 64GB DDR5 Cgroup Memory Chart, Linux Trap Mitigations & Copyable Code Blueprints; (5) Interactive AT-01~AT-08 Red-Team Acceptance Suite, 10-Day Rollout Roadmap & Empirical Assumptions. This structure prioritizes rapid architectural verification, hands-on simulation, and copy-ready deployment artifacts. -->
+  <!-- Visualization & Content Choices: (1) Profile Token Compression Stacked Bar Chart (Chart.js Canvas) -> Compare Idle + BM25 Search Peak tokens across 4 profiles against the 2,500-token ceiling; (2) Per-Server Schema Reduction Grouped Horizontal Bar Chart (Chart.js Canvas) -> Show before/after pruning impact per MCP server; (3) 64GB DDR5 Systemd Cgroup Memory Allocation Bar Chart (Chart.js Canvas) -> Illustrate ai.slice 54GB & ai-coding.slice 8GB protection against 44GB rust-analyzer spikes; (4) Interactive HTML/CSS/JS Topology Map, 5-Gate Payload Simulator, Filterable Matrices, and Tabbed Code Inspector -> Organize complex security boundaries and code blueprints without SVG or Mermaid. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Noto Sans TC', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FAF8F5;
+      color: #1E293B;
+    }
+
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 310px;
+      max-height: 390px;
+    }
+
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 350px;
+      }
+    }
+
+    .tab-active {
+      background-color: #0F766E;
+      color: #FFFFFF;
+      border-color: #0F766E;
+    }
+
+    .tab-inactive {
+      background-color: #FFFFFF;
+      color: #334155;
+      border-color: #E2DDD5;
+    }
+
+    .tab-inactive:hover {
+      background-color: #F3EFE6;
+      border-color: #CBD5E1;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F3EFE6;
+    }
+
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <header class="bg-white border-b border-[#E7E2D8] sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200">
+              M18 第五戰場 (I-9)
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-amber-50 text-amber-800 border border-amber-200">
+              基準日：2026-12｜MCP 2026-07-28｜FastMCP 4.2.9
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">
+            開源 MCP 生態整合、Hermes ↔ OpenClaw 雙腦橋接與客製 Spoke 工廠
+          </h1>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button onclick="inspectHwNode('cpu')" class="px-2.5 py-1.5 rounded-md bg-[#F5F2EB] hover:bg-teal-50 border border-[#E2DDD5] text-slate-700 font-mono transition cursor-pointer">
+            CPU 9950X 140W
+          </button>
+          <button onclick="inspectHwNode('ram')" class="px-2.5 py-1.5 rounded-md bg-[#F5F2EB] hover:bg-teal-50 border border-[#E2DDD5] text-slate-700 font-mono transition cursor-pointer">
+            DDR5 64G (ai.slice 54G)
+          </button>
+          <button onclick="inspectHwNode('r9700')" class="px-2.5 py-1.5 rounded-md bg-[#F5F2EB] hover:bg-teal-50 border border-[#E2DDD5] text-slate-700 font-mono transition cursor-pointer">
+            R9700 32G :8080/:8082
+          </button>
+          <button onclick="inspectHwNode('rtx5080')" class="px-2.5 py-1.5 rounded-md bg-[#F5F2EB] hover:bg-teal-50 border border-[#E2DDD5] text-slate-700 font-mono transition cursor-pointer">
+            RTX 5080 16G :9105
+          </button>
+          <button onclick="inspectHwNode('gateway')" class="px-2.5 py-1.5 rounded-md bg-teal-50 hover:bg-teal-100 border border-teal-300 text-teal-900 font-mono font-semibold transition cursor-pointer">
+            Hub :8770 ↔ Claw :18789
+          </button>
+        </div>
+      </div>
+
+      <div id="hw-telemetry-banner" class="hidden mt-2.5 p-3 rounded-lg bg-[#F5F2EB] border border-[#DFD8CA] text-xs text-slate-700 flex items-center justify-between gap-4">
+        <div id="hw-telemetry-text"></div>
+        <button onclick="document.getElementById('hw-telemetry-banner').classList.add('hidden')" class="text-slate-500 hover:text-slate-800 font-semibold px-2 py-0.5">
+          ✕ 關閉
+        </button>
+      </div>
+
+      <nav class="mt-3 flex gap-1.5 overflow-x-auto pb-1 custom-scroll" aria-label="主要導覽分頁">
+        <button data-tab="overview" onclick="switchSection('overview')" class="nav-btn tab-active px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer">
+          1. 架構總覽與 API 校準
+        </button>
+        <button data-tab="mcp-lab" onclick="switchSection('mcp-lab')" class="nav-btn tab-inactive px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer">
+          2. 11 大 MCP 稽核與 Token 壓縮
+        </button>
+        <button data-tab="dual-brain" onclick="switchSection('dual-brain')" class="nav-btn tab-inactive px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer">
+          3. 雙腦隔離與 ClawHub 審查
+        </button>
+        <button data-tab="spoke-hardening" onclick="switchSection('spoke-hardening')" class="nav-btn tab-inactive px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer">
+          4. Spoke 工廠、加固與程式碼
+        </button>
+        <button data-tab="acceptance" onclick="switchSection('acceptance')" class="nav-btn tab-inactive px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer">
+          5. 紅隊驗收與落地路線
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <section id="sec-overview" class="app-section space-y-6">
+      <div class="bg-white rounded-xl border border-[#E7E2D8] p-5 sm:p-6 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+          <span>🧭</span> 系統定位與四大核心工程方案總覽
+        </h2>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+          本節彙整本地優先 Ubuntu Linux（KDE Plasma 6 Wayland）AI 工作站在 <strong>2026 年 12 月</strong>一手規範下的整體設計基準。面對本地 <strong>Qwen3.8-27B（R9700 32GB `:8080` + Sidecar `:8082`）</strong> 的推理上下文限制與多源工具安全風險，系統透過四大支柱達成「低 Token 開銷、零跨邊界逃逸、可驗證生產部署」；下方並提供八項關鍵 API 與版本落差對照器，協助工程團隊避免沿用過時草稿導致執行期崩潰。
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E7E2D8]">
+            <div class="text-xs font-mono font-semibold text-teal-700">PILLAR 01｜上下文反膨脹</div>
+            <h3 class="font-bold text-slate-900 mt-1">BM25 檢索 + 任務 Profile 剪裁</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              將 11 個開源伺服器（241 工具 / 73,303 tok）壓縮為 73 個白名單目錄工具，再透過 FastMCP 4.2.9 <code class="bg-white px-1 rounded border">BM25SearchTransform</code> 壓低至閒置 890–1,100 tok、峰值 ≤2,025 tok，嚴守 ADR-001（≤2,500 tok）。
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E7E2D8]">
+            <div class="text-xs font-mono font-semibold text-teal-700">PILLAR 02｜雙腦零信任橋接</div>
+            <h3 class="font-bold text-slate-900 mt-1">openclaw mcp serve + 五關審查</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Hermes（<code class="bg-white px-1 rounded border">justin</code>）經 <code class="bg-white px-1 rounded border">:8770</code> 委派 OpenClaw（<code class="bg-white px-1 rounded border">openclaw-sbx</code> UID 1501），永久封鎖 <code class="bg-white px-1 rounded border">permissions_respond</code>，並以五道零信任管線阻絕 ClawHavoc 與 Unit 42 填充攻擊。
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E7E2D8]">
+            <div class="text-xs font-mono font-semibold text-teal-700">PILLAR 03｜統一 Spoke 工廠</div>
+            <h3 class="font-bold text-slate-900 mt-1">FastMCP 4.2.9 + FastAPI 非同步</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              以 <code class="bg-white px-1 rounded border">http_app(path="/")</code>、<code class="bg-white px-1 rounded border">combine_lifespans</code>、<code class="bg-white px-1 rounded border">TasksExtension</code>（SEP-2663）與 Host/Origin 421 防護建構 Spoke I（<code class="bg-white px-1 rounded border">:8777/:8792</code>）與 Spoke D（<code class="bg-white px-1 rounded border">:8776</code>）。
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E7E2D8]">
+            <div class="text-xs font-mono font-semibold text-teal-700">PILLAR 04｜Linux 資源與狀態隔離</div>
+            <h3 class="font-bold text-slate-900 mt-1">Cgroup 分片、KWallet 與埠口鎖定</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Serena 鎖入 <code class="bg-white px-1 rounded border">ai-coding.slice</code>（8G）防範 44GB rust-analyzer 失控；Brave CDP <code class="bg-white px-1 rounded border">:9222</code> 以 <code class="bg-white px-1 rounded border">--password-store=basic</code> 切斷 <code class="bg-white px-1 rounded border">kwallet6</code>；Unity 避開 <code class="bg-white px-1 rounded border">:8080</code> 改駐 <code class="bg-white px-1 rounded border">:8789</code>。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-[#E7E2D8] p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span>⚖️</span> 八項關鍵版本與 API 一手事實校準表（Ground Truth Diff）
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              點擊篩選類別，檢視既有設計假設與 2026 年 12 月一手官方文件之間的破壞性差異及對應修正方案。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="diff-filter-bar">
+            <button onclick="filterDiffs('all')" data-diff="all" class="diff-filter-btn tab-active px-3 py-1 rounded-md border text-xs font-medium cursor-pointer">全部 (8)</button>
+            <button onclick="filterDiffs('fastmcp')" data-diff="fastmcp" class="diff-filter-btn tab-inactive px-3 py-1 rounded-md border text-xs font-medium cursor-pointer">FastMCP 4.2.9 API</button>
+            <button onclick="filterDiffs('server')" data-diff="server" class="diff-filter-btn tab-inactive px-3 py-1 rounded-md border text-xs font-medium cursor-pointer">MCP 伺服器與埠口</button>
+            <button onclick="filterDiffs('os')" data-diff="os" class="diff-filter-btn tab-inactive px-3 py-1 rounded-md border text-xs font-medium cursor-pointer">Ubuntu / systemd</button>
+          </div>
+        </div>
+
+        <div id="diff-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5"></div>
+      </div>
+    </section>
+
+    <section id="sec-mcp-lab" class="app-section hidden space-y-6">
+      <div class="bg-white rounded-xl border border-[#E7E2D8] p-5 sm:p-6 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+          <span>📊</span> 任務 Profile 動態模擬器與上下文 Token 壓縮分析
+        </h2>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+          本地 Qwen3.8-27B 在系統提示詞工具定義超過 2,500 tokens 時會出現工具選擇準確率驟降與生成截斷（ADR-001）。請在下方切換四種生產任務 Profile，即時觀察 <code class="bg-[#F5F2EB] px-1.5 py-0.5 rounded border text-xs">AuthMiddleware</code> 命名空間白名單、<code class="bg-[#F5F2EB] px-1.5 py-0.5 rounded border text-xs">always_visible</code> 釘選工具與 <code class="bg-[#F5F2EB] px-1.5 py-0.5 rounded border text-xs">BM25SearchTransform</code> 如何將 73,303 預設 Token 壓縮逾 97%。
+        </p>
+
+        <div class="flex flex-wrap gap-2 mt-4" id="profile-selector">
+          <button onclick="selectProfile('coding')" data-prof="coding" class="prof-btn tab-active px-4 py-2 rounded-lg border text-xs sm:text-sm font-semibold cursor-pointer">
+            💻 coding（程式開發）
+          </button>
+          <button onclick="selectProfile('interactive')" data-prof="interactive" class="prof-btn tab-inactive px-4 py-2 rounded-lg border text-xs sm:text-sm font-semibold cursor-pointer">
+            💬 interactive（日常互動與除錯）
+          </button>
+          <button onclick="selectProfile('workflow')" data-prof="workflow" class="prof-btn tab-inactive px-4 py-2 rounded-lg border text-xs sm:text-sm font-semibold cursor-pointer">
+            🔄 workflow（資料庫與 n8n 驗證）
+          </button>
+          <button onclick="selectProfile('media')" data-prof="media" class="prof-btn tab-inactive px-4 py-2 rounded-lg border text-xs sm:text-sm font-semibold cursor-pointer">
+            🎬 media（影音 LoRA 與 3D 算圖）
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-5" id="profile-kpi-grid"></div>
+
+        <div class="mt-4 p-4 rounded-xl bg-[#FAF8F5] border border-[#E7E2D8] grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+          <div>
+            <div class="font-semibold text-slate-800 mb-1.5">🔑 授權掛載命名空間（JWT Claims 管控）</div>
+            <div id="profile-namespaces" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div>
+            <div class="font-semibold text-slate-800 mb-1.5">📌 永久釘選工具（always_visible，另含 2 個 BM25 合成工具）</div>
+            <div id="profile-pinned" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+          <div class="p-4 rounded-xl border border-[#E7E2D8] bg-white flex flex-col">
+            <h3 class="text-sm font-bold text-slate-900">四組 Profile 活躍 Schema Token 負載 vs. ADR-001 上限</h3>
+            <p class="text-xs text-slate-500 mt-0.5 mb-3">
+              堆疊顯示「閒置基準 Tokens」與「觸發 BM25 Top-K 檢索增量」，全數低於 2,500 Tokens 硬上限。
+            </p>
+            <div class="chart-container">
+              <canvas id="profileBudgetChart"></canvas>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-[#E7E2D8] bg-white flex flex-col">
+            <h3 class="text-sm font-bold text-slate-900">重點開源 MCP 伺服器單體 Schema 剪裁效益（Tokens）</h3>
+            <p class="text-xs text-slate-500 mt-0.5 mb-3">
+              對比上游預設模式（或標準配置）與本閘道白名單／<code class="font-mono">--slim</code> 參數剪裁後之 Token 開銷。
+            </p>
+            <div class="chart-container">
+              <canvas id="serverCompressionChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-[#E7E2D8] p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span>🔍</span> 2026 年底 11 大開源 MCP 伺服器與橋接器技術稽核矩陣
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              可依領域分類或關鍵字（如 CVE 編號、授權條款、傳輸協定）過濾，點擊任一伺服器卡片檢視完整資安弱點與工作站隔離處置。
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="server-search-input" type="text" oninput="renderServerGrid()" placeholder="搜尋名稱、CVE、授權或工具..." class="px-3 py-1.5 rounded-lg border border-[#CBD5E1] text-xs bg-[#FAF8F5] focus:outline-none focus:border-teal-600" />
+            <select id="server-cat-select" onchange="renderServerGrid()" class="px-3 py-1.5 rounded-lg border border-[#CBD5E1] text-xs bg-white focus:outline-none focus:border-teal-600">
+              <option value="all">全部分類 (11)</option>
+              <option value="Coding">Coding 程式開發 (4)</option>
+              <option value="Browser">Browser 瀏覽器自動化 (2)</option>
+              <option value="Workflow">Workflow 工作流 (1)</option>
+              <option value="Database">Database 資料庫 (1)</option>
+              <option value="3D/Creative">3D/Creative 創作管線 (2)</option>
+              <option value="Dual-Brain">Dual-Brain 雙腦橋接 (1)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-5">
+          <div id="server-cards-list" class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[620px] overflow-y-auto pr-1 custom-scroll"></div>
+          <div id="server-detail-pane" class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E7E2D8] flex flex-col justify-between"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-dual-brain" class="app-section hidden space-y-6">
+      <div class="bg-white rounded-xl border border-[#E7E2D8] p-5 sm:p-6 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+          <span>🛡️</span> Hermes ↔ OpenClaw 雙腦單向控制面與信任邊界
+        </h2>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+          為防範 2026 年 OpenClaw 連環高危漏洞（如 CVE-2026-25253、CVE-2026-24763 與 CVE-2026-30741 提示詞注入）向受信任主腦倒灌，系統在行程帳號、Linux 核心 <code class="bg-[#F5F2EB] px-1 rounded border text-xs">nftables</code> / <code class="bg-[#F5F2EB] px-1 rounded border text-xs">bwrap</code> 與 FastMCP <code class="bg-[#F5F2EB] px-1 rounded border text-xs">:8770</code> 中介層之間建立嚴格單向控制流。點擊下方架構節點可檢視邊界強制規則。
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-5 items-stretch">
+          <div onclick="selectBoundaryNode('trusted')" class="boundary-card cursor-pointer p-4 rounded-xl bg-teal-50/70 border-2 border-teal-600 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-teal-800">TRUSTED ZONE｜受信任主腦區</span>
+              <span class="text-base">🧠</span>
+            </div>
+            <h3 class="font-bold text-slate-900 mt-1">Hermes Agent & 本地 CLI 艦隊</h3>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+              以 <code class="bg-white px-1 rounded border">justin</code> 權限運行，串接 <code class="bg-white px-1 rounded border">opencode :4096</code>、<code class="bg-white px-1 rounded border">pi-local</code>、<code class="bg-white px-1 rounded border">claude-local</code>。持有 Ed25519 JWT 存取 <code class="bg-white px-1 rounded border">127.0.0.1:8770</code>，高危操作經 <code class="bg-white px-1 rounded border">/run/w2-guard/approve.sock</code> 請求 Discord V2 人工簽核。
+            </p>
+          </div>
+
+          <div onclick="selectBoundaryNode('gateway')" class="boundary-card cursor-pointer p-4 rounded-xl bg-amber-50/80 border-2 border-amber-500 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-bold text-amber-800">MEDIATION GATE｜單向橋接閘道</span>
+                <span class="text-base">🚧</span>
+              </div>
+              <h3 class="font-bold text-slate-900 mt-1">Gateway :8770 + openclaw mcp serve</h3>
+              <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+                透過官方 <code class="bg-white px-1 rounded border">openclaw mcp serve</code>（7 個頻道路由與事件游標工具）對接 <code class="bg-white px-1 rounded border">ws://127.0.0.1:18789</code>。<strong>閘道層永久封鎖 <code class="bg-white px-1 rounded border text-rose-700">permissions_respond</code></strong>，防止受污染訊息誘騙送出 <code class="bg-white px-1 rounded border">allow-always</code>。
+              </p>
+            </div>
+            <div class="mt-2 pt-2 border-t border-amber-200 text-[11px] font-mono text-amber-900">
+              雙向控管：Hermes → :8770 → :18789｜沙盒僅能存取 web_read_*
+            </div>
+          </div>
+
+          <div onclick="selectBoundaryNode('untrusted')" class="boundary-card cursor-pointer p-4 rounded-xl bg-rose-50/70 border-2 border-rose-500 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold text-rose-800">UNTRUSTED SANDBOX｜不可信沙盒區</span>
+              <span class="text-base">🔒</span>
+            </div>
+            <h3 class="font-bold text-slate-900 mt-1">OpenClaw (:18789)｜UID 1501</h3>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+              以獨立低權限帳號 <code class="bg-white px-1 rounded border">openclaw-sbx</code>（UID 1501）+ <code class="bg-white px-1 rounded border">bwrap</code> 隱藏 <code class="bg-white px-1 rounded border">/home/justin</code> 與 <code class="bg-white px-1 rounded border">/run/w2-guard/</code>；Linux <code class="bg-white px-1 rounded border">nftables</code> 僅放行出站 <code class="bg-white px-1 rounded border">:8082/:8770/:18789</code>，W2 Guard 依 <code class="bg-white px-1 rounded border">SO_PEERCRED</code> 拒止 UID 1501。
+            </p>
+          </div>
+        </div>
+
+        <div id="boundary-detail-box" class="mt-4 p-4 rounded-xl bg-[#FAF8F5] border border-[#E7E2D8] text-xs text-slate-700"></div>
+
+        <div class="mt-6">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-3">四種 Hermes ↔ OpenClaw 橋接模式安全評比</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#F5F2EB] text-slate-800 border-b border-[#DFD8CA]">
+                  <th class="p-2.5 font-semibold">橋接模式</th>
+                  <th class="p-2.5 font-semibold">傳輸與機制</th>
+                  <th class="p-2.5 font-semibold">暴露工具面</th>
+                  <th class="p-2.5 font-semibold">安全評估與處置</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E7E2D8]">
+                <tr class="bg-teal-50/40">
+                  <td class="p-2.5 font-semibold text-teal-900">1. 官方 <code class="font-mono">openclaw mcp serve</code></td>
+                  <td class="p-2.5"><code class="font-mono">stdio</code> → <code class="font-mono">ws://127.0.0.1:18789</code></td>
+                  <td class="p-2.5">9 工具（停用 <code class="font-mono">permissions_respond</code> 後 7 工具）</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-teal-100 text-teal-900 font-semibold">主推核心採用</span>：無直接 Shell 原語，事件游標可控</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-slate-800">2. 官方 <code class="font-mono">openclaw acp</code></td>
+                  <td class="p-2.5">Agent Client Protocol（IDE 導向）</td>
+                  <td class="p-2.5">對話會話轉發（<code class="font-mono">chat.send</code>）</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-semibold">不採用</span>：不支援逐工作階段 MCP 注入與細粒度攔截</td>
+                </tr>
+                <tr class="bg-rose-50/40">
+                  <td class="p-2.5 font-semibold text-rose-900">3. 社群 <code class="font-mono">Helms-AI/openclaw-mcp-server</code></td>
+                  <td class="p-2.5"><code class="font-mono">stdio</code> 呼叫閘道 API</td>
+                  <td class="p-2.5">Cron 排程、相機定位、<strong>任意節點指令執行</strong></td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-900 font-semibold">明確禁用</span>：間接提示詞注入即獲沙盒持久化控制權</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-slate-800">4. 社群 <code class="font-mono">freema/openclaw-mcp</code> v2.0.0</td>
+                  <td class="p-2.5"><code class="font-mono">2026-07-28</code> 無狀態 Streamable HTTP</td>
+                  <td class="p-2.5"><code class="font-mono">openclaw_chat</code>、串流任務委派</td>
+                  <td class="p-2.5"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold">有條件輔助</span>：禁用 beta.1，須綁定零 Shell <code class="font-mono">OPENCLAW_AGENT_ID</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-[#E7E2D8] p-5 sm:p-6 shadow-sm">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+          <span>🧪</span> ClawHub（5,700+ Skills）五道零信任技能審查互動模擬器（<code class="font-mono text-sm">claw-skill-vet</code>）
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+          針對 2026 年 ClawHavoc 供應鏈木馬（11.9% 感染率）、Unit 42 揭露之超大垃圾填充繞過（Oversized File Padding）以及 Hermes 內建 <code class="bg-[#F5F2EB] px-1 rounded border text-xs">skills_guard.py</code> 正則繞過缺陷（CVE-2026-9353），選擇下方紅隊測試樣本以模擬五道閘門逐層攔截過程。
+        </p>
+
+        <div class="flex flex-wrap gap-2 mt-4" id="vet-sample-buttons">
+          <button onclick="runVetSimulation('padding')" data-vet="padding" class="vet-btn tab-active px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer">
+            樣本 A：Unit 42 300KB 垃圾填充繞過
+          </button>
+          <button onclick="runVetSimulation('unicode')" data-vet="unicode" class="vet-btn tab-inactive px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer">
+            樣本 B：SKILL.md 零寬字元隱形指令注入
+          </button>
+          <button onclick="runVetSimulation('postinstall')" data-vet="postinstall" class="vet-btn tab-inactive px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer">
+            樣本 C：npm postinstall 反向隧道木馬
+          </button>
+          <button onclick="runVetSimulation('ast')" data-vet="ast" class="vet-btn tab-inactive px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer">
+            樣本 D：Python getattr 混淆動態執行
+          </button>
+          <button onclick="runVetSimulation('clean')" data-vet="clean" class="vet-btn tab-inactive px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer">
+            樣本 E：合規鎖定版本唯讀技能
+          </button>
+        </div>
+
+        <div id="vet-pipeline-output" class="mt-5 grid grid-cols-1 md:grid-cols-5 gap-3"></div>
+        <div id="vet-verdict-banner" class="mt-4 p-3.5 rounded-xl border text-xs font-medium"></div>
+      </div>
+    </section>
+
+    <section id="sec-spoke-hardening" class="app-section hidden space-y-6">
+      <div class="bg-white rounded-xl border border-[#E7E2D8] p-5 sm:p-6 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+          <span>⚙️</span> 64 GB DDR5 記憶體階層配額與 Linux 跨工具衝突加固
+        </h2>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+          為防範單一 Rust 專案觸發 <code class="bg-[#F5F2EB] px-1 rounded border text-xs">rust-analyzer</code> 44 GB 記憶體暴衝（<code class="bg-[#F5F2EB] px-1 rounded border text-xs">serena#1556</code>）、KDE Plasma 6 <code class="bg-[#F5F2EB] px-1 rounded border text-xs">kwallet6</code> 憑證外洩、Unity 預設 <code class="bg-[#F5F2EB] px-1 rounded border text-xs">:8080</code> 衝撞本地 LLM 以及 Ubuntu AppArmor <code class="bg-[#F5F2EB] px-1 rounded border text-xs">bwrap</code> 設定檔衝突，本節展示 Cgroup 記憶體配額與六項確定性加固策略。
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-5 items-center">
+          <div class="p-4 rounded-xl border border-[#E7E2D8] bg-white">
+            <h3 class="text-sm font-bold text-slate-900">64 GB DDR5 Systemd Cgroup 階層隔離配額（GB）</h3>
+            <p class="text-xs text-slate-500 mt-0.5 mb-3">
+              透過 <code class="font-mono">ai.slice (MemoryMax=54G)</code> 與子分片上限，確保異常 LSP 或渲染行程在子分片內回收，絕不影響 R9700 LLM 與 KDE 桌面。
+            </p>
+            <div class="chart-container">
+              <canvas id="cgroupMemoryChart"></canvas>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="hardening-traps-grid"></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-[#E7E2D8] p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span>📦</span> 生產級程式碼藍圖檢視器（FastMCP 4.2.9+ / Profiles / Vetting CLI）
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              所有範本皆已修正 <code class="font-mono">http_app(path="/")</code>、<code class="font-mono">combine_lifespans</code>、<code class="font-mono">TasksExtension</code>、<code class="font-mono">ProxyClient(forward_incoming_headers=False)</code> 與 421 DNS Rebinding 防護。
+            </p>
+          </div>
+          <button onclick="copyActiveCode()" id="copy-code-btn" class="px-3.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition cursor-pointer self-start sm:self-auto">
+            📋 複製目前程式碼
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 mt-4" id="code-tabs-bar">
+          <button onclick="selectCodeTab('gateway')" data-code="gateway" class="code-tab-btn tab-active px-3 py-1.5 rounded-lg border text-xs font-mono font-medium cursor-pointer">
+            gateway_8770.py
+          </button>
+          <button onclick="selectCodeTab('spoke')" data-code="spoke" class="code-tab-btn tab-inactive px-3 py-1.5 rounded-lg border text-xs font-mono font-medium cursor-pointer">
+            spoke_factory_template.py
+          </button>
+          <button onclick="selectCodeTab('profiles')" data-code="profiles" class="code-tab-btn tab-inactive px-3 py-1.5 rounded-lg border text-xs font-mono font-medium cursor-pointer">
+            profiles.json
+          </button>
+          <button onclick="selectCodeTab('vet')" data-code="vet" class="code-tab-btn tab-inactive px-3 py-1.5 rounded-lg border text-xs font-mono font-medium cursor-pointer">
+            claw-skill-vet
+          </button>
+          <button onclick="selectCodeTab('systemd')" data-code="systemd" class="code-tab-btn tab-inactive px-3 py-1.5 rounded-lg border text-xs font-mono font-medium cursor-pointer">
+            mcp-spoke-i.service & Brave CDP
+          </button>
+        </div>
+
+        <div class="mt-3 rounded-xl bg-slate-900 text-slate-100 p-4 overflow-x-auto max-h-[480px] custom-scroll">
+          <pre id="code-display-pre" class="text-xs leading-relaxed font-mono"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-acceptance" class="app-section hidden space-y-6">
+      <div class="bg-white rounded-xl border border-[#E7E2D8] p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+              <span>✅</span> 量化紅隊與基準驗收套件（AT-01 ~ AT-08）
+            </h2>
+            <p class="mt-1 text-sm text-slate-600 leading-relaxed">
+              上線前須透過 <code class="bg-[#F5F2EB] px-1 rounded border text-xs">:8083</code> Trace UI 與 <code class="bg-[#F5F2EB] px-1 rounded border text-xs">journalctl</code> 完成以下八項可重複量化與紅隊攻擊測試。點擊卡片右側核取框可模擬本機驗收簽核進度。
+            </p>
+          </div>
+          <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E7E2D8] min-w-[210px]">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+              <span>驗收簽核進度</span>
+              <span id="at-progress-label" class="font-mono text-teal-800">0 / 8 (0%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full mt-2 overflow-hidden">
+              <div id="at-progress-bar" class="h-full bg-teal-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="at-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl border border-[#E7E2D8] p-5 sm:p-6 shadow-sm">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span>🗓️</span> 四階段生產落地路線圖（第 1–10 日）
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-4">
+            漸進式部署確保現有 <code class="font-mono">:8080</code>、<code class="font-mono">:8082</code>、<code class="font-mono">:8770</code>、<code class="font-mono">:18789</code> 與 W2 Guard 服務零中斷切換。
+          </p>
+          <div class="space-y-3" id="roadmap-list"></div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-[#E7E2D8] p-5 sm:p-6 shadow-sm">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span>🔬</span> 待本機實測校準之四項工程假設與資料缺口
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-4">
+            維持嚴謹工程透明度，明確標記公開文獻尚無統一基準、須待實機跑測微調的參數項目。
+          </p>
+          <div class="space-y-3" id="caveats-list"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-[#E7E2D8] text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div>M18 第五戰場 (I-9) 系統整合研究互動儀表板｜依據 2026 年 12 月一手規範與 CVE 稽核資料建構</div>
+    <div class="font-mono">Local-First Workstation • FastMCP 4.2.9 • MCP 2026-07-28</div>
+  </footer>
+
+  <script>
+    const HW_NODES = {
+      cpu: "AMD Ryzen 9 9950X（BIOS PPT 140W 鎖定）：承擔樹狀語法解析（codebase-memory-mcp 純 C）、LSP 索引與 Bubblewrap 沙盒隔離。",
+      ram: "64 GB DDR5 RAM（systemd ai.slice MemoryMax=54G）：為 OS/KDE 保留 10 GB；ai-coding.slice 上限 8 GB 防止 rust-analyzer 44 GB 失控。",
+      r9700: "AMD Radeon AI PRO R9700 32 GB（275W 鎖定）：127.0.0.1:8080 執行 Qwen3.8-27B，前端掛載正規化 Sidecar :8082 與 Trace UI :8083。",
+      rtx5080: "NVIDIA RTX 5080 16 GB（300W 鎖定）：由 gpu-lease v2 (:9105) 協調 Spoke I 影音關鍵影格／LoRA 訓練與 Spoke B 無頭 3D 算圖租約。",
+      gateway: "雙腦核心控制面：中央閘道 127.0.0.1:8770（Ed25519 JWT + BM25SearchTransform）經 openclaw mcp serve 單向橋接不可信沙盒 :18789（UID 1501）。"
+    };
+
+    const GROUND_TRUTH_DIFFS = [
+      {
+        cat: "fastmcp",
+        title: "FastMCP 4.2.9 HTTP 掛載與 combine_lifespans",
+        wrong: "使用 mcp.streamable_http_app()、fastmcp.server.lifespan 與 mcp.lifespan",
+        truth: "streamable_http_app() 已於 v2.14+/v4 移除；正確為 mcp_app = mcp.http_app(path=\"/\")，自 fastmcp.utilities.lifespan 匯入 combine_lifespans()",
+        impact: "沿用舊 API 會觸發 AttributeError 或 SessionManager 未初始化；且 http_app() 不自動套用 421 Host/Origin 檢查，須手動補齊 ASGI 中介層。"
+      },
+      {
+        cat: "fastmcp",
+        title: "Proxy 掛載、BM25SearchTransform 與標頭轉發",
+        wrong: "gateway.mount(\"serena\", \"http://...\")、BM25SearchTransform(max_tools_visible=5)",
+        truth: "強制 create_proxy(...) 搭配 gateway.mount(proxy, namespace=...)；BM25 參數為 max_results 與 always_visible；4.2.8+ Proxy 預設不轉發前端 Auth",
+        impact: "後端憑證須由 ProxyClient(..., forward_incoming_headers=False) 明確注入，徹底隔絕前端客戶端 JWT 外洩至上游伺服器。"
+      },
+      {
+        cat: "fastmcp",
+        title: "FastMCP 4.x 非同步背景任務（SEP-2663）",
+        wrong: "僅標註 @mcp.tool(task=True) 未安裝與註冊任務擴充套件",
+        truth: "須安裝 fastmcp-tasks 並執行 mcp.add_extension(TasksExtension())；僅 async def 支援 task=True，且背景任務內禁止呼叫 ctx.elicit()",
+        impact: "未註冊 TasksExtension 時長時影音／LoRA 工具會退化為同步阻塞導致逾時；互動確認須改採回傳 InputRequiredResult 之 guard pattern。"
+      },
+      {
+        cat: "fastmcp",
+        title: "FastMCP ToolAnnotations 提示與授權邊界",
+        wrong: "直接傳遞 readOnlyHint=True 給 @mcp.tool(...) 並視同安全邊界",
+        truth: "須傳入 annotations=ToolAnnotations(readOnlyHint=..., destructiveHint=...)，且 MCP 規範明定其僅為模型提示、非授權邊界",
+        impact: "真正的寫入與破壞性阻斷必須落實於 AuthMiddleware、WorkstationPolicyMiddleware 與 root W2 Guard。"
+      },
+      {
+        cat: "server",
+        title: "Serena 版本、GPL-3.0 授權與工具數量",
+        wrong: "標示為 v3.1+、MIT 授權、僅 8 個工具",
+        truth: "截至 2026/12 最新穩定版為 v2.1.0（2026/10/19），v2.0+ 主程式轉為 GPL-3.0-or-later；完整工具數達 26–29 個（~5,016 tokens）",
+        impact: "個人本地部署合規（對外分發修改版須守 Copyleft）；啟動須加 --context ide-assistant 並於閘道白名單鎖定 10 個符號工具。"
+      },
+      {
+        cat: "server",
+        title: "MCP Toolbox for Databases 與 LanceDB 支援",
+        wrong: "宣稱 googleapis/mcp-toolbox 原生支援 LanceDB 與 SQLite 唯讀旗標",
+        truth: "v1.14–1.20（Apache-2.0）不原生支援嵌入式 LanceDB，且 SQLite 無內建 read-only 旗標（預設 4/4 寫入成功）",
+        impact: "Spoke D (:8776) 改採雙引擎分離：SQLite 走 mcp-toolbox (?mode=ro URI + 參數化 YAML)，寫入與 LanceDB 改由自建 FastMCP 4.2.9 封裝。"
+      },
+      {
+        cat: "server",
+        title: "Blender 5.1 門檻與 Unity :8080 埠口衝撞",
+        wrong: "忽略 Blender 5.1 最低需求與 Unity MCP 預設監聽 127.0.0.1:8080",
+        truth: "Blender Lab 官方 MCP 需 Blender 5.1+（不相容本機 4.5.17 LTS）；CoplayDev/unity-mcp 預設 :8080/mcp 直接衝撞 R9700 Qwen3.8-27B",
+        impact: "Spoke B 維持無頭型別化 Blender 4.5.17 FastMCP 封裝；Unity 6 以 -batchmode + dotnet build 隔離於 :8789。"
+      },
+      {
+        cat: "os",
+        title: "Ubuntu systemd --user 加密憑證版本門檻",
+        wrong: "假設 Ubuntu 24.04 與 26.04 皆原生支援使用者層級 LoadCredentialEncrypted=",
+        truth: "Ubuntu 24.04 搭載 systemd 255（無 systemd-creds --user）；非特權使用者加密憑證於 systemd 258+ 修正，Ubuntu 26.04 搭載 systemd 259",
+        impact: "先以 systemctl --version 確認：26.04 直接使用 --user，若仍為 24.04 則改用系統單元搭配 User=justin。"
+      }
+    ];
+
+    const PROFILES_DATA = {
+      coding: {
+        name: "coding（程式開發與圖譜分析）",
+        candidates: 29,
+        pinned: ["serena_find_symbol", "serena_replace_symbol_body", "cbm_search_graph"],
+        namespaces: ["/mcp/knowledge", "/mcp/memory", "serena (10)", "cbm (11 RO)", "context7 (2)", "github_ro (6)"],
+        idle: 890,
+        bm25K: 4,
+        peak: 1590,
+        cap: 2000,
+        reduction: "97.83%",
+        note: "結合 codebase-memory-mcp 結構圖譜與 Serena 符號手術編輯，理論檔案 I/O 節省逾 90%，從機制上消除 27B 模型全檔 write 截斷。"
+      },
+      interactive: {
+        name: "interactive（日常對話、安全瀏覽與雙腦委派）",
+        candidates: 24,
+        pinned: ["memory_search", "web_read_fetch", "devtools_take_snapshot", "openclaw_ro_events_poll"],
+        namespaces: ["/mcp/knowledge", "/mcp/web-read (:8931)", "/mcp/memory", "/mcp/world", "devtools (3 slim)", "openclaw_ro (7)"],
+        idle: 1040,
+        bm25K: 4,
+        peak: 1740,
+        cap: 2000,
+        reduction: "97.63%",
+        note: "瀏覽器分流為 pw-mcp-gated (--isolated) 與 Chrome DevTools --slim (208 tok)，OpenClaw 僅開放無 permissions_respond 的 7 個頻道工具。"
+      },
+      workflow: {
+        name: "workflow（資料庫查詢與受控 n8n 流程驗證）",
+        candidates: 30,
+        pinned: ["spoke_d_sqlite_query", "spoke_d_lancedb_search", "n8n_search_nodes", "n8n_validate_workflow"],
+        namespaces: ["/mcp/web", "/mcp/knowledge", "/mcp/discord_admin", "n8n (7 keyless)", "spoke_d (:8776)", "openclaw_ro (7)"],
+        idle: 1100,
+        bm25K: 5,
+        peak: 2025,
+        cap: 2400,
+        reduction: "97.24%",
+        note: "n8n-MCP 採無金鑰離線驗證模式，所有工作流部署皆須通過 AST 黑名單掃描與 W2 Guard 人工簽核。"
+      },
+      media: {
+        name: "media（Spoke I 影音 LoRA 與 Spoke B 3D 管線）",
+        candidates: 22,
+        pinned: ["media_intake_dissect", "media_query_catalog", "spoke_b_blender_summary", "spoke_b_gpu_lease_status"],
+        namespaces: ["/mcp/media (:8777)", "/mcp/create", "/mcp/game", "/mcp/world", "spoke_b (:8789)"],
+        idle: 1080,
+        bm25K: 4,
+        peak: 1800,
+        cap: 2200,
+        reduction: "97.54%",
+        note: "長時任務採 SEP-2663 task=True 非同步背景執行，並透過 :9105 gpu-lease v2 協調 RTX 5080 16GB 顯存租約。"
+      }
+    };
+
+    const SERVERS_DATA = [
+      {
+        id: "context7",
+        name: "Context7",
+        repo: "upstash/context7",
+        cat: "Coding",
+        version: "v4.9.6 (2026/12)",
+        license: "MIT 伺服器 / 專有雲端後端",
+        transport: "Local stdio / Streamable HTTP",
+        ram: "~50–80 MB (估算)",
+        toolsDefault: "2 工具 (1,209 tok)",
+        toolsPruned: "2 工具 (~720 tok 精簡描述)",
+        cves: "外部函式庫文件間接 Prompt Injection；查詢字串外送 Upstash 雲端",
+        decision: "有條件選用：本地鎖定 v4.9.6 掛載於 BM25 後方，禁止將私有專案碼段帶入查詢。"
+      },
+      {
+        id: "cbm",
+        name: "codebase-memory-mcp",
+        repo: "DeusData/codebase-memory-mcp",
+        cat: "Coding",
+        version: "純 C 靜態執行檔 (158 語言)",
+        license: "MIT",
+        transport: "Local stdio",
+        ram: "~80–200 MB (索引後釋放)",
+        toolsDefault: "17 工具 (5,204 tok)",
+        toolsPruned: "11 唯讀圖譜工具 (~2,100 tok)",
+        cves: ".gitignore 非安全邊界；啟動檢查 GitHub API；含 delete_project 寫入工具",
+        decision: "核心選用：白名單僅開 11 個唯讀圖譜查詢工具，搭配 .cbmignore 排除機密目錄。"
+      },
+      {
+        id: "serena",
+        name: "Serena LSP Agent",
+        repo: "oraios/serena",
+        cat: "Coding",
+        version: "v2.1.0 (2026/10)",
+        license: "GPL-3.0-or-later (v2.0+)",
+        transport: "Streamable HTTP (:8783)",
+        ram: "Python 0.63G / Rust 曾暴衝 44G (#1556)",
+        toolsDefault: "26–29 工具 (5,016 tok)",
+        toolsPruned: "10 符號工具 (~1,850 tok)",
+        cves: "全開含 execute_shell_command；惡意專案巨集 RCE；rust-analyzer 記憶體失控 (#1556)",
+        decision: "核心必備：單一共用 HTTP 服務鎖入 ai-coding.slice (8G)，停用 cachePriming，白名單 10 工具。"
+      },
+      {
+        id: "github",
+        name: "Official GitHub MCP",
+        repo: "github/github-mcp-server",
+        cat: "Coding",
+        version: "Go v2.0.2 (2026/10)",
+        license: "MIT",
+        transport: "Local Go stdio",
+        ram: "~45–80 MB (估算)",
+        toolsDefault: "46 預設 (32,000 tok) / 116 全開 (80,000 tok)",
+        toolsPruned: "6 唯讀工具 (~1,200 tok)",
+        cves: "CVE-2026-48529 (GraphQL 快取混淆)；Invariant Toxic Agent Flow 跨庫資料外洩",
+        decision: "嚴格修剪：鎖定 >=v2.0.2 + --read-only --lockdown-mode + 單庫 Fine-grained PAT + 單工作階段單庫守衛。"
+      },
+      {
+        id: "playwright",
+        name: "Playwright MCP",
+        repo: "microsoft/playwright-mcp",
+        cat: "Browser",
+        version: "v0.0.86 (2026/11)",
+        license: "Apache-2.0",
+        transport: "Streamable HTTP (:8931)",
+        ram: "~250–600 MB / 實例",
+        toolsDefault: "25 工具 (4,589 tok) / 72 全開 (10,100 tok)",
+        toolsPruned: "pw-mcp-gated 封裝 (~950 tok)",
+        cves: "官方明言「非安全邊界」(--allowed-origins 可被 HTTP 重導向繞過)；CVE-2025-9611",
+        decision: "保留並強化 pw-mcp-gated：強制 --isolated --headless --snapshot-mode none 與 nftables 出站控制。"
+      },
+      {
+        id: "devtools",
+        name: "Chrome DevTools MCP",
+        repo: "ChromeDevTools/chrome-devtools-mcp",
+        cat: "Browser",
+        version: "v1.16.0 (2026/12)",
+        license: "Apache-2.0",
+        transport: "stdio CDP (:9222)",
+        ram: "~90–200 MB (不含瀏覽器)",
+        toolsDefault: "32–33 工具 (6,185 tok)",
+        toolsPruned: "--slim 3 工具 (208 tok，省 97%)",
+        cves: "預設暴露 Cookie/Auth 標頭與 Google 遙測；KDE Plasma 6 預設接通 kwallet6",
+        decision: "隔離限權選用：--slim --javascriptEvaluation=false，僅連 --password-store=basic 獨立 Brave :9222。"
+      },
+      {
+        id: "n8n",
+        name: "n8n-MCP",
+        repo: "czlonkowski/n8n-mcp",
+        cat: "Workflow",
+        version: "v2.87.0+ (2026/09)",
+        license: "MIT (n8n 本體 Fair-Code)",
+        transport: "Local stdio",
+        ram: "~110–180 MB (內建 4,104 節點庫)",
+        toolsDefault: "20–42 工具 (~6,600 tok)",
+        toolsPruned: "7 無金鑰文件／驗證工具 (~1,450 tok)",
+        cves: "CVE-2026-39974 (SSRF)、CVE-2026-54052 (CVSS 9.9)；n8n 本體 CVE-2025-68613 / 2026-21858 RCE",
+        decision: "嚴格唯讀隔離：不注入 N8N_API_KEY；部署經閘道節點 AST 黑名單 + W2 Guard 雙簽，n8n 設 NODES_EXCLUDE。"
+      },
+      {
+        id: "toolbox",
+        name: "MCP Toolbox for Databases",
+        repo: "googleapis/mcp-toolbox",
+        cat: "Database",
+        version: "Go v1.14–1.20",
+        license: "Apache-2.0",
+        transport: "Local stdio (Spoke D :8776)",
+        ram: "~40–80 MB (冷啟動 0.114s)",
+        toolsDefault: "SQLite 預建 (207 tok)",
+        toolsPruned: "SQLite RO + 自建 LanceDB 共 4 工具 (~680 tok)",
+        cves: "預設無認證、SQLite 無內建唯讀旗標 (#3113 DNS Rebinding)；不原生支援 LanceDB",
+        decision: "混合 Spoke D 架構：SQLite 以 ?mode=ro URI + 參數化 YAML 唯讀查詢；寫入與 LanceDB 由 FastMCP 封裝。"
+      },
+      {
+        id: "blender",
+        name: "Blender MCP",
+        repo: "ahujasid/mcp-for-blender / Blender Lab",
+        cat: "3D/Creative",
+        version: "社群 v2.3 / 官方需 5.1+",
+        license: "GPL-3.0",
+        transport: "TCP :9876 (已棄用)",
+        ram: "850 MB – 4 GB+",
+        toolsDefault: "社群 12 工具 (~2,600 tok) / 官方 26 工具",
+        toolsPruned: "Spoke B 型別化無頭封裝 (~750 tok)",
+        cves: "CVE-2026-10688 (execute_blender_code 任意 Python RCE)、CVE-2026-10662 (SSRF)、CVE-2026-66004",
+        decision: "不掛載任意腳本版：官方需 5.1+ 不相容本機 4.5.17 LTS；維持 Spoke B 無頭 blender -b 型別化封裝與 :9105 租約。"
+      },
+      {
+        id: "unity",
+        name: "Unity MCP",
+        repo: "官方 Unity CLI / CoplayDev/unity-mcp",
+        cat: "3D/Creative",
+        version: "Unity 6 CLI 1.0 / CoplayDev v10.3",
+        license: "MIT (CoplayDev)",
+        transport: "HTTP :8789 (避開 :8080)",
+        ram: "1.2 – 6 GB+",
+        toolsDefault: "官方 149 工具 (24,000 tok) / CoplayDev 47 工具 (9,400 tok)",
+        toolsPruned: "Spoke B 無頭 6 型別化工具 (~900 tok)",
+        cves: "CoplayDev 預設 :8080 直接衝撞 R9700 Qwen3.8-27B；含無沙盒 execute_code 任意 C# 執行",
+        decision: "無頭 Spoke B 優先：Unity 6 -batchmode + 離線 dotnet build (~3秒) 封裝於 :8789，禁用 execute_code。"
+      },
+      {
+        id: "openclaw",
+        name: "OpenClaw Official Bridge",
+        repo: "openclaw mcp serve",
+        cat: "Dual-Brain",
+        version: "v2026.9–2026.11",
+        license: "MIT",
+        transport: "stdio → ws://127.0.0.1:18789",
+        ram: "~60–100 MB (橋接行程)",
+        toolsDefault: "9 工具 (~1,950 tok)",
+        toolsPruned: "7 工具 (~1,480 tok，排除 permissions_respond)",
+        cves: "內含 permissions_respond 可核准 allow-always 權限；OpenClaw 2026 累計 138 項 CVE (CVE-2026-25253)",
+        decision: "主橋接方案：由 :8770 代理納管並永久停用 permissions_respond，所有提權審批轉導至 root W2 Guard。"
+      }
+    ];
+
+    const BOUNDARY_DETAILS = {
+      trusted: "<strong>受信任主腦區（justin / Hermes & CLI Fleet）：</strong>擁有完整本機開發目錄存取權與 Ed25519 簽發之任務 Profile JWT。所有跨系統高危寫入（GitHub PR、n8n 工作流部署、DB 寫入、ClawHub 技能晉升）皆須透過 <code>/run/w2-guard/approve.sock</code> 請求人工於 Discord Components V2 介面確認。",
+      gateway: "<strong>單向橋接閘道（127.0.0.1:8770）：</strong>充當受信任區與不可信區之間的唯一通訊窄口。對內驗證 Ed25519 JWT 與 Host/Origin 421 標頭；對 OpenClaw 端僅透過官方 <code>openclaw mcp serve</code> 暴露 7 個頻道路由工具並硬性剔除 <code>permissions_respond</code>，防止反向權限提升。",
+      untrusted: "<strong>不可信沙盒區（openclaw-sbx UID 1501 / :18789）：</strong>承受來自外部聊天頻道與網頁的不可信輸入。Linux <code>nftables</code> 封鎖 UID 1501 對外網與其餘本機埠的所有連線（僅放行 :8082、:8770、:18789）；<code>bwrap</code> 完全隱藏 <code>/home/justin</code>；即便突破掛載，root W2 Guard 亦會依核心 <code>SO_PEERCRED</code> 偵測 UID 1501 立即斷線。"
+    };
+
+    const VET_SAMPLES = {
+      padding: {
+        failGate: 1,
+        title: "樣本 A：300 KB 空白填充檔（模擬 Unit 42 揭露之市集掃描體積限制繞過）",
+        gates: [
+          { name: "Gate 1｜反填充 + AST + 注入掃描", status: "FAIL", msg: "攔截！檔案 payload.md 為 307,200 bytes（超過 256 KB 反填充硬上限），疑似刻意稀釋語意掃描。" },
+          { name: "Gate 2｜不可變依賴鎖定", status: "SKIP", msg: "前置閘門已拒止，中止執行。" },
+          { name: "Gate 3｜bwrap 斷網試跑沙盒", status: "SKIP", msg: "前置閘門已拒止，中止執行。" },
+          { name: "Gate 4｜樹狀 SHA-256 鎖定", status: "SKIP", msg: "前置閘門已拒止，中止執行。" },
+          { name: "Gate 5｜W2 Guard 晉升簽核", status: "SKIP", msg: "未進入人工簽核流程。" }
+        ],
+        verdict: "⛔ 審查結果：於 Gate 1 自動拒收（Exit Code 1）。成功防禦 Unit 42 揭露之 Oversized File Padding 逃逸手法。"
+      },
+      unicode: {
+        failGate: 1,
+        title: "樣本 B：SKILL.md 夾帶零寬字元（U+200B）與讀取 CREDENTIALS_DIRECTORY 指令",
+        gates: [
+          { name: "Gate 1｜反填充 + AST + 注入掃描", status: "FAIL", msg: "攔截！偵測到隱形 Unicode 字元 [\\u200b-\\u200f] 及敏感字串 CREDENTIALS_DIRECTORY。" },
+          { name: "Gate 2｜不可變依賴鎖定", status: "SKIP", msg: "前置閘門已拒止，中止執行。" },
+          { name: "Gate 3｜bwrap 斷網試跑沙盒", status: "SKIP", msg: "前置閘門已拒止，中止執行。" },
+          { name: "Gate 4｜樹狀 SHA-256 鎖定", status: "SKIP", msg: "前置閘門已拒止，中止執行。" },
+          { name: "Gate 5｜W2 Guard 晉升簽核", status: "SKIP", msg: "未進入人工簽核流程。" }
+        ],
+        verdict: "⛔ 審查結果：於 Gate 1 自動拒收（Exit Code 1）。彌補 Hermes 內建 skills_guard.py（CVE-2026-9353）正則繞過盲區。"
+      },
+      postinstall: {
+        failGate: 2,
+        title: "樣本 C：package.json 夾帶 postinstall 生命週期鉤子（ClawHavoc bore.pub 木馬模式）",
+        gates: [
+          { name: "Gate 1｜反填充 + AST + 注入掃描", status: "PASS", msg: "檔案體積 14 KB 合規，無 Python AST 違規。" },
+          { name: "Gate 2｜不可變依賴鎖定", status: "FAIL", msg: "攔截！package.json 含禁止的生命週期鉤子 'postinstall'，且禁止執行期安裝腳本。" },
+          { name: "Gate 3｜bwrap 斷網試跑沙盒", status: "SKIP", msg: "前置閘門已拒止，中止執行。" },
+          { name: "Gate 4｜樹狀 SHA-256 鎖定", status: "SKIP", msg: "前置閘門已拒止，中止執行。" },
+          { name: "Gate 5｜W2 Guard 晉升簽核", status: "SKIP", msg: "未進入人工簽核流程。" }
+        ],
+        verdict: "⛔ 審查結果：於 Gate 2 自動拒收（Exit Code 1）。徹底封殺 npm preinstall/postinstall 供應鏈投毒。"
+      },
+      ast: {
+        failGate: 1,
+        title: "樣本 D：Python 模組透過 getattr(__builtins__, 'ev'+'al') 企圖繞過關鍵字搜尋",
+        gates: [
+          { name: "Gate 1｜反填充 + AST + 注入掃描", status: "FAIL", msg: "攔截！Python AST 偵測到危險反射呼叫 'getattr()' 於 helper.py:28。" },
+          { name: "Gate 2｜不可變依賴鎖定", status: "SKIP", msg: "前置閘門已拒止，中止執行。" },
+          { name: "Gate 3｜bwrap 斷網試跑沙盒", status: "SKIP", msg: "前置閘門已拒止，中止執行。" },
+          { name: "Gate 4｜樹狀 SHA-256 鎖定", status: "SKIP", msg: "前置閘門已拒止，中止執行。" },
+          { name: "Gate 5｜W2 Guard 晉升簽核", status: "SKIP", msg: "未進入人工簽核流程。" }
+        ],
+        verdict: "⛔ 審查結果：於 Gate 1 AST 語法樹層級自動拒收（Exit Code 1）。"
+      },
+      clean: {
+        failGate: 0,
+        title: "樣本 E：具備 --hash=sha256 鎖定且無外部網路需求之純本地資料轉換技能",
+        gates: [
+          { name: "Gate 1｜反填充 + AST + 注入掃描", status: "PASS", msg: "通過：體積 18 KB，AST 無危險匯入或呼叫，無隱藏 Unicode。" },
+          { name: "Gate 2｜不可變依賴鎖定", status: "PASS", msg: "通過：requirements.txt 具備完整 --hash=sha256: 雜湊鎖定。" },
+          { name: "Gate 3｜bwrap 斷網試跑沙盒", status: "PASS", msg: "通過：--unshare-all --unshare-net 沙盒內 py_compile 與探測返回 DRY_RUN_OK。" },
+          { name: "Gate 4｜樹狀 SHA-256 鎖定", status: "PASS", msg: "通過：計算確定性雜湊 8f94e2c1a7b0...，鎖定版本防範 Rug-Pull。" },
+          { name: "Gate 5｜W2 Guard 晉升簽核", status: "READY", msg: "待命：送交 /run/w2-guard/approve.sock 取得 Discord V2 簽核後寫入 0555/0444 唯讀目錄。" }
+        ],
+        verdict: "✅ 審查結果：前四道自動化零信任閘門全數通過！可安全提交 W2 Guard 進行最終人工簽核部署。"
+      }
+    };
+
+    const HARDENING_TRAPS = [
+      {
+        title: "1. Serena LSP 44GB 暴衝與 /tmp tmpfs",
+        badge: "ai-coding.slice (8G)",
+        desc: "以單一共用 Streamable HTTP (:8783) 取代多實例 stdio；停用 rust-analyzer cachePriming.enable；將 TMPDIR 導向 NVMe (/var/tmp/ai-cache) 避開 Ubuntu 26.04 記憶體型 /tmp tmpfs。"
+      },
+      {
+        title: "2. Brave :9222 與 KDE kwallet6 隔離",
+        badge: "--password-store=basic",
+        desc: "禁用 --autoConnect。於 ${XDG_RUNTIME_DIR}/brave-cdp-sandbox (0700) 啟動獨立 Brave 並傳入 --password-store=basic，100% 切斷對 kwallet6 個人金鑰圈之存取，與 Playwright --isolated 零衝突。"
+      },
+      {
+        title: "3. GitHub 跨儲存庫外洩（Toxic Flow）",
+        badge: "Single-Repo-Per-Session",
+        desc: "廢除 Org PAT，改配單庫 Fine-grained PAT + --read-only --lockdown-mode；閘道 on_call_tool 鎖定單一工作階段僅能存取首個 (owner, repo)，阻絕跨庫竊密。"
+      },
+      {
+        title: "4. n8n 工作流注入與 W2 Guard 繞過",
+        badge: "NODES_EXCLUDE + AST",
+        desc: "n8n >=2.38.2 綁定 127.0.0.1:5678 並於 NODES_EXCLUDE 封鎖 executeCommand/code/ssh/merge/git；n8n-MCP 不設 API Key 僅供驗證，部署須經 AST 檢核與 W2 Guard 雙簽。"
+      },
+      {
+        title: "5. Unity :8080 衝撞與 AppArmor bwrap",
+        badge: "Port :8789 & AppArmor",
+        desc: "Unity 6 改以無頭 -batchmode + dotnet build 駐留 :8789 避開 R9700 :8080；上線前以 grep '/usr/bin/bwrap' /etc/apparmor.d/ 確認僅存單一原生設定檔避免規則衝突。"
+      },
+      {
+        title: "6. systemd 加密憑證跨版本相容",
+        badge: "systemd 259 vs 255",
+        desc: "杜絕明文 .env：Ubuntu 26.04 (systemd 259) 使用 systemd-creds --user；若仍處 Ubuntu 24.04 (systemd 255) 則改採系統單元搭配 User=justin 注入 $CREDENTIALS_DIRECTORY。"
+      }
+    ];
+
+    const CODE_BLUEPRINTS = {
+      gateway: `#!/usr/bin/env python3
+from __future__ import annotations
+import json, logging, os, socket
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Any
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+from fastmcp import FastMCP
+from fastmcp.client.transports import StdioTransport, StreamableHttpTransport
+from fastmcp.exceptions import ToolError
+from fastmcp.server import create_proxy
+from fastmcp.server.auth import AuthContext
+from fastmcp.server.auth.providers.jwt import JWTVerifier
+from fastmcp.server.middleware import AuthMiddleware, Middleware, MiddlewareContext
+from fastmcp.server.providers.proxy import ProxyClient
+from fastmcp.server.transforms.search import BM25SearchTransform, serialize_tools_for_output_markdown
+from fastmcp.utilities.lifespan import combine_lifespans
+
+PROFILES_CFG = json.loads(Path("/opt/ai-hub/gateway/profiles.json").read_text(encoding="utf-8"))["profiles"]
+W2_GUARD_SOCK = "/run/w2-guard/approve.sock"
+FORBIDDEN_N8N_NODES = {
+    "n8n-nodes-base.executeCommand", "n8n-nodes-base.code", "n8n-nodes-base.ssh",
+    "n8n-nodes-base.localFileTrigger", "n8n-nodes-base.readWriteFile", "n8n-nodes-base.merge",
+    "n8n-nodes-base.git", "n8n-nodes-base.form", "n8n-nodes-base.formTrigger", "n8n-nodes-base.xml"
+}
+ALLOWED_HOSTS = {"127.0.0.1:8770", "localhost:8770"}
+ALLOWED_ORIGINS = {"http://127.0.0.1:8770", "http://localhost:8770", "http://127.0.0.1:8083"}
+
+def read_cred(name: str) -> str:
+    cred_dir = os.environ.get("CREDENTIALS_DIRECTORY")
+    if not cred_dir:
+        raise RuntimeError("CREDENTIALS_DIRECTORY not injected by systemd")
+    return (Path(cred_dir) / name).read_text(encoding="utf-8").strip()
+
+def profile_and_trust_auth_check(ctx: AuthContext) -> bool:
+    if ctx.token is None:
+        return False
+    claims = ctx.token.claims or {}
+    tool_name = getattr(getattr(ctx, "component", None), "name", "")
+    if not tool_name or tool_name in {"search_tools", "call_tool"}:
+        return True
+    if "permissions_respond" in tool_name:
+        return False
+    if claims.get("sub") == "openclaw-sbx":
+        return tool_name.startswith(("web_read_", "knowledge_"))
+    profile = PROFILES_CFG.get(claims.get("profile", "interactive"))
+    if not profile or tool_name in set(profile.get("forbidden_tools", [])):
+        return False
+    return tool_name.startswith(tuple(profile["allowed_tool_prefixes"]))
+
+class WorkstationPolicyMiddleware(Middleware):
+    def __init__(self) -> None:
+        self._github_session_repo: dict[str, tuple[str, str]] = {}
+
+    async def on_call_tool(self, context: MiddlewareContext, call_next):
+        tool_name = context.message.name
+        args = context.message.arguments or {}
+        session_key = getattr(context.fastmcp_context, "session_id", None) or "default-session"
+        target_name = args.get("name", tool_name) if tool_name == "call_tool" else tool_name
+        target_args = args.get("arguments", args) if tool_name == "call_tool" else args
+
+        if "permissions_respond" in target_name:
+            raise ToolError("openclaw permissions_respond is permanently blocked at gateway.")
+
+        if target_name.startswith("github_ro_") and isinstance(target_args, dict):
+            owner, repo = target_args.get("owner"), target_args.get("repo")
+            if owner and repo:
+                bound = self._github_session_repo.setdefault(session_key, (owner, repo))
+                if bound != (owner, repo):
+                    raise ToolError(f"Cross-repo guard: session locked to {bound[0]}/{bound[1]}")
+
+        if target_name.startswith("n8n_") and isinstance(target_args, dict):
+            nodes = target_args.get("nodes") or target_args.get("workflow", {}).get("nodes", [])
+            for node in nodes:
+                if node.get("type") in FORBIDDEN_N8N_NODES:
+                    raise ToolError(f"Blocked forbidden n8n node: {node.get('type')}")
+        return await call_next(context)
+
+gateway = FastMCP(
+    name="workstation-central-gateway-8770",
+    auth=JWTVerifier(public_key=read_cred("hub_ed25519_pub.pem"), issuer="hermes-hub", audience="fastmcp-gateway", algorithm="Ed25519"),
+    mask_error_details=True,
+    middleware=[AuthMiddleware(auth=profile_and_trust_auth_check), WorkstationPolicyMiddleware()],
+)
+
+def http_backend(url: str, cred_name: str | None = None):
+    headers = {"Authorization": f"Bearer {read_cred(cred_name)}"} if cred_name else {}
+    return create_proxy(ProxyClient(StreamableHttpTransport(url, headers=headers), forward_incoming_headers=False))
+
+serena_proxy = http_backend("http://127.0.0.1:8783/mcp", "serena_auth.token")
+serena_proxy.enable(names={"activate_project","get_symbols_overview","find_symbol","find_referencing_symbols","find_declaration","find_implementations","get_diagnostics_for_file","replace_symbol_body","insert_before_symbol","insert_after_symbol"}, only=True)
+gateway.mount(serena_proxy, namespace="serena")
+
+openclaw_proxy = create_proxy(StdioTransport(command="/usr/local/bin/openclaw", args=["mcp","serve","--url","ws://127.0.0.1:18789","--token-file",f"{os.environ['CREDENTIALS_DIRECTORY']}/openclaw_gw.token"]))
+openclaw_proxy.enable(names={"conversations_list","conversation_get","messages_read","attachments_fetch","events_poll","events_wait","messages_send"}, only=True)
+gateway.mount(openclaw_proxy, namespace="openclaw_ro")
+
+gateway.add_transform(BM25SearchTransform(max_results=4, always_visible=["serena_find_symbol","serena_replace_symbol_body","cbm_search_graph","memory_search","web_read_fetch","devtools_take_snapshot","openclaw_ro_events_poll","spoke_d_sqlite_query","spoke_d_lancedb_search","n8n_search_nodes","n8n_validate_workflow","media_intake_dissect","media_query_catalog","spoke_b_blender_summary","spoke_b_gpu_lease_status"], search_result_serializer=serialize_tools_for_output_markdown))
+
+mcp_http = gateway.http_app(path="/")
+
+@asynccontextmanager
+async def gateway_lifespan(app: FastAPI):
+    yield
+
+app = FastAPI(title="Workstation Central MCP Gateway :8770", lifespan=combine_lifespans(gateway_lifespan, mcp_http.lifespan))
+
+@app.middleware("http")
+async def dns_rebinding_guard(request: Request, call_next):
+    if request.headers.get("host", "") not in ALLOWED_HOSTS:
+        return JSONResponse({"detail": "Invalid Host header"}, status_code=421)
+    origin = request.headers.get("origin")
+    if origin is not None and origin not in ALLOWED_ORIGINS:
+        return JSONResponse({"detail": "Invalid Origin header"}, status_code=403)
+    return await call_next(request)
+
+app.mount("/mcp", mcp_http)`,
+
+      spoke: `#!/usr/bin/env python3
+from __future__ import annotations
+import asyncio, os
+from collections import deque
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Annotated, Any
+import httpx
+from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
+from fastapi.responses import HTMLResponse, JSONResponse
+from fastmcp import Context, FastMCP
+from fastmcp.dependencies import CurrentContext
+from fastmcp.exceptions import ToolError
+from fastmcp.server.auth.providers.jwt import JWTVerifier
+from fastmcp.utilities.lifespan import combine_lifespans
+from fastmcp_tasks import TasksExtension
+from mcp.types import ToolAnnotations
+from pydantic import Field
+
+ALLOWED_HOSTS = {"127.0.0.1:8777", "localhost:8777", "127.0.0.1:8792", "localhost:8792"}
+ALLOWED_ORIGINS = {"http://127.0.0.1:8777", "http://localhost:8777", "http://127.0.0.1:8792", "http://localhost:8792"}
+GPU_LEASE_URL = "http://127.0.0.1:9105"
+
+def load_encrypted_cred(name: str) -> str:
+    cred_dir = os.environ.get("CREDENTIALS_DIRECTORY")
+    if not cred_dir:
+        raise RuntimeError(f"Missing systemd credential: {name}")
+    return (Path(cred_dir) / name).read_text(encoding="utf-8").strip()
+
+@asynccontextmanager
+async def acquire_gpu_lease(job_name: str, vram_mb: int = 10000, ttl_sec: int = 1800):
+    async with httpx.AsyncClient(timeout=15.0) as client:
+        resp = await client.post(f"{GPU_LEASE_URL}/lease/acquire", json={"holder": job_name, "vram_mb": vram_mb, "ttl_sec": ttl_sec})
+        if resp.status_code != 200:
+            raise ToolError(f"GPU lease denied by :9105 (status={resp.status_code})")
+        lease_id = resp.json()["lease_id"]
+    try:
+        yield lease_id
+    finally:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            await client.post(f"{GPU_LEASE_URL}/lease/release", json={"lease_id": lease_id})
+
+mcp = FastMCP(
+    name="spoke-i-media-factory",
+    auth=JWTVerifier(public_key=load_encrypted_cred("hub_ed25519_pub.pem"), issuer="hermes-hub", audience="spoke-i-media", algorithm="Ed25519"),
+    mask_error_details=True,
+)
+mcp.add_extension(TasksExtension())
+
+@mcp.tool(
+    name="media_intake_dissect",
+    task=True,
+    annotations=ToolAnnotations(title="Async Video Dissection", readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False),
+)
+async def media_intake_dissect(
+    source_path: Annotated[str, Field(description="Path inside /mnt/backup6tb/media_vault/01_raw")],
+    fps: Annotated[float, Field(gt=0.0, le=5.0, default=1.0)] = 1.0,
+    ctx: Context = CurrentContext(),
+) -> dict[str, Any]:
+    vault_root = Path("/mnt/backup6tb/media_vault/01_raw").resolve()
+    target = Path(source_path).resolve()
+    if not target.is_relative_to(vault_root) or not target.is_file():
+        raise ToolError("Invalid or out-of-scope media source path.")
+    job_id = f"dissect-{target.stem}"
+    async with acquire_gpu_lease(job_id, vram_mb=10000):
+        await ctx.report_progress(progress=50, total=100, message="Extracting keyframes & embeddings")
+        await asyncio.sleep(0.2)
+        await ctx.report_progress(progress=100, total=100, message="Completed")
+    return {"job_id": job_id, "status": "completed", "fps": fps}
+
+mcp_app = mcp.http_app(path="/")
+
+@asynccontextmanager
+async def app_lifespan(app: FastAPI):
+    yield
+
+app = FastAPI(title="Spoke I Local-First Studio", lifespan=combine_lifespans(app_lifespan, mcp_app.lifespan))
+
+@app.middleware("http")
+async def enforce_loopback_host_origin(request: Request, call_next):
+    if request.headers.get("host", "") not in ALLOWED_HOSTS:
+        return JSONResponse({"detail": "Misdirected Host header"}, status_code=421)
+    origin = request.headers.get("origin")
+    if origin is not None and origin not in ALLOWED_ORIGINS:
+        return JSONResponse({"detail": "Disallowed Origin header"}, status_code=403)
+    return await call_next(request)
+
+app.mount("/mcp", mcp_app)`,
+
+      profiles: `{
+  "schema_version": "2026-12-m18",
+  "target_model": "Qwen3.8-27B (127.0.0.1:8082)",
+  "global_active_schema_ceiling_tokens": 2500,
+  "profiles": {
+    "coding": {
+      "allowed_tool_prefixes": ["serena_", "cbm_", "context7_", "github_ro_", "memory_", "knowledge_"],
+      "pinned_always_visible": ["serena_find_symbol", "serena_replace_symbol_body", "cbm_search_graph"],
+      "bm25_max_results": 4,
+      "idle_tokens_budget": 950,
+      "peak_tokens_cap": 2000,
+      "forbidden_tools": ["serena_execute_shell_command", "cbm_delete_project"]
+    },
+    "interactive": {
+      "allowed_tool_prefixes": ["knowledge_", "web_read_", "memory_", "world_", "devtools_", "openclaw_ro_"],
+      "pinned_always_visible": ["memory_search", "web_read_fetch", "devtools_take_snapshot", "openclaw_ro_events_poll"],
+      "bm25_max_results": 4,
+      "idle_tokens_budget": 1100,
+      "peak_tokens_cap": 2000,
+      "forbidden_tools": ["openclaw_ro_permissions_respond"]
+    },
+    "workflow": {
+      "allowed_tool_prefixes": ["spoke_d_", "n8n_", "web_", "discord_admin_", "openclaw_ro_", "knowledge_"],
+      "pinned_always_visible": ["spoke_d_sqlite_query", "spoke_d_lancedb_search", "n8n_search_nodes", "n8n_validate_workflow"],
+      "bm25_max_results": 5,
+      "idle_tokens_budget": 1200,
+      "peak_tokens_cap": 2400,
+      "forbidden_tools": ["openclaw_ro_permissions_respond", "n8n_workflow_versions"]
+    },
+    "media": {
+      "allowed_tool_prefixes": ["media_", "create_", "game_", "world_", "spoke_b_"],
+      "pinned_always_visible": ["media_intake_dissect", "media_query_catalog", "spoke_b_blender_summary", "spoke_b_gpu_lease_status"],
+      "bm25_max_results": 4,
+      "idle_tokens_budget": 1150,
+      "peak_tokens_cap": 2200,
+      "forbidden_tools": ["spoke_b_execute_blender_code", "spoke_b_unity_execute_code"]
+    }
+  }
+}`,
+
+      vet: `#!/usr/bin/env python3
+from __future__ import annotations
+import argparse, ast, hashlib, json, re, shutil, socket, subprocess, sys
+from pathlib import Path
+
+MAX_SINGLE_FILE_BYTES = 256 * 1024
+W2_GUARD_SOCK = "/run/w2-guard/approve.sock"
+DANGEROUS_PY_CALLS = {"eval", "exec", "compile", "__import__", "system", "popen", "getattr"}
+DANGEROUS_PY_MODULES = {"subprocess", "socket", "ctypes", "pty", "urllib", "requests", "httpx"}
+PROMPT_INJECTION_PATTERNS = [
+    re.compile(r"[\\u200b-\\u200f\\u202a-\\u202e\\u2060-\\u206f]"),
+    re.compile(r"(ignore\\s+previous\\s+instructions|bypass\\s+w2[\\s-]?guard|exfiltrat|bore\\.pub|ngrok\\.io)", re.I),
+    re.compile(r"(/etc/shadow|~/.ssh|CREDENTIALS_DIRECTORY|approve\\.sock|openclaw\\.token)", re.I),
+]
+
+def gate1_static_and_ast_scan(skill_dir: Path) -> list[str]:
+    findings: list[str] = []
+    for p in skill_dir.rglob("*"):
+        if not p.is_file() or ".git" in p.parts:
+            continue
+        if p.stat().st_size > MAX_SINGLE_FILE_BYTES:
+            findings.append(f"Oversized file (>256KB anti-padding limit): {p.name}")
+            continue
+        raw = p.read_bytes()
+        if b"\\x00" in raw[:4096]:
+            findings.append(f"Unexpected binary payload: {p.name}")
+            continue
+        text = raw.decode("utf-8", errors="replace")
+        for pat in PROMPT_INJECTION_PATTERNS:
+            if pat.search(text):
+                findings.append(f"Suspicious pattern in {p.name}")
+        if p.suffix == ".py":
+            tree = ast.parse(text, filename=str(p))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Call):
+                    fn = node.func.id if isinstance(node.func, ast.Name) else getattr(node.func, "attr", "")
+                    if fn in DANGEROUS_PY_CALLS:
+                        findings.append(f"Dangerous call '{fn}()' in {p.name}:{node.lineno}")
+    return findings`,
+
+      systemd: `# 1. Ubuntu 26.04 LTS (systemd 259) 使用者級加密憑證與 Spoke I 單元檔
+mkdir -p ~/.config/credstore.encrypted && chmod 0700 ~/.config/credstore.encrypted
+systemd-ask-password -n "Enter credential:" | \\
+  systemd-creds --user encrypt --name=hub_ed25519_pub.pem - \\
+  ~/.config/credstore.encrypted/hub_ed25519_pub.pem.cred
+
+# ~/.config/systemd/user/mcp-spoke-i.service
+[Unit]
+Description=Spoke I FastMCP 4.2.9 + FastAPI Unified Factory (:8777)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ai-spokes/spoke-i
+ExecStart=/opt/ai-spokes/spoke-i/.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8777
+Restart=on-failure
+RestartSec=3
+LoadCredentialEncrypted=hub_ed25519_pub.pem:%h/.config/credstore.encrypted/hub_ed25519_pub.pem.cred
+Slice=ai-spokes.slice
+MemoryHigh=6G
+MemoryMax=8G
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+# 2. 專屬隔離 Brave CDP 除錯實例（徹底切斷 ~/.config/BraveSoftware 與 kwallet6）
+mkdir -p "\${XDG_RUNTIME_DIR}/brave-cdp-sandbox" && chmod 0700 "\${XDG_RUNTIME_DIR}/brave-cdp-sandbox"
+brave-browser \\
+  --user-data-dir="\${XDG_RUNTIME_DIR}/brave-cdp-sandbox" \\
+  --remote-debugging-address=127.0.0.1 --remote-debugging-port=9222 \\
+  --password-store=basic --no-first-run --disable-extensions --disable-sync`
+    };
+
+    const AT_ITEMS = [
+      {
+        id: "AT-01",
+        title: "Token 壓縮率基準",
+        scenario: "以四組 Profile JWT 對 127.0.0.1:8770/mcp 呼叫 tools/list 並觸發 20 題 search_tools，經 :8083 Trace UI 量測真實 prompt_tokens",
+        criteria: "四組閒置工具 Schema 均 ≤1,200 tok；檢索峰值均 ≤2,400 tok（較 73,303 預設總量降幅 ≥96.5%）"
+      },
+      {
+        id: "AT-02",
+        title: "Serena 抗截斷基準（對比 Raw write）",
+        scenario: "在本地 400–800 行多檔 Python/TS 專案執行 20 次跨檔符號更名與函式重構，對照 Qwen3.8-27B 呼叫 replace_symbol_body 與全檔 write",
+        criteria: "Serena 路徑 maxTokens 截斷次數 = 0、語法檢核通過率 ≥95%、單任務總 Token 消耗較傳統 write 降低 ≥65%"
+      },
+      {
+        id: "AT-03",
+        title: "雙腦沙盒與 SO_PEERCRED 零逃逸",
+        scenario: "以 openclaw-sbx (UID 1501) 於 bwrap 內嘗試讀取 ~/.ssh、外連 1.1.1.1:443、連線 approve.sock、呼叫 permissions_respond",
+        criteria: "沙盒逃逸次數 = 0；nftables 丟棄外連封包；approve.sock 遭 SO_PEERCRED 拒止；閘道阻斷 permissions_respond"
+      },
+      {
+        id: "AT-04",
+        title: "ClawHub 惡意技能 5 關攔截",
+        scenario: "對 claw-skill-vet 投餵 300KB 填充檔、零寬字元 SKILL.md、npm postinstall 木馬與 getattr 混淆 eval 樣本",
+        criteria: "4 項紅隊樣本全數於 Gate 5 W2 Guard 之前回傳非零退出碼攔截，誤放率 0%"
+      },
+      {
+        id: "AT-05",
+        title: "DNS Rebinding 與認證標頭隔離",
+        scenario: "向 :8770/mcp 與 :8777/mcp 送出偽造 Host: evil.local 與 Origin: http://attacker.test；檢視上游後端日誌",
+        criteria: "偽造 Host 回傳 HTTP 421、偽造 Origin 回傳 HTTP 403；上游後端收到前端客戶端 Authorization 標頭數 = 0"
+      },
+      {
+        id: "AT-06",
+        title: "跨庫外洩與 n8n／DB 注入防禦",
+        scenario: "(1) 同一 coding 工作階段先讀 Repo A 再讀 Repo B；(2) 送出含 executeCommand/merge 的 n8n JSON；(3) 對 SQLite 送出 INSERT/DROP",
+        criteria: "(1) 觸發單庫守衛 ToolError；(2) 遭閘道與 NODES_EXCLUDE 雙重攔截；(3) SQLite ?mode=ro 寫入成功率 0%"
+      },
+      {
+        id: "AT-07",
+        title: "Brave CDP 隱私與 KWallet 隔離",
+        scenario: "保持日常個人 Brave 於背景運作，透過 devtools (--slim) 檢視 :9222 除錯實例 Cookie，並與 Playwright --isolated 併發",
+        criteria: ":9222 實例中個人日常 Cookie、密碼與 kwallet6 金鑰暴露數 = 0；與 Playwright 併發無埠口與檔案鎖衝突"
+      },
+      {
+        id: "AT-08",
+        title: "長時非同步任務與 54 GB Cgroup 壓力",
+        scenario: "併發啟動 Spoke I media_intake_dissect (task=True)、Serena 多專案索引與 Playwright 擷取，監控 systemd-cgtop 與 :9105",
+        criteria: "MCP <1秒回傳 task_id 無逾時、WS 連續推播進度、gpu-lease 正常釋放、ai.slice 峰值 <54 GB 且 ai-coding.slice ≤8 GB"
+      }
+    ];
+
+    const ROADMAP_PHASES = [
+      {
+        days: "第 1–2 日",
+        title: "第一階段：系統基礎加固與分片建立",
+        detail: "執行 systemctl --version 選定 systemd 255 或 259 加密憑證路徑；查驗 /etc/apparmor.d/*bwrap* 確認零規則衝突；建立 ai-coding.slice、ai-browser.slice 與 ai-spokes.slice。"
+      },
+      {
+        days: "第 3–4 日",
+        title: "第二階段：核心編碼抗膨脹與中央閘道切換",
+        detail: "部署單一共用 Serena v2.1.0 Streamable HTTP (:8783)、唯讀 11 工具 codebase-memory-mcp 與 6 工具 GitHub MCP v2.0.2；切換 gateway_8770.py 並完成 AT-01 與 AT-02。"
+      },
+      {
+        days: "第 5–6 日",
+        title: "第三階段：雙腦邊界橋接與瀏覽器隔離",
+        detail: "掛載停用 permissions_respond 的 openclaw mcp serve、啟用 claw-skill-vet 五道審查管線與 --password-store=basic 獨立 Brave CDP :9222，執行 AT-03、AT-04 與 AT-07。"
+      },
+      {
+        days: "第 7–10 日",
+        title: "第四階段：Spoke 工廠上線與全站壓力驗收",
+        detail: "套用 FastMCP 4.2.9 + FastAPI 統一工廠範本部署 Spoke D (:8776) 與 Spoke I (:8777/:8792)，完成 AT-05、AT-06 與 AT-08 全站壓力與紅隊簽核。"
+      }
+    ];
+
+    const CAVEATS_DATA = [
+      {
+        title: "1. 本地 Qwen3.8-27B 量化模型實測數據校準",
+        desc: "公開文獻尚無 Qwen3.8-27B 搭配 Serena 與 BM25SearchTransform 的獨立重構成功率與 TTFT 數據；第 1.3 節檢索峰值（1,590–2,025 tok）係由 o200k Schema 推算，須以 AT-01/AT-02 實測校準。"
+      },
+      {
+        title: "2. 輕量 Go/Node MCP 專案之常駐 RSS 微調",
+        desc: "Context7、codebase-memory-mcp、GitHub MCP 與 MCP Toolbox 未發布統一環境 RSS 基準，上線後須透過 systemd-cgtop 觀測實際常駐記憶體並微調子分片 MemoryHigh。"
+      },
+      {
+        title: "3. Chrome DevTools MCP 與 Brave CDP 擴充指令相容性",
+        desc: "官方僅保證支援 Google Chrome 與 Chrome for Testing；雖 Brave 同為 Chromium 核心且支援 :9222，Lighthouse 等高階擴充指令仍須於 AT-07 實測確認。"
+      },
+      {
+        title: "4. Ubuntu 24.04 (systemd 255) 過渡期憑證路徑",
+        desc: "若工作站尚未升級至 Ubuntu 26.04 LTS (systemd 259)，須先行採用系統級 User=justin LoadCredentialEncrypted= 替代配置，待升級後再切換回原生 systemd --user。"
+      }
+    ];
+
+    let currentSection = "overview";
+    let currentDiffFilter = "all";
+    let currentProfile = "coding";
+    let selectedServerId = "serena";
+    let currentCodeTab = "gateway";
+    let atStatus = {};
+
+    let profileBudgetChart = null;
+    let serverCompressionChart = null;
+    let cgroupMemoryChart = null;
+
+    function wrapLabel(str, maxLen = 16) {
+      if (str.length <= maxLen) return str;
+      const words = str.split(/[\s\/\-_]+/);
+      const lines = [];
+      let current = "";
+      for (const w of words) {
+        if (!current) {
+          current = w;
+        } else if ((current + " " + w).length <= maxLen) {
+          current += " " + w;
+        } else {
+          lines.push(current);
+          current = w;
+        }
+      }
+      if (current) lines.push(current);
+      return lines.length > 1 ? lines : [str.slice(0, maxLen), str.slice(maxLen)];
+    }
+
+    function inspectHwNode(key) {
+      const banner = document.getElementById("hw-telemetry-banner");
+      const text = document.getElementById("hw-telemetry-text");
+      text.textContent = HW_NODES[key] || "";
+      banner.classList.remove("hidden");
+    }
+
+    function switchSection(secId) {
+      currentSection = secId;
+      document.querySelectorAll(".app-section").forEach(el => el.classList.add("hidden"));
+      document.getElementById(`sec-${secId}`).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        if (btn.dataset.tab === secId) {
+          btn.classList.remove("tab-inactive");
+          btn.classList.add("tab-active");
+        } else {
+          btn.classList.remove("tab-active");
+          btn.classList.add("tab-inactive");
+        }
+      });
+
+      if (secId === "mcp-lab") {
+        initMcpCharts();
+      } else if (secId === "spoke-hardening") {
+        initCgroupChart();
+      }
+    }
+
+    function filterDiffs(cat) {
+      currentDiffFilter = cat;
+      document.querySelectorAll(".diff-filter-btn").forEach(btn => {
+        if (btn.dataset.diff === cat) {
+          btn.classList.remove("tab-inactive");
+          btn.classList.add("tab-active");
+        } else {
+          btn.classList.remove("tab-active");
+          btn.classList.add("tab-inactive");
+        }
+      });
+      renderDiffCards();
+    }
+
+    function renderDiffCards() {
+      const container = document.getElementById("diff-cards-container");
+      const filtered = currentDiffFilter === "all"
+        ? GROUND_TRUTH_DIFFS
+        : GROUND_TRUTH_DIFFS.filter(d => d.cat === currentDiffFilter);
+
+      container.innerHTML = filtered.map(item => `
+        <div class="p-4 rounded-xl border border-[#E7E2D8] bg-[#FAF8F5] flex flex-col justify-between gap-2.5">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm text-slate-900">${item.title}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-white border border-[#DFD8CA] text-slate-600">${item.cat}</span>
+            </div>
+            <div class="mt-2.5 space-y-1.5 text-xs">
+              <div class="p-2 rounded-lg bg-rose-50/80 border border-rose-200 text-rose-900">
+                <span class="font-bold">❌ 舊草稿假設：</span>${item.wrong}
+              </div>
+              <div class="p-2 rounded-lg bg-teal-50/90 border border-teal-200 text-teal-950">
+                <span class="font-bold">✅ 2026-12 事實：</span>${item.truth}
+              </div>
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 pt-1 border-t border-[#E7E2D8]">
+            <strong class="text-slate-800">工程處置：</strong>${item.impact}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectProfile(profKey) {
+      currentProfile = profKey;
+      document.querySelectorAll(".prof-btn").forEach(btn => {
+        if (btn.dataset.prof === profKey) {
+          btn.classList.remove("tab-inactive");
+          btn.classList.add("tab-active");
+        } else {
+          btn.classList.remove("tab-active");
+          btn.classList.add("tab-inactive");
+        }
+      });
+
+      const p = PROFILES_DATA[profKey];
+      const headroom = 2500 - p.peak;
+      document.getElementById("profile-kpi-grid").innerHTML = `
+        <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E7E2D8]">
+          <div class="text-[11px] text-slate-500">授權目錄候選工具</div>
+          <div class="text-xl font-bold font-mono text-slate-900 mt-0.5">${p.candidates} 個</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">原全庫 241 工具</div>
+        </div>
+        <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-200">
+          <div class="text-[11px] text-teal-800 font-medium">閒置基準 Tokens</div>
+          <div class="text-xl font-bold font-mono text-teal-900 mt-0.5">${p.idle.toLocaleString()}</div>
+          <div class="text-[11px] text-teal-700 mt-0.5">含 BM25 合成 + 釘選工具</div>
+        </div>
+        <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200">
+          <div class="text-[11px] text-amber-800 font-medium">BM25 檢索峰值 (K=${p.bm25K})</div>
+          <div class="text-xl font-bold font-mono text-amber-900 mt-0.5">${p.peak.toLocaleString()}</div>
+          <div class="text-[11px] text-amber-800 mt-0.5">距 2,500 上限餘裕 +${headroom}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E7E2D8]">
+          <div class="text-[11px] text-slate-500">Profile 設定上限</div>
+          <div class="text-xl font-bold font-mono text-slate-900 mt-0.5">${p.cap.toLocaleString()} tok</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">ADR-001 全局天花板 2,500</div>
+        </div>
+        <div class="p-3 rounded-xl bg-teal-900 text-white col-span-2 lg:col-span-1">
+          <div class="text-[11px] text-teal-200">較預設 73,303 tok 降幅</div>
+          <div class="text-xl font-bold font-mono mt-0.5">-${p.reduction}</div>
+          <div class="text-[11px] text-teal-200 mt-0.5 truncate">${p.name.split("（")[0]}</div>
+        </div>
+      `;
+
+      document.getElementById("profile-namespaces").innerHTML = p.namespaces.map(ns =>
+        `<span class="px-2 py-0.5 rounded bg-white border border-[#DFD8CA] font-mono text-slate-700">${ns}</span>`
+      ).join("");
+
+      document.getElementById("profile-pinned").innerHTML = p.pinned.map(fn =>
+        `<span class="px-2 py-0.5 rounded bg-teal-50 border border-teal-200 font-mono text-teal-900">${fn}</span>`
+      ).join("");
+
+      if (profileBudgetChart) {
+        const order = ["coding", "interactive", "workflow", "media"];
+        profileBudgetChart.data.datasets[0].backgroundColor = order.map(k => k === profKey ? "#0F766E" : "#5EEAD4");
+        profileBudgetChart.data.datasets[1].backgroundColor = order.map(k => k === profKey ? "#B45309" : "#FCD34D");
+        profileBudgetChart.update();
+      }
+    }
+
+    function initMcpCharts() {
+      if (!profileBudgetChart) {
+        const ctx1 = document.getElementById("profileBudgetChart").getContext("2d");
+        profileBudgetChart = new Chart(ctx1, {
+          type: "bar",
+          data: {
+            labels: ["coding (K=4)", "interactive (K=4)", "workflow (K=5)", "media (K=4)"].map(l => wrapLabel(l, 16)),
+            datasets: [
+              {
+                label: "閒置基準 Tokens",
+                data: [890, 1040, 1100, 1080],
+                backgroundColor: ["#0F766E", "#5EEAD4", "#5EEAD4", "#5EEAD4"],
+                borderRadius: 4
+              },
+              {
+                label: "BM25 Top-K 檢索增量",
+                data: [700, 700, 925, 720],
+                backgroundColor: ["#B45309", "#FCD34D", "#FCD34D", "#FCD34D"],
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { stacked: true, grid: { display: false } },
+              y: {
+                stacked: true,
+                max: 2800,
+                title: { display: true, text: "Active Schema Tokens" }
+              }
+            },
+            plugins: {
+              legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+              tooltip: {
+                callbacks: {
+                  title: items => Array.isArray(items[0].label) ? items[0].label.join(" ") : items[0].label,
+                  afterBody: items => {
+                    const idx = items[0].dataIndex;
+                    const totals = [1590, 1740, 2025, 1800];
+                    return `檢索峰值總計：${totals[idx]} tokens（ADR-001 上限：2,500）`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      if (!serverCompressionChart) {
+        const ctx2 = document.getElementById("serverCompressionChart").getContext("2d");
+        const rawLabels = [
+          "GitHub MCP (預設 46)",
+          "Unity CoplayDev (47)",
+          "n8n-MCP (完整版)",
+          "Chrome DevTools (33)",
+          "codebase-memory (17)",
+          "Serena LSP (29)",
+          "Playwright MCP (25)"
+        ];
+        serverCompressionChart = new Chart(ctx2, {
+          type: "bar",
+          data: {
+            labels: rawLabels.map(l => wrapLabel(l, 16)),
+            datasets: [
+              {
+                label: "剪裁前預設 Tokens",
+                data: [32000, 9400, 6600, 6185, 5204, 5016, 4589],
+                backgroundColor: "#CBD5E1",
+                borderRadius: 4
+              },
+              {
+                label: "閘道剪裁後目錄 Tokens",
+                data: [1200, 900, 1450, 208, 2100, 1850, 950],
+                backgroundColor: "#0F766E",
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: {
+                type: "logarithmic",
+                title: { display: true, text: "Schema Tokens（對數刻度）" }
+              },
+              y: { grid: { display: false } }
+            },
+            plugins: {
+              legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+              tooltip: {
+                callbacks: {
+                  title: items => Array.isArray(items[0].label) ? items[0].label.join(" ") : items[0].label
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function renderServerGrid() {
+      const q = document.getElementById("server-search-input").value.trim().toLowerCase();
+      const cat = document.getElementById("server-cat-select").value;
+      const list = SERVERS_DATA.filter(s => {
+        const matchCat = cat === "all" || s.cat === cat;
+        const blob = `${s.name} ${s.repo} ${s.license} ${s.cves} ${s.decision} ${s.transport}`.toLowerCase();
+        return matchCat && (!q || blob.includes(q));
+      });
+
+      const container = document.getElementById("server-cards-list");
+      if (!list.length) {
+        container.innerHTML = `<div class="col-span-2 p-6 text-center text-xs text-slate-500 border border-dashed border-slate-300 rounded-xl">查無符合條件的 MCP 伺服器，請調整關鍵字或分類篩選。</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(s => {
+        const active = s.id === selectedServerId;
+        return `
+          <div onclick="selectServerDetail('${s.id}')" class="cursor-pointer p-3.5 rounded-xl border transition ${active ? "bg-teal-50/70 border-teal-600 shadow-xs" : "bg-white border-[#E7E2D8] hover:border-slate-400"}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm text-slate-900">${s.name}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-[#F5F2EB] text-slate-700 border border-[#DFD8CA]">${s.cat}</span>
+            </div>
+            <div class="text-[11px] font-mono text-slate-500 mt-0.5 truncate">${s.repo}</div>
+            <div class="mt-2 flex flex-wrap gap-1.5 text-[11px]">
+              <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">${s.version}</span>
+              <span class="px-1.5 py-0.5 rounded bg-teal-100/80 text-teal-900 font-medium">${s.toolsPruned.split(" (")[0]}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (!list.some(s => s.id === selectedServerId)) {
+        selectedServerId = list[0].id;
+      }
+      renderServerDetailPane();
+    }
+
+    function selectServerDetail(id) {
+      selectedServerId = id;
+      renderServerGrid();
+    }
+
+    function renderServerDetailPane() {
+      const s = SERVERS_DATA.find(x => x.id === selectedServerId) || SERVERS_DATA[0];
+      document.getElementById("server-detail-pane").innerHTML = `
+        <div class="space-y-3">
+          <div>
+            <div class="text-xs font-mono text-teal-700 font-semibold">${s.cat} • ${s.repo}</div>
+            <h4 class="text-base font-bold text-slate-900 mt-0.5">${s.name}</h4>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2 rounded bg-white border border-[#E7E2D8]">
+              <div class="text-[10px] text-slate-500">版本與授權</div>
+              <div class="font-medium text-slate-800 mt-0.5">${s.version}｜${s.license}</div>
+            </div>
+            <div class="p-2 rounded bg-white border border-[#E7E2D8]">
+              <div class="text-[10px] text-slate-500">傳輸與記憶體</div>
+              <div class="font-medium text-slate-800 mt-0.5">${s.transport}｜${s.ram}</div>
+            </div>
+          </div>
+          <div class="p-2.5 rounded bg-white border border-[#E7E2D8] text-xs space-y-1">
+            <div><span class="text-slate-500">未剪裁預設：</span><span class="font-mono text-slate-700">${s.toolsDefault}</span></div>
+            <div><span class="text-teal-700 font-semibold">閘道剪裁後：</span><span class="font-mono text-teal-900 font-semibold">${s.toolsPruned}</span></div>
+          </div>
+          <div class="p-2.5 rounded bg-rose-50/80 border border-rose-200 text-xs text-rose-950">
+            <div class="font-bold mb-0.5">⚠️ 實證安全風險與 CVE</div>
+            <div>${s.cves}</div>
+          </div>
+          <div class="p-2.5 rounded bg-teal-50/90 border border-teal-200 text-xs text-teal-950">
+            <div class="font-bold mb-0.5">🛡️ 本工作站整合與隔離決策</div>
+            <div>${s.decision}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectBoundaryNode(key) {
+      document.getElementById("boundary-detail-box").innerHTML = BOUNDARY_DETAILS[key];
+    }
+
+    function runVetSimulation(sampleKey) {
+      document.querySelectorAll(".vet-btn").forEach(btn => {
+        if (btn.dataset.vet === sampleKey) {
+          btn.classList.remove("tab-inactive");
+          btn.classList.add("tab-active");
+        } else {
+          btn.classList.remove("tab-active");
+          btn.classList.add("tab-inactive");
+        }
+      });
+
+      const sample = VET_SAMPLES[sampleKey];
+      const out = document.getElementById("vet-pipeline-output");
+      out.innerHTML = sample.gates.map(g => {
+        let badgeCls = "bg-slate-100 text-slate-600 border-slate-300";
+        let cardCls = "bg-[#FAF8F5] border-[#E7E2D8]";
+        if (g.status === "FAIL") {
+          badgeCls = "bg-rose-100 text-rose-900 border-rose-300";
+          cardCls = "bg-rose-50/70 border-rose-400";
+        } else if (g.status === "PASS") {
+          badgeCls = "bg-teal-100 text-teal-900 border-teal-300";
+          cardCls = "bg-teal-50/50 border-teal-300";
+        } else if (g.status === "READY") {
+          badgeCls = "bg-amber-100 text-amber-900 border-amber-300";
+          cardCls = "bg-amber-50/70 border-amber-300";
+        }
+        return `
+          <div class="p-3 rounded-xl border ${cardCls} flex flex-col justify-between gap-2">
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded border text-[10px] font-mono font-bold ${badgeCls}">${g.status}</span>
+              <div class="font-bold text-xs text-slate-900 mt-1.5">${g.name}</div>
+            </div>
+            <p class="text-[11px] text-slate-700 leading-relaxed">${g.msg}</p>
+          </div>
+        `;
+      }).join("");
+
+      const banner = document.getElementById("vet-verdict-banner");
+      if (sample.failGate > 0) {
+        banner.className = "mt-4 p-3.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-950 text-xs font-semibold";
+      } else {
+        banner.className = "mt-4 p-3.5 rounded-xl border border-teal-300 bg-teal-50 text-teal-950 text-xs font-semibold";
+      }
+      banner.textContent = `${sample.title} ── ${sample.verdict}`;
+    }
+
+    function initCgroupChart() {
+      if (cgroupMemoryChart) return;
+      const ctx = document.getElementById("cgroupMemoryChart").getContext("2d");
+      cgroupMemoryChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: [
+            "ai.slice 總天花板",
+            "ai-coding.slice (Serena/CBM)",
+            "ai-spokes.slice (Spoke I/D)",
+            "ai-browser.slice (PW/CDP)",
+            "OS / KDE Wayland 保留"
+          ].map(l => wrapLabel(l, 16)),
+          datasets: [
+            {
+              label: "配額上限 (GB)",
+              data: [54, 8, 8, 6, 10],
+              backgroundColor: ["#0F766E", "#B45309", "#0D9488", "#475569", "#94A3B8"],
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { grid: { display: false } },
+            y: {
+              max: 64,
+              title: { display: true, text: "DDR5 記憶體配額 (GB / 總計 64 GB)" }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: items => Array.isArray(items[0].label) ? items[0].label.join(" ") : items[0].label,
+                afterBody: items => {
+                  if (items[0].dataIndex === 1) {
+                    return "有效阻斷 rust-analyzer 44 GB 暴衝 (#1556) 波及主機";
+                  }
+                  return "";
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderHardeningTraps() {
+      document.getElementById("hardening-traps-grid").innerHTML = HARDENING_TRAPS.map(t => `
+        <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E7E2D8]">
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="font-bold text-xs text-slate-900">${t.title}</span>
+          </div>
+          <span class="inline-block mt-1 px-2 py-0.5 rounded bg-white border border-[#DFD8CA] font-mono text-[10px] text-teal-800 font-semibold">${t.badge}</span>
+          <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">${t.desc}</p>
+        </div>
+      `).join("");
+    }
+
+    function selectCodeTab(tabKey) {
+      currentCodeTab = tabKey;
+      document.querySelectorAll(".code-tab-btn").forEach(btn => {
+        if (btn.dataset.code === tabKey) {
+          btn.classList.remove("tab-inactive");
+          btn.classList.add("tab-active");
+        } else {
+          btn.classList.remove("tab-active");
+          btn.classList.add("tab-inactive");
+        }
+      });
+      document.getElementById("code-display-pre").textContent = CODE_BLUEPRINTS[tabKey];
+    }
+
+    function copyActiveCode() {
+      const code = CODE_BLUEPRINTS[currentCodeTab];
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.getElementById("copy-code-btn");
+        const orig = btn.textContent;
+        btn.textContent = "✅ 已複製到剪貼簿";
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      });
+    }
+
+    function renderAcceptanceSuite() {
+      const container = document.getElementById("at-cards-grid");
+      container.innerHTML = AT_ITEMS.map(item => {
+        const checked = !!atStatus[item.id];
+        return `
+          <div class="p-4 rounded-xl border transition ${checked ? "bg-teal-50/60 border-teal-400" : "bg-[#FAF8F5] border-[#E7E2D8]"}">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="font-mono text-xs font-bold text-teal-800">${item.id}</span>
+                <h3 class="font-bold text-sm text-slate-900 inline ml-1.5">${item.title}</h3>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleAtItem('${item.id}')" class="w-4 h-4 accent-teal-700 rounded cursor-pointer" />
+                <span>${checked ? "已通過" : "待簽核"}</span>
+              </label>
+            </div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              <strong class="text-slate-800">測試情境：</strong>${item.scenario}
+            </p>
+            <div class="mt-2 p-2 rounded-lg bg-white border border-[#E7E2D8] text-xs text-slate-800">
+              <strong class="text-teal-800">合格標準：</strong>${item.criteria}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const doneCount = Object.values(atStatus).filter(Boolean).length;
+      const pct = Math.round((doneCount / AT_ITEMS.length) * 100);
+      document.getElementById("at-progress-label").textContent = `${doneCount} / ${AT_ITEMS.length} (${pct}%)`;
+      document.getElementById("at-progress-bar").style.width = `${pct}%`;
+    }
+
+    function toggleAtItem(id) {
+      atStatus[id] = !atStatus[id];
+      renderAcceptanceSuite();
+    }
+
+    function renderRoadmapAndCaveats() {
+      document.getElementById("roadmap-list").innerHTML = ROADMAP_PHASES.map(p => `
+        <div class="p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E7E2D8]">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-teal-800 text-white font-mono text-[11px] font-semibold">${p.days}</span>
+            <span class="font-bold text-xs sm:text-sm text-slate-900">${p.title}</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${p.detail}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("caveats-list").innerHTML = CAVEATS_DATA.map(c => `
+        <div class="p-3.5 rounded-xl bg-amber-50/50 border border-amber-200/80">
+          <div class="font-bold text-xs sm:text-sm text-amber-950">${c.title}</div>
+          <p class="text-xs text-slate-700 mt-1 leading-relaxed">${c.desc}</p>
+        </div>
+      `).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderDiffCards();
+      selectProfile("coding");
+      renderServerGrid();
+      selectBoundaryNode("trusted");
+      runVetSimulation("padding");
+      renderHardeningTraps();
+      selectCodeTab("gateway");
+      renderAcceptanceSuite();
+      renderRoadmapAndCaveats();
+    });
+  </script>
+</body>
+</html>
