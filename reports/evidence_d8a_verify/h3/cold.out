@@ -1,0 +1,5 @@
+20:09:50 === group d8a_verify_cold profile=iq3s clips=1 agents=[] llm=['active profile: iq3s (ai-llm-iq3s.service)']
+20:09:51 clip 1: reroll HTTP 409 {"detail":"production contract blocked render: H3_PROMPT_CONTRACT_AUDIT_FAILED: SHADOW_ORIGIN (server-recompiled prompt does not match)"}
+20:09:51 clip path failed before rendering; agents NOT started
+20:09:51 ComfyUI executing first clip; starting agents
+20:09:51 === group d8a_verify_cold done; oom lines=0

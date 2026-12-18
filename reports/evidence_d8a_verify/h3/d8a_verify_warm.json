@@ -1,0 +1,109 @@
+{
+ "group": "d8a_verify_warm",
+ "profile": "iq3s",
+ "n_clips": 3,
+ "agents": [],
+ "parent_candidate": "f2ff267b-d220-4fa1-82f8-0b14477f30f3",
+ "t_start": 1797595791.0992897,
+ "swap_used0_kib": 32,
+ "memavail0_kib": 42604664,
+ "cg0": {
+  "ai-llm": {
+   "low": 0,
+   "high": 503,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "ai-comfyui": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "h3-studio": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "agent(self)": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  }
+ },
+ "journal_since": "2026-12-18 20:09:51",
+ "render_running_at": 1797595791.4142704,
+ "renders_done_at": 1797595791.4144113,
+ "t_end": 1797595791.4144757,
+ "clips": [
+  {
+   "rejected_cand": 82,
+   "t_request": 1797595791.4018645,
+   "http": null,
+   "t_response": 1797595791.401866,
+   "plan_submit_s": 0.0,
+   "resp_keys": {
+    "auto_status": "MANUAL_WAITING",
+    "clip_status": "PROMPT_READY",
+    "note": "already rejected"
+   },
+   "reroll_http": 409,
+   "error": "{\"detail\":\"production contract blocked render: H3_PROMPT_CONTRACT_AUDIT_FAILED: SHADOW_ORIGIN (server-recompiled prompt does not match)\"}"
+  }
+ ],
+ "agents_res": [],
+ "swap_used1_kib": 32,
+ "cg1": {
+  "ai-llm": {
+   "low": 0,
+   "high": 503,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "ai-comfyui": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "h3-studio": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  },
+  "agent(self)": {
+   "low": 0,
+   "high": 0,
+   "max": 0,
+   "oom": 0,
+   "oom_kill": 0,
+   "oom_group_kill": 0,
+   "sock_throttled": 0
+  }
+ },
+ "oom_kernel_lines": 0
+}

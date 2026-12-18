@@ -1,0 +1,57 @@
+{
+ "graph": "/mnt/c/ai_projects/agent-autonomy-lab/reports/evidence_d8a_verify/h3/h3_c78_reference_graph.json",
+ "journal_since": "2026-12-18 20:10:58",
+ "runs": [
+  {
+   "tag": "cold",
+   "prompt_id": "3613e81a-4801-4ffa-aac8-4e92076be843",
+   "seed": 111525471636144228,
+   "status": "success",
+   "exec_s": 91.75,
+   "wall_s": 92.19,
+   "outputs": [
+    "cold_00002_.mp4"
+   ],
+   "error": null
+  },
+  {
+   "tag": "warm1",
+   "prompt_id": "be538130-7904-4044-8f70-ccd1f77f781e",
+   "seed": 5137211640592776019,
+   "status": "success",
+   "exec_s": 88.65,
+   "wall_s": 90.14,
+   "outputs": [
+    "warm1_00002_.mp4"
+   ],
+   "error": null
+  },
+  {
+   "tag": "warm2",
+   "prompt_id": "c702eaac-7e33-4fed-9300-e64f25c67a7c",
+   "seed": 5185134708842129046,
+   "status": "success",
+   "exec_s": 88.19,
+   "wall_s": 90.21,
+   "outputs": [
+    "warm2_00002_.mp4"
+   ],
+   "error": null
+  },
+  {
+   "tag": "warm3",
+   "prompt_id": "0988847c-01fa-4808-95c9-e50735e8ae3f",
+   "seed": 4266506465252910690,
+   "status": "success",
+   "exec_s": 88.33,
+   "wall_s": 90.27,
+   "outputs": [
+    "warm3_00002_.mp4"
+   ],
+   "error": null
+  }
+ ],
+ "ready_after_restart_s": 5.0,
+ "comfy_log_hits": [],
+ "kernel_hits": []
+}

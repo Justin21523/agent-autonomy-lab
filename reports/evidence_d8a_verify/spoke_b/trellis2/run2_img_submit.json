@@ -1,0 +1,114 @@
+{
+  "ok": true,
+  "authorized": true,
+  "job_id": "d8a_verify_iron_lantern_img_a2f6e662",
+  "asset_id": "d8a_verify_iron_lantern_img",
+  "status": "PUBLISHED",
+  "profile": "personal_unrestricted",
+  "category": "prop",
+  "asset_type": "prop",
+  "reference_count": 1,
+  "state": {
+    "job_id": "d8a_verify_iron_lantern_img_a2f6e662",
+    "asset_id": "d8a_verify_iron_lantern_img",
+    "category": "prop",
+    "profile": "personal_unrestricted",
+    "status": "PUBLISHED",
+    "current_stage": "TIER2_VLM",
+    "input_path": "/mnt/c/ai_projects/3d-factory/artifacts/staging/d8a_verify_iron_lantern_img_a2f6e662/generated_raw.glb",
+    "needs_generation": true,
+    "generation_route": {
+      "input_mode": "image_to_3d",
+      "mesh_engine": "trellis32",
+      "backend": "comfy",
+      "part_split": false,
+      "bg_remover": "birefnet",
+      "concept_engine": "flux",
+      "components": [
+        "bg:birefnet",
+        "trellis32"
+      ],
+      "licenses": [
+        "MIT",
+        "MIT"
+      ]
+    },
+    "staging_dir": "/mnt/c/ai_projects/3d-factory/artifacts/staging/d8a_verify_iron_lantern_img_a2f6e662",
+    "manifest_path": "/mnt/c/ai_projects/3d-factory/artifacts/staging/d8a_verify_iron_lantern_img_a2f6e662/asset_manifest.json",
+    "published_dir": "/mnt/c/ai_projects/3d-factory/artifacts/published/prop/d8a_verify_iron_lantern_img",
+    "quarantine_dir": null,
+    "retry_count": 0,
+    "max_retries": 2,
+    "stages": {
+      "generate": {
+        "passed": true,
+        "dry_run": false,
+        "gpu_lease_tag": "3d-factory:d8a_verify_iron_lantern_img:gen",
+        "engine": "trellis32",
+        "elapsed_s": 42.7,
+        "worker_meta": {
+          "mode": "image_to_3d",
+          "engine": "trellis32",
+          "out_glb": "/mnt/c/ai_projects/3d-factory/artifacts/staging/d8a_verify_iron_lantern_img_a2f6e662/generated_raw.glb",
+          "concept_path": null,
+          "front_rgba": "/mnt/c/ai_projects/3d-factory/artifacts/staging/d8a_verify_iron_lantern_img_a2f6e662/gen_work/front_rgba.png",
+          "vram_before_mib": 525,
+          "vram_peak_mib": 535,
+          "elapsed_s": 42.23,
+          "vram_profile": {
+            "upsample": 1024,
+            "tier": "16gb"
+          },
+          "fallback": {
+            "attempts": 1,
+            "cascade": 1,
+            "oom": false,
+            "fallback": false
+          },
+          "upsample_precheck": {
+            "in_scope": false,
+            "skip_upsample": false
+          }
+        }
+      },
+      "retopo_bake": {
+        "passed": true,
+        "tris_after": 14000
+      },
+      "tier1_qc": {
+        "passed": true,
+        "rc": 0,
+        "report": "/mnt/c/ai_projects/3d-factory/artifacts/staging/d8a_verify_iron_lantern_img_a2f6e662/tier1_qc_report.json"
+      },
+      "tier2_vlm": {
+        "passed": true,
+        "rc": 0,
+        "report": "/mnt/c/ai_projects/3d-factory/artifacts/staging/d8a_verify_iron_lantern_img_a2f6e662/tier2_vlm_audit.json"
+      }
+    },
+    "last_error": null,
+    "created_at": "2026-12-18T20:26:24+08:00",
+    "updated_at": "2026-12-18T20:27:26+08:00",
+    "options": {
+      "prompt": "",
+      "reference_images": [
+        "/mnt/c/ai_projects/3d-factory/artifacts/staging/d8a_verify_iron_lantern_36cba3d5/concept_2d/concept_rgba_try0.png"
+      ],
+      "input_mode": "image_to_3d",
+      "mesh_engine": "trellis32",
+      "part_split": false,
+      "hero_split": null,
+      "dry_run_gen": false,
+      "target_tris": 0,
+      "tex_size": 1024,
+      "cpu_fallback": true,
+      "rigged": false,
+      "enable_rigging": false,
+      "motion_prompts": [],
+      "mock_vlm": false,
+      "mock_verdict": null
+    },
+    "asset_type": "prop",
+    "pipeline_telemetry_path": "/mnt/c/ai_projects/3d-factory/artifacts/staging/d8a_verify_iron_lantern_img_a2f6e662/pipeline_telemetry.json"
+  }
+}

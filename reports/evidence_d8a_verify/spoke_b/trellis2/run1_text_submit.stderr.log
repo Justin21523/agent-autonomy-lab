@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/justin/miniconda3/envs/ai_env/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/justin/miniconda3/envs/ai_env/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/mnt/c/ai_projects/3d-factory/src/discord_bot/hermes_bridge.py", line 294, in <module>
+    sys.exit(main())
+  File "/mnt/c/ai_projects/3d-factory/src/discord_bot/hermes_bridge.py", line 288, in main
+    rc, res = run_cli(argv)
+  File "/mnt/c/ai_projects/3d-factory/src/discord_bot/hermes_bridge.py", line 148, in run_cli
+    res = handle_gen3d(
+  File "/mnt/c/ai_projects/3d-factory/src/discord_bot/handlers.py", line 191, in handle_gen3d
+    state = run_asset_dag(state["job_id"], artifacts_root=artifacts_root)
+  File "/mnt/c/ai_projects/3d-factory/src/asset_factory/dag_orchestrator.py", line 502, in run_asset_dag
+    c2d_res = generate_and_verify_concept_2d(
+  File "/mnt/c/ai_projects/3d-factory/src/asset_factory/generators/dispatcher.py", line 732, in generate_and_verify_concept_2d
+    for line in stdout_txt.splitlines():
+NameError: name 'stdout_txt' is not defined

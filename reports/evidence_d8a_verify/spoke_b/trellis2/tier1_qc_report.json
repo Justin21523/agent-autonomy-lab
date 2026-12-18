@@ -1,0 +1,389 @@
+{
+  "passed": true,
+  "profile": "prop",
+  "profile_resolved": "prop",
+  "profile_aliases": {
+    "env": "modular"
+  },
+  "asset_class": "master",
+  "rig_type": "humanoid",
+  "input": "/mnt/c/ai_projects/3d-factory/artifacts/staging/d8a_verify_iron_lantern_img_a2f6e662/asset_master.glb",
+  "blender_version": "4.5.17 LTS",
+  "timestamp": "2026-12-18T20:27:11+08:00",
+  "thresholds": {
+    "max_non_manifold_edges": 0,
+    "max_non_manifold_verts": 0,
+    "max_loose_verts": 0,
+    "max_loose_edges": 0,
+    "allow_open_surface": false,
+    "require_positive_volume": true,
+    "max_zero_area_faces": 0,
+    "max_non_finite_verts": 0,
+    "max_degenerate_edges": 0,
+    "degenerate_edge_length_m": 1e-05,
+    "zero_area_eps": 1e-08,
+    "max_disconnected_shells": 1,
+    "max_micro_fragment_faces": 20,
+    "micro_fragment_volume_ratio": 0.005,
+    "max_tris": 18000,
+    "max_tris_hard_cap": 18000,
+    "lod_budgets": {
+      "lod0": 18000,
+      "lod1": 6000,
+      "lod2": 2000
+    },
+    "require_uv": true,
+    "require_uv_within_unit_square": true,
+    "max_uv_out_of_bounds_loops": 0,
+    "min_uv_utilization": 0.7,
+    "uv_utilization_hard_fail": false,
+    "max_uv_overlap_ratio": 0.001,
+    "uv_overlap_hard_fail": false,
+    "uv_raster_resolution": 512,
+    "uv_max_triangles": 100000,
+    "require_normalized_skin_weights": true,
+    "min_skin_influences": 1,
+    "max_skin_influences": 4,
+    "skin_weight_sum_tol": 0.0001,
+    "skin_weight_eps": 1e-06,
+    "grounding_tol_m": 0.02,
+    "min_dimension_m": 0.0001,
+    "max_dimension_m": 100.0,
+    "asset_class": "master",
+    "forbidden_gltf_extensions": [
+      "KHR_draco_mesh_compression",
+      "KHR_mesh_quantization",
+      "EXT_meshopt_compression"
+    ],
+    "critical_gltf_warning_codes": [
+      "ACCESSOR_WEIGHTS_NON_NORMALIZED",
+      "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE"
+    ],
+    "require_gltf_validator_zero_errors": true,
+    "gltf_validator_timeout_s": 60,
+    "allow_empty_material_slots": false,
+    "allow_unbound_textures": false,
+    "require_pot_textures": false,
+    "weld_dist": 1e-06,
+    "profile_resolved": "prop"
+  },
+  "gate_count": 9,
+  "gate_summary": {
+    "total": 9,
+    "pass": 7,
+    "fail": 0,
+    "warn": 1,
+    "skip": 1,
+    "failed_gates": [],
+    "skipped_gates": [
+      "G7_skin_weight_integrity"
+    ]
+  },
+  "gates": [
+    {
+      "id": "G1_manifold_topology",
+      "name": "Closed manifold / non-manifold edges+verts / loose elements",
+      "status": "PASS",
+      "fail_reasons": [],
+      "warnings": [],
+      "evidence": {
+        "non_manifold_edges": 0,
+        "boundary_edges": 0,
+        "loose_verts": 0
+      },
+      "skip_reason": null
+    },
+    {
+      "id": "G2_normal_orientation",
+      "name": "Degenerate normals + positive signed volume (no inverted faces)",
+      "status": "PASS",
+      "fail_reasons": [],
+      "warnings": [],
+      "evidence": {
+        "signed_volume_m3": 0.06911992,
+        "degenerate_normals": 0
+      },
+      "skip_reason": null
+    },
+    {
+      "id": "G3_degenerate_geometry",
+      "name": "Zero-area faces / degenerate edges / non-finite verts",
+      "status": "PASS",
+      "fail_reasons": [],
+      "warnings": [],
+      "evidence": {
+        "zero_area_faces": 0,
+        "degenerate_edges": 0
+      },
+      "skip_reason": null
+    },
+    {
+      "id": "G4_floating_fragments",
+      "name": "Disconnected shells + micro-fragment analysis",
+      "status": "PASS",
+      "fail_reasons": [],
+      "warnings": [],
+      "evidence": {
+        "disconnected_shells": 1,
+        "micro_fragments": 0
+      },
+      "skip_reason": null
+    },
+    {
+      "id": "G5_lod_polycount_budget",
+      "name": "Tiered LOD0/LOD1/LOD2 triangle budget",
+      "status": "PASS",
+      "fail_reasons": [],
+      "warnings": [],
+      "evidence": {
+        "lod_budgets": {
+          "lod0": 18000,
+          "lod1": 6000,
+          "lod2": 2000
+        },
+        "lod_groups": {},
+        "total_tris": 14000,
+        "max_tris": 18000,
+        "max_tris_hard_cap": 18000
+      },
+      "skip_reason": null
+    },
+    {
+      "id": "G6_uv_integrity_and_utilization",
+      "name": "UV inside [0,1]^2 + coverage/utilisation + overlap estimate",
+      "status": "WARN",
+      "fail_reasons": [],
+      "warnings": [
+        "uv_utilization_low: coverage 0.5270 < 0.70 (raster 512x512)"
+      ],
+      "evidence": {
+        "uv_out_of_bounds_loops": 0,
+        "uv_out_of_bounds_verts": 0,
+        "uv_coverage_ratio_weighted": 0.527004,
+        "uv_coverage_ratio_min": 0.527004,
+        "uv_overlap_ratio_max": 0.0
+      },
+      "skip_reason": null
+    },
+    {
+      "id": "G7_skin_weight_integrity",
+      "name": "1 <= k <= 4 influences, |sum(w) - 1.0| < 1e-4",
+      "status": "SKIP",
+      "fail_reasons": [],
+      "warnings": [],
+      "evidence": {},
+      "skip_reason": "no armature / vertex group found in scene"
+    },
+    {
+      "id": "G8_grounding_and_metric_scale",
+      "name": "Grounding tolerance + metric AABB sanity",
+      "status": "PASS",
+      "fail_reasons": [],
+      "warnings": [],
+      "evidence": {
+        "min_z": 0.0,
+        "dimensions_m": [
+          0.650679,
+          0.478441,
+          1.000364
+        ]
+      },
+      "skip_reason": null
+    },
+    {
+      "id": "G9_gltf2_spec_and_extension_contract",
+      "name": "gltf_validator numErrors == 0 + Master extension contract",
+      "status": "PASS",
+      "fail_reasons": [],
+      "warnings": [],
+      "evidence": {
+        "asset_class": "master",
+        "asset_version": "2.0",
+        "extensions_used": [],
+        "extensions_required": [],
+        "primitive_extensions": [],
+        "validator_binary": "/mnt/c/ai_tools/media/gltf-tools/gltf-validate",
+        "validator_version": "2.0.0-dev.3.10",
+        "num_errors": 0,
+        "num_warnings": 0
+      },
+      "skip_reason": null
+    }
+  ],
+  "fail_reasons": [],
+  "warnings": [
+    "uv_utilization_low: coverage 0.5270 < 0.70 (raster 512x512)"
+  ],
+  "metrics": {
+    "mesh_object_count": 0,
+    "total_verts_raw": 15769,
+    "total_verts_welded": 6914,
+    "total_edges_welded": 21000,
+    "total_faces": 14000,
+    "total_tris": 14000,
+    "non_manifold_edges": 0,
+    "boundary_edges": 0,
+    "non_manifold_verts": 0,
+    "loose_verts": 0,
+    "loose_edges": 0,
+    "zero_area_faces": 0,
+    "degenerate_normals": 0,
+    "degenerate_edges": 0,
+    "non_finite_verts": 0,
+    "disconnected_shells": 1,
+    "micro_fragments": 0,
+    "signed_volume_m3": 0.06911992,
+    "aabb_min": [
+      -0.325169,
+      -0.239456,
+      0.0
+    ],
+    "aabb_max": [
+      0.32551,
+      0.238985,
+      1.000364
+    ],
+    "dimensions_m": [
+      0.650679,
+      0.478441,
+      1.000364
+    ],
+    "min_z": 0.0,
+    "meshes_without_uv": [],
+    "non_finite_uv_meshes": [],
+    "uv_out_of_bounds_loops": 0,
+    "uv_out_of_bounds_verts": 0,
+    "uv_coverage_ratio_min": 0.527004,
+    "uv_coverage_ratio_weighted": 0.527004,
+    "uv_overlap_ratio_max": 0.0,
+    "rigged_meshes": [],
+    "skin_verts_no_influence": 0,
+    "skin_verts_over_max_influences": 0,
+    "skin_verts_non_normalized_weights": 0,
+    "skin_max_influences_seen": 0,
+    "skin_max_abs_weight_sum_error": 0.0,
+    "empty_material_slots": 0,
+    "unbound_texture_nodes": 0,
+    "textures": [
+      {
+        "name": "base_color",
+        "width": 1024,
+        "height": 1024,
+        "is_pot": true
+      },
+      {
+        "name": "orm",
+        "width": 1024,
+        "height": 1024,
+        "is_pot": true
+      },
+      {
+        "name": "normal",
+        "width": 1024,
+        "height": 1024,
+        "is_pot": true
+      }
+    ],
+    "all_textures_pot": true,
+    "lod_groups": {},
+    "per_mesh": [
+      {
+        "name": "AssetLow",
+        "lod_level": null,
+        "verts_raw": 15769,
+        "verts_welded": 6914,
+        "faces": 14000,
+        "tris": 14000,
+        "non_manifold_edges": 0,
+        "non_manifold_verts": 0,
+        "loose_verts": 0,
+        "loose_edges": 0,
+        "zero_area_faces": 0,
+        "degenerate_edges": 0,
+        "non_finite_verts": 0,
+        "disconnected_shells": 1,
+        "micro_fragments": 0,
+        "signed_volume_m3": 0.06911992,
+        "uv_layers": 1,
+        "uv": {
+          "uv_loops": 42000,
+          "uv_triangles_analyzed": 14000,
+          "uv_out_of_bounds_loops": 0,
+          "uv_out_of_bounds_verts": 0,
+          "non_finite_uv_loops": 0,
+          "uv_min": [
+            0.005,
+            0.005
+          ],
+          "uv_max": [
+            0.995,
+            0.995
+          ],
+          "uv_area_sum": 0.338206,
+          "uv_coverage_ratio": 0.527004,
+          "uv_overlap_area": 0.0,
+          "uv_overlap_ratio": 0.0,
+          "uv_raster_resolution": 512
+        },
+        "skin_weights": null,
+        "material_slots": 1
+      }
+    ]
+  },
+  "gltf": {
+    "path": "/mnt/c/ai_projects/3d-factory/artifacts/staging/d8a_verify_iron_lantern_img_a2f6e662/asset_master.glb",
+    "format": ".glb",
+    "applicable": true,
+    "container": {
+      "container": "glb",
+      "magic_ok": true,
+      "version": 2,
+      "total_length": 3756212,
+      "chunks": [
+        {
+          "length": 1808,
+          "type": "JSON",
+          "aligned": true
+        },
+        {
+          "length": 3754376,
+          "type": "BIN",
+          "aligned": true
+        }
+      ]
+    },
+    "json_chunk_ok": true,
+    "document": {
+      "asset_version": "2.0",
+      "asset_generator": "Khronos glTF Blender I/O v4.5.51",
+      "extensions_used": [],
+      "extensions_required": [],
+      "primitive_extensions": [],
+      "num_meshes": 1,
+      "num_primitives": 1,
+      "num_images": 3,
+      "num_materials": 1,
+      "num_nodes": 1,
+      "num_accessors": 5,
+      "primitives_missing_position": 0
+    },
+    "forbidden_extensions_found": [],
+    "forbidden_extensions_list": [
+      "KHR_draco_mesh_compression",
+      "KHR_mesh_quantization",
+      "EXT_meshopt_compression"
+    ],
+    "validator": {
+      "available": true,
+      "binary": "/mnt/c/ai_tools/media/gltf-tools/gltf-validate",
+      "returncode": 0,
+      "stderr": "",
+      "validator_version": "2.0.0-dev.3.10",
+      "num_errors": 0,
+      "num_warnings": 0,
+      "num_infos": 0,
+      "num_hints": 0,
+      "messages": []
+    }
+  }
+}

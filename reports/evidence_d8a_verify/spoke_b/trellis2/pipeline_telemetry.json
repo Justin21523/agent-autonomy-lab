@@ -1,0 +1,16 @@
+{
+  "asset_id": "d8a_verify_iron_lantern_img",
+  "job_id": "d8a_verify_iron_lantern_img_a2f6e662",
+  "category": "prop",
+  "profile": "personal_unrestricted",
+  "routing": "standard_3d_gen",
+  "stage_timings_s": {
+    "generate_3d": 42.7
+  },
+  "vram_peak_mib": 535,
+  "retry_count": 0,
+  "oom_count": 0,
+  "concept_2d_attempts": 0,
+  "vlm_notes": "PASS",
+  "total_elapsed_s": 62.21
+}

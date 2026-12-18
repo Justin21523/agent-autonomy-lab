@@ -1,0 +1,9 @@
+{
+ "engine": "direct3d_s2",
+ "resolution": 512,
+ "shape_s": 54.0,
+ "shape_peak_mib": 13923,
+ "shape_faces": 543040,
+ "paint": false,
+ "total_s": 54.1
+}

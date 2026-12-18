@@ -1,0 +1,79 @@
+gpu-lease: lease #1 granted (HIGH, d8a-verify:direct3d_s2) after 0.1 s
+/mnt/c/ai_tools/3dgen/direct3d_s2/dinov2/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/mnt/c/ai_tools/3dgen/direct3d_s2/dinov2/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/mnt/c/ai_tools/3dgen/direct3d_s2/dinov2/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+[SPARSE] Backend: torchsparse, Attention: flash_attn
+[SPARSE][CONV] spconv algo: auto
+[ATTENTION] Using backend: flash_attn
+dense Sampling::   0%|          | 0/50 [00:00<?, ?it/s]dense Sampling::   2%|▏         | 1/50 [00:00<00:10,  4.54it/s]dense Sampling::   6%|▌         | 3/50 [00:00<00:06,  7.22it/s]dense Sampling::   8%|▊         | 4/50 [00:00<00:06,  7.23it/s]dense Sampling::  10%|█         | 5/50 [00:00<00:06,  7.24it/s]dense Sampling::  12%|█▏        | 6/50 [00:00<00:06,  7.24it/s]dense Sampling::  14%|█▍        | 7/50 [00:00<00:05,  7.24it/s]dense Sampling::  16%|█▌        | 8/50 [00:01<00:05,  7.23it/s]dense Sampling::  18%|█▊        | 9/50 [00:01<00:05,  7.24it/s]dense Sampling::  20%|██        | 10/50 [00:01<00:05,  7.25it/s]dense Sampling::  22%|██▏       | 11/50 [00:01<00:05,  7.25it/s]dense Sampling::  24%|██▍       | 12/50 [00:01<00:05,  7.25it/s]dense Sampling::  26%|██▌       | 13/50 [00:01<00:05,  7.26it/s]dense Sampling::  28%|██▊       | 14/50 [00:01<00:04,  7.26it/s]dense Sampling::  30%|███       | 15/50 [00:02<00:04,  7.27it/s]dense Sampling::  32%|███▏      | 16/50 [00:02<00:04,  7.27it/s]dense Sampling::  34%|███▍      | 17/50 [00:02<00:04,  7.27it/s]dense Sampling::  36%|███▌      | 18/50 [00:02<00:04,  7.26it/s]dense Sampling::  38%|███▊      | 19/50 [00:02<00:04,  7.26it/s]dense Sampling::  40%|████      | 20/50 [00:02<00:04,  7.26it/s]dense Sampling::  42%|████▏     | 21/50 [00:02<00:03,  7.26it/s]dense Sampling::  44%|████▍     | 22/50 [00:03<00:03,  7.26it/s]dense Sampling::  46%|████▌     | 23/50 [00:03<00:03,  7.26it/s]dense Sampling::  48%|████▊     | 24/50 [00:03<00:03,  7.27it/s]dense Sampling::  50%|█████     | 25/50 [00:03<00:03,  7.27it/s]dense Sampling::  52%|█████▏    | 26/50 [00:03<00:03,  7.27it/s]dense Sampling::  54%|█████▍    | 27/50 [00:03<00:03,  7.27it/s]dense Sampling::  56%|█████▌    | 28/50 [00:03<00:03,  7.27it/s]dense Sampling::  58%|█████▊    | 29/50 [00:04<00:02,  7.27it/s]dense Sampling::  60%|██████    | 30/50 [00:04<00:02,  7.27it/s]dense Sampling::  62%|██████▏   | 31/50 [00:04<00:02,  7.27it/s]dense Sampling::  64%|██████▍   | 32/50 [00:04<00:02,  7.28it/s]dense Sampling::  66%|██████▌   | 33/50 [00:04<00:02,  7.27it/s]dense Sampling::  68%|██████▊   | 34/50 [00:04<00:02,  7.27it/s]dense Sampling::  70%|███████   | 35/50 [00:04<00:02,  7.27it/s]dense Sampling::  72%|███████▏  | 36/50 [00:04<00:01,  7.27it/s]dense Sampling::  74%|███████▍  | 37/50 [00:05<00:01,  7.27it/s]dense Sampling::  76%|███████▌  | 38/50 [00:05<00:01,  7.26it/s]dense Sampling::  78%|███████▊  | 39/50 [00:05<00:01,  7.25it/s]dense Sampling::  80%|████████  | 40/50 [00:05<00:01,  7.26it/s]dense Sampling::  82%|████████▏ | 41/50 [00:05<00:01,  7.26it/s]dense Sampling::  84%|████████▍ | 42/50 [00:05<00:01,  7.27it/s]dense Sampling::  86%|████████▌ | 43/50 [00:05<00:00,  7.27it/s]dense Sampling::  88%|████████▊ | 44/50 [00:06<00:00,  7.27it/s]dense Sampling::  90%|█████████ | 45/50 [00:06<00:00,  7.26it/s]dense Sampling::  92%|█████████▏| 46/50 [00:06<00:00,  7.26it/s]dense Sampling::  94%|█████████▍| 47/50 [00:06<00:00,  7.26it/s]dense Sampling::  96%|█████████▌| 48/50 [00:06<00:00,  7.26it/s]dense Sampling::  98%|█████████▊| 49/50 [00:06<00:00,  7.25it/s]dense Sampling:: 100%|██████████| 50/50 [00:06<00:00,  7.26it/s]dense Sampling:: 100%|██████████| 50/50 [00:06<00:00,  7.23it/s]
+sparse512 Sampling::   0%|          | 0/30 [00:00<?, ?it/s]/mnt/c/ai_tools/3dgen/direct3d_s2/venv/lib/python3.12/site-packages/triton/language/core.py:2625: UserWarning: tl.make_block_ptr is deprecated. Use TensorDescriptor or tl.make_tensor_descriptor instead.
+  warn("tl.make_block_ptr is deprecated. Use TensorDescriptor or tl.make_tensor_descriptor instead.")
+sparse512 Sampling::   3%|▎         | 1/30 [00:02<01:22,  2.84s/it]sparse512 Sampling::   7%|▋         | 2/30 [00:04<01:05,  2.33s/it]sparse512 Sampling::  10%|█         | 3/30 [00:06<00:58,  2.17s/it]sparse512 Sampling::  13%|█▎        | 4/30 [00:08<00:54,  2.10s/it]sparse512 Sampling::  17%|█▋        | 5/30 [00:10<00:51,  2.06s/it]sparse512 Sampling::  20%|██        | 6/30 [00:12<00:48,  2.03s/it]sparse512 Sampling::  23%|██▎       | 7/30 [00:14<00:46,  2.02s/it]sparse512 Sampling::  27%|██▋       | 8/30 [00:16<00:44,  2.00s/it]sparse512 Sampling::  30%|███       | 9/30 [00:18<00:41,  2.00s/it]sparse512 Sampling::  33%|███▎      | 10/30 [00:20<00:39,  1.99s/it]sparse512 Sampling::  37%|███▋      | 11/30 [00:22<00:37,  1.99s/it]sparse512 Sampling::  40%|████      | 12/30 [00:24<00:35,  1.99s/it]sparse512 Sampling::  43%|████▎     | 13/30 [00:26<00:33,  1.99s/it]sparse512 Sampling::  47%|████▋     | 14/30 [00:28<00:31,  1.99s/it]sparse512 Sampling::  50%|█████     | 15/30 [00:30<00:29,  1.99s/it]sparse512 Sampling::  53%|█████▎    | 16/30 [00:32<00:27,  1.99s/it]sparse512 Sampling::  57%|█████▋    | 17/30 [00:34<00:25,  1.99s/it]sparse512 Sampling::  60%|██████    | 18/30 [00:36<00:23,  1.99s/it]sparse512 Sampling::  63%|██████▎   | 19/30 [00:38<00:21,  1.99s/it]sparse512 Sampling::  67%|██████▋   | 20/30 [00:40<00:19,  1.99s/it]sparse512 Sampling::  70%|███████   | 21/30 [00:42<00:17,  1.99s/it]sparse512 Sampling::  73%|███████▎  | 22/30 [00:44<00:15,  1.99s/it]sparse512 Sampling::  77%|███████▋  | 23/30 [00:46<00:13,  1.99s/it]sparse512 Sampling::  80%|████████  | 24/30 [00:48<00:11,  1.99s/it]sparse512 Sampling::  83%|████████▎ | 25/30 [00:50<00:09,  1.99s/it]sparse512 Sampling::  87%|████████▋ | 26/30 [00:52<00:07,  1.99s/it]sparse512 Sampling::  90%|█████████ | 27/30 [00:54<00:05,  1.99s/it]sparse512 Sampling::  93%|█████████▎| 28/30 [00:56<00:03,  1.99s/it]sparse512 Sampling::  97%|█████████▋| 29/30 [00:58<00:01,  1.99s/it]sparse512 Sampling:: 100%|██████████| 30/30 [01:00<00:00,  1.99s/it]sparse512 Sampling:: 100%|██████████| 30/30 [01:00<00:00,  2.02s/it]
+  0%|          | 0/3 [00:00<?, ?it/s][W1218 20:23:39.947230289 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5898240, total: 16609378304).
+[W1218 20:23:39.956868148 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5898240, total: 16609378304).
+[W1218 20:23:39.959115843 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 5898240, total: 16609378304).
+  0%|          | 0/3 [00:00<?, ?it/s]
+Traceback (most recent call last):
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/run.py", line 79, in <module>
+    main()
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/run.py", line 57, in main
+    mesh = pipe(a.images[0], sdf_resolution=a.resolution, generator=torch.Generator("cuda").manual_seed(a.seed), remesh=False,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/src/direct3d_s2/pipeline.py", line 337, in __call__
+    mesh = self.inference(image, self.sparse_vae_512, self.sparse_dit_512, 
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/src/direct3d_s2/pipeline.py", line 308, in inference
+    outputs = self.refiner.run(*outputs, mc_threshold=mc_threshold*2.0)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/run.py", line 54, in refine_offloaded
+    return _ref(*x, **k)
+           ^^^^^^^^^^^^^
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/src/direct3d_s2/models/refiner/unet_refiner.py", line 156, in run
+    mid_feat = self.unet3d1(inputs)  
+               ^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/src/direct3d_s2/models/refiner/unet3d.py", line 625, in forward
+    sample = upsample_block(
+             ^^^^^^^^^^^^^^^
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/src/direct3d_s2/models/refiner/unet3d.py", line 385, in forward
+    hidden_states = resnet(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/src/direct3d_s2/models/refiner/unet3d.py", line 237, in forward
+    hidden_states = self.norm1(hidden_states.float()).to(dtype)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/venv/lib/python3.12/site-packages/torch/nn/modules/normalization.py", line 334, in forward
+    return F.group_norm(input, self.num_groups, self.weight, self.bias, self.eps)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/ai_tools/3dgen/direct3d_s2/venv/lib/python3.12/site-packages/torch/nn/functional.py", line 3048, in group_norm
+    return torch.group_norm(
+           ^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.05 GiB. GPU 0 has a total capacity of 15.47 GiB of which 205.62 MiB is free. Process 22131 has 466.00 MiB memory in use. Including non-PyTorch memory, this process has 14.79 GiB memory in use. Of the allocated memory 14.28 GiB is allocated by PyTorch, and 185.85 MiB is reserved by PyTorch but unallocated.

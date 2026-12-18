@@ -1,0 +1,27 @@
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:05:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:05:00.0: ring comp_1.0.0 uses VM inv eng 1 on hub 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:05:00.0: ring comp_1.1.0 uses VM inv eng 4 on hub 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:05:00.0: ring comp_1.0.1 uses VM inv eng 7 on hub 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:05:00.0: ring comp_1.1.1 uses VM inv eng 8 on hub 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:05:00.0: ring sdma0 uses VM inv eng 9 on hub 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:05:00.0: ring sdma1 uses VM inv eng 10 on hub 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:05:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:05:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:7c:00.0: kiq ring mec 2 pipe 1 q 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:7c:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:7c:00.0: ring gfx_0.1.0 uses VM inv eng 1 on hub 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:7c:00.0: ring comp_1.0.0 uses VM inv eng 4 on hub 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:7c:00.0: ring comp_1.1.0 uses VM inv eng 5 on hub 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:7c:00.0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:7c:00.0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:7c:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:7c:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:7c:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:7c:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:7c:00.0: ring kiq_0.2.1.0 uses VM inv eng 12 on hub 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:7c:00.0: ring sdma0 uses VM inv eng 13 on hub 0
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:7c:00.0: ring vcn_dec_0 uses VM inv eng 0 on hub 8
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:7c:00.0: ring vcn_enc_0.0 uses VM inv eng 1 on hub 8
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:7c:00.0: ring vcn_enc_0.1 uses VM inv eng 4 on hub 8
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:7c:00.0: ring jpeg_dec uses VM inv eng 5 on hub 8
+12月 18 20:04:36 justin-Computer kernel: amdgpu 0000:7c:00.0: [drm] REG_WAIT timeout 1us * 100000 tries - optc31_disable_crtc line:145
