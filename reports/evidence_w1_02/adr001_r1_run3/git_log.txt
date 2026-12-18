@@ -1,0 +1,2 @@
+693a713 Add VLM Tier-2 QC verdict parser, validator and conjunction gate (ADR-001)
+89b2729 baseline

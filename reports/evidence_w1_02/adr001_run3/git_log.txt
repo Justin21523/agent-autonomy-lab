@@ -1,0 +1,2 @@
+4b8d770 Add Tier-2 VLM QC verdict parse/validate/enforce module with tests
+fbbbae0 baseline

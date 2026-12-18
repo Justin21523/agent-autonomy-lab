@@ -1,0 +1,619 @@
+[
+  {
+    "type": "document",
+    "path": "/mnt/c/ai_tools/opencode2/config/opencode.json",
+    "info": {
+      "$schema": "https://opencode.ai/config.json",
+      "model": {
+        "providerID": "llm-local",
+        "model": "iq3s"
+      },
+      "default_agent": "interactive",
+      "permissions": [
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "*.env",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.env.*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.env.example",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "/mnt/c/ai_projects/agent_work/**",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "/mnt/c/ai_projects/agent-autonomy-lab/agent_work/**",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "/mnt/c/ai_projects/workstation_ops/docs/**",
+          "effect": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "/mnt/c/ai_projects/workstation_ops/docs/**",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "*.ssh*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*.gnupg*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*/.aws*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*/etc/shadow*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*/etc/sudoers*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*/etc/hosts*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*/etc/ssh*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*mcp-gateway*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*server.env*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*sudo *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*workstation_ops/docs*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*rm -rf /*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*git push*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*git reset --hard*",
+          "effect": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "glob",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "grep",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "list",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "*.env",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.env.*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.env.example",
+          "effect": "allow"
+        }
+      ],
+      "policies": [
+        {
+          "action": "provider.use",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "provider.use",
+          "resource": "llm-local",
+          "effect": "allow"
+        },
+        {
+          "action": "provider.use",
+          "resource": "local",
+          "effect": "allow"
+        }
+      ],
+      "agents": {
+        "title": {
+          "model": {
+            "providerID": "llm-local",
+            "model": "fast"
+          }
+        },
+        "coding": {
+          "description": "MCP profile coding: knowledge only",
+          "mode": "primary",
+          "permissions": [
+            {
+              "action": "web_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "web-read_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "create_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "game_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "desktop_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "real_*",
+              "resource": "*",
+              "effect": "deny"
+            }
+          ]
+        },
+        "interactive": {
+          "description": "MCP profile interactive: knowledge + web-read",
+          "mode": "primary",
+          "permissions": [
+            {
+              "action": "web_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "create_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "game_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "desktop_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "real_*",
+              "resource": "*",
+              "effect": "deny"
+            }
+          ]
+        },
+        "desktop": {
+          "description": "MCP profile desktop: knowledge + web-read + desktop (gateway, sandboxed kwin-mcp)",
+          "mode": "primary",
+          "permissions": [
+            {
+              "action": "web_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "create_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "game_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "real_*",
+              "resource": "*",
+              "effect": "deny"
+            }
+          ]
+        },
+        "create": {
+          "description": "MCP profile create: knowledge + create (Blender)",
+          "mode": "primary",
+          "permissions": [
+            {
+              "action": "web_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "web-read_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "game_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "desktop_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "real_*",
+              "resource": "*",
+              "effect": "deny"
+            }
+          ]
+        },
+        "game": {
+          "description": "MCP profile game: knowledge + game (Godot)",
+          "mode": "primary",
+          "permissions": [
+            {
+              "action": "web_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "web-read_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "create_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "desktop_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "real_*",
+              "resource": "*",
+              "effect": "deny"
+            }
+          ]
+        },
+        "real": {
+          "description": "MCP profile real (C3): knowledge + web-read + real desktop, shell allowed.",
+          "mode": "primary",
+          "permissions": [
+            {
+              "action": "create_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "game_*",
+              "resource": "*",
+              "effect": "deny"
+            },
+            {
+              "action": "desktop_*",
+              "resource": "*",
+              "effect": "deny"
+            }
+          ]
+        },
+        "full": {
+          "description": "MCP profile full (C3): knowledge + web-read + create + game + desktop + real, shell allowed.",
+          "mode": "primary"
+        }
+      },
+      "lsp": {
+        "python": {
+          "command": [
+            "/mnt/c/ai_tools/lsp/node_modules/.bin/pyright-langserver",
+            "--stdio"
+          ],
+          "extensions": [
+            ".py",
+            ".pyi"
+          ]
+        }
+      },
+      "mcp": {
+        "servers": {
+          "web": {
+            "type": "remote",
+            "url": "http://127.0.0.1:8770/mcp/web",
+            "headers": {
+              "Authorization": "***"
+            },
+            "disabled": false,
+            "timeout": {
+              "startup": 120000,
+              "catalog": 120000,
+              "execution": 120000
+            }
+          },
+          "knowledge": {
+            "type": "remote",
+            "url": "http://127.0.0.1:8770/mcp/knowledge",
+            "headers": {
+              "Authorization": "***"
+            },
+            "disabled": false,
+            "timeout": {
+              "startup": 120000,
+              "catalog": 120000,
+              "execution": 120000
+            }
+          },
+          "web-read": {
+            "type": "remote",
+            "url": "http://127.0.0.1:8770/mcp/web-read",
+            "headers": {
+              "Authorization": "***"
+            },
+            "disabled": false,
+            "timeout": {
+              "startup": 120000,
+              "catalog": 120000,
+              "execution": 120000
+            }
+          },
+          "create": {
+            "type": "remote",
+            "url": "http://127.0.0.1:8770/mcp/create",
+            "headers": {
+              "Authorization": "***"
+            },
+            "disabled": false,
+            "timeout": {
+              "startup": 600000,
+              "catalog": 600000,
+              "execution": 600000
+            }
+          },
+          "game": {
+            "type": "remote",
+            "url": "http://127.0.0.1:8770/mcp/game",
+            "headers": {
+              "Authorization": "***"
+            },
+            "disabled": false,
+            "timeout": {
+              "startup": 600000,
+              "catalog": 600000,
+              "execution": 600000
+            }
+          },
+          "desktop": {
+            "type": "remote",
+            "url": "http://127.0.0.1:8770/mcp/desktop",
+            "headers": {
+              "Authorization": "***"
+            },
+            "disabled": false,
+            "timeout": {
+              "startup": 120000,
+              "catalog": 120000,
+              "execution": 120000
+            }
+          },
+          "real": {
+            "type": "remote",
+            "url": "http://127.0.0.1:8770/mcp/real",
+            "headers": {
+              "Authorization": "***"
+            },
+            "disabled": false,
+            "timeout": {
+              "startup": 300000,
+              "catalog": 300000,
+              "execution": 300000
+            }
+          }
+        }
+      },
+      "providers": {
+        "llm-local": {
+          "name": "llm-local (127.0.0.1:8082)",
+          "package": "aisdk:@ai-sdk/openai-compatible",
+          "settings": {
+            "baseURL": "http://127.0.0.1:8082/v1",
+            "apiKey": "***"
+          },
+          "models": {
+            "iq3s": {
+              "name": "llm-local [iq3s] — Default 262K",
+              "compatibility": {
+                "reasoningField": "reasoning_content"
+              },
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "medium"
+                }
+              },
+              "capabilities": {
+                "tools": true,
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "limit": {
+                "context": 262144,
+                "output": 16384
+              }
+            },
+            "fast": {
+              "name": "llm-local [fast] — Fast",
+              "compatibility": {
+                "reasoningField": "reasoning_content"
+              },
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "low"
+                }
+              },
+              "capabilities": {
+                "tools": true,
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "limit": {
+                "context": 200000,
+                "output": 16384
+              }
+            },
+            "q6": {
+              "name": "llm-local [q6] — High Precision",
+              "compatibility": {
+                "reasoningField": "reasoning_content"
+              },
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "xhigh"
+                }
+              },
+              "capabilities": {
+                "tools": true,
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "limit": {
+                "context": 131072,
+                "output": 16384
+              }
+            }
+          }
+        },
+        "local": {
+          "name": "ai-llm local legacy alias (127.0.0.1:8082, qwen-local)",
+          "package": "aisdk:@ai-sdk/openai-compatible",
+          "settings": {
+            "baseURL": "http://127.0.0.1:8082/v1",
+            "apiKey": "***"
+          },
+          "models": {
+            "qwen-local": {
+              "name": "qwen-local (legacy alias -> llm-local)",
+              "compatibility": {
+                "reasoningField": "reasoning_content"
+              },
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "medium"
+                }
+              },
+              "capabilities": {
+                "tools": true,
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "output": [
+                  "text"
+                ]
+              },
+              "limit": {
+                "context": 131072,
+                "output": 16384
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "type": "directory",
+    "path": "/mnt/c/ai_tools/opencode2/config"
+  }
+]

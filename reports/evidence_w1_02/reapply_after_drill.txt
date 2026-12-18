@@ -1,0 +1,15 @@
+post snapshot OK
+  applied /home/justin/.config/opencode/opencode.json
+  applied /home/justin/.pi/agent/keep-head-compaction.json
+  applied /home/justin/.pi/agent/mcp.json
+  applied /home/justin/.pi/agent/extensions/bounded-convergence.ts
+  applied /home/justin/.pi/agent/settings.json
+  applied /home/justin/.pi/agent/models.json
+  applied /mnt/c/ai_tools/ai-llm/omp-local
+  applied /mnt/c/ai_tools/ai-llm/pi-local
+  applied /mnt/c/ai_tools/opencode2/opencode2
+  applied /mnt/c/ai_tools/opencode2/config/opencode.json
+  applied /mnt/c/ai_tools/omp/agent/mcp.json
+  applied /mnt/c/ai_tools/omp/agent/models.yml
+active
+REAPPLY CONSISTENT

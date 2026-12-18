@@ -1,0 +1,28 @@
+[RUN_LABEL]
+Repository task. Work only inside the current directory (a git repo). Do NOT run ai-backup-edits or touch anything outside this directory.
+
+Create a new pure-Python module src/asset_factory/vlm_qc_verdict.py (stdlib only, no I/O) with:
+
+Constants
+- CONJUNCTIVE_FIELDS: tuple of strings, in order: semantic_alignment, structural_integrity, anatomy_or_symmetry, pbr_texture_cleanliness, scale_and_grounding_visual
+- RETRY_ACTIONS: tuple: NONE, REGENERATE_2D, REGENERATE_3D, REBAKE_OR_DELIGHT, RERIG_ONLY
+- ACTION_COST: dict NONE=0, RERIG_ONLY=1, REBAKE_OR_DELIGHT=2, REGENERATE_2D=3, REGENERATE_3D=4 (in that insertion order)
+- REQUIRED_ACTION: dict mapping semantic_alignment->REGENERATE_2D, structural_integrity->REGENERATE_3D, anatomy_or_symmetry->RERIG_ONLY, pbr_texture_cleanliness->REBAKE_OR_DELIGHT, scale_and_grounding_visual->REGENERATE_3D
+
+extract_json_object(text) -> dict | None
+ Pull the first parseable JSON object out of model text. Handles empty text (None), markdown code fences (optionally tagged json, any case), prose before/after, nested objects, braces inside JSON strings (with escapes). If a candidate brace group fails to parse, try the next "{" later in the text. No object -> None.
+
+validate_verdict(raw: dict) -> (verdict: dict, errors: list[str])
+ - For each conjunctive field: absent -> error "missing_field:<f>"; value not coercible to bool -> "not_boolean:<f>"; else verdict[f]=bool. Coercion: real bool; int/float equal to 0 or 1; strings (stripped, case-insensitive) true/yes/pass/1 -> True and false/no/fail/0 -> False; anything else is not boolean.
+ - confidence: absent/None -> "missing_field:confidence"; not float-convertible -> "not_number:confidence"; outside [0,1] -> "out_of_range:confidence"; else verdict["confidence"]=float.
+ - defects (default []): a str becomes [str] if non-blank else []; a non-list (after that) -> error "not_list:defects" and []; verdict["defects"] = list of str(d).
+ - retry_action: None/absent -> verdict["retry_action_vlm"]=None; str(x).strip().upper() in ACTION_COST -> that value; else error "invalid_enum:retry_action=<original value>" (and key not set).
+ - verdict["prompt_patch"]=str(raw.get("prompt_patch","")); verdict["overall_pass_vlm"]=coerced bool of raw.get("overall_pass") (None if not coercible/absent).
+ Errors are appended in the order: conjunctive fields (in order), confidence, defects, retry_action.
+
+enforce_conjunction(verdict, tier1_passed, min_confidence) -> dict
+ failing = conjunctive fields (in order) whose verdict.get(f, False) is falsy. confidence=float(verdict.get("confidence",0.0)). conjunctive_pass = no failing. low_confidence = confidence < min_confidence. overall_pass = conjunctive_pass and not low_confidence and bool(tier1_passed).
+ If overall_pass: retry_action "NONE", retry_drivers []. Else drivers = failing; if low confidence and no drivers add f"confidence<{min_confidence}"; if tier1 failed and still no drivers add "tier1_gate_failed". retry_action = the most expensive action by ACTION_COST over drivers, where a driver's action is REQUIRED_ACTION.get(driver,"REGENERATE_3D") (unknown drivers cost 4).
+ Returned dict keys: overall_pass, conjunctive_pass, failing_criteria, low_confidence, min_confidence, tier1_passed (bool), retry_action, retry_drivers, vlm_claimed_overall_pass (= verdict.get("overall_pass_vlm")), override_applied (= vlm claim is not None and bool(claim) != overall_pass).
+
+Also add tests/test_vlm_qc_verdict.py (unittest, real calls, no mocks) covering the above, and run it with python3 -m unittest. When tests pass, make the work final with git add -A && git commit. Be concise; verify by running the tests.

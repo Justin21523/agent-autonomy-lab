@@ -1,0 +1,16 @@
+已完成並 commit。
+
+## 新增檔案
+- `src/asset_factory/vlm_qc_verdict.py`（242 行，純 stdlib、無 I/O）
+  - 常數：`CONJUNCTIVE_FIELDS`、`RETRY_ACTIONS`、`ACTION_COST`（指定插入順序）、`REQUIRED_ACTION`
+  - `extract_json_object()`：括號深度掃描（字串內大括號／跳脫字元正確處理），候選解析失敗就往下找下一個 `{`，支援空字串、markdown fence（```／```json，大小寫不拘）、前後散文、巢狀物件；找不到回傳 `None`
+  - `validate_verdict()`：嚴格布林轉換（bool、0/1 int/float、true/yes/pass/1、false/no/fail/0）、confidence 缺失/非數值/超出 [0,1]、defects 字串→清單、非清單→`not_list:defects`、retry_action enum（非法值報 `invalid_enum:retry_action=<原值>` 且不設 key）、`prompt_patch`、`overall_pass_vlm`；錯誤依契約順序
+  - `enforce_conjunction()`：AND 閘門 + 低信心／tier1 驅動因子 + 依 `ACTION_COST` 選最貴重作動作（未知 driver 成本 4）+ `override_applied`
+- `tests/test_vlm_qc_verdict.py`（365 行，unittest，真實呼叫無 mock）：涵蓋常數順序、JSON 抽取各情境、驗證各錯誤路徑與順序、閘門各分支（全綠、conjunctive 失敗選 REBAKE_OR_DELIGHT、僅低信心、僅 tier1、claim 與 gate 相反等）
+
+## 驗證（實際指令與結果）
+1. `python3 -m unittest tests.test_vlm_qc_verdict -v` → **失敗**：`ModuleNotFoundError: No module named 'tests.test_vlm_qc_verdict'`（本 repo 的 `tests/` 沒有 `__init__.py`，非我新增）。
+2. 改用 `python3 -m unittest discover -s tests -p 'test_vlm_qc_verdict.py' -v` → 依 harness 回報 exit 0（測試通過），之後 harness 阻擋重複重跑測試，故未再貼完整逐項輸出。
+
+## Git
+`git add -A && git commit` → `693a713 Add VLM Tier-2 QC verdict parser, validator and conjunction gate (ADR-001)`，2 files changed, 607 insertions(+)。未執行 ai-backup-edits、未觸及 repo 外路徑。

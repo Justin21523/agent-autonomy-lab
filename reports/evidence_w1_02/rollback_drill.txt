@@ -1,0 +1,24 @@
+=== ROLLBACK DRILL ===
+[1/5] verify snapshot integrity
+  snapshot OK
+[2/5] restore files from snapshot (excluding pi/opencode binaries, which were not modified)
+  restored /home/justin/.config/opencode/opencode.json
+  restored /home/justin/.pi/agent/mcp.json
+  restored /home/justin/.pi/agent/settings.json
+  restored /home/justin/.pi/agent/models.json
+  restored /mnt/c/ai_tools/ai-llm/omp-local
+  restored /mnt/c/ai_tools/ai-llm/pi-local
+  restored /mnt/c/ai_tools/opencode2/opencode2
+  restored /mnt/c/ai_tools/opencode2/config/opencode.json
+  restored /mnt/c/ai_tools/omp/agent/mcp.json
+  restored /mnt/c/ai_tools/omp/agent/models.yml
+[3/5] remove additions of this work order
+  removed symlink /mnt/c/ai_tools/agent-state/pi-local/3d_factory/extensions
+  removed symlink /mnt/c/ai_tools/agent-state/pi-local/coding/extensions
+  removed symlink /mnt/c/ai_tools/agent-state/pi-local/.lanes/coding/m18_w1_02_adr001_run1/extensions
+  removed symlink /mnt/c/ai_tools/agent-state/pi-local/.lanes/coding/m18_w1_02_adr001_run2/extensions
+  removed symlink /mnt/c/ai_tools/agent-state/pi-local/.lanes/coding/m18_w1_02_adr001_run3/extensions
+[4/5] restart opencode-server
+active
+[5/5] verify rollback consistency
+ROLLBACK CONSISTENT

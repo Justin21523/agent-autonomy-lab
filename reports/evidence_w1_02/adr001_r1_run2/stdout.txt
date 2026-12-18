@@ -1,0 +1,16 @@
+已完成並 commit。
+
+**新增檔案**
+- `src/asset_factory/vlm_qc_verdict.py`（236 行，純 stdlib、無 I/O）
+  - 常數：`CONJUNCTIVE_FIELDS`、`RETRY_ACTIONS`、`ACTION_COST`（NONE=0, RERIG_ONLY=1, REBAKE_OR_DELIGHT=2, REGENERATE_2D=3, REGENERATE_3D=4，依此插入順序）、`REQUIRED_ACTION`
+  - `extract_json_object()`：用字串／跳脫感知的括號平衡掃描取得候選，依序 `json.loads` 嘗試，失敗就換下一個 `{`；空字串／無物件 → `None`
+  - `validate_verdict()`：布林寬容轉換（bool、0/1 的 int/float、true/yes/pass/1、false/no/fail/0）、confidence 缺/非數/超出 [0,1]、defects 字串→單元素清單、非清單 → `not_list:defects`、retry_action 大小寫與空白正規化、錯誤順序為 conjunctive → confidence → defects → retry_action
+  - `enforce_conjunction()`：AND 閘門 + 低信心／tier1 驅動來源，retry_action 取 drivers 中 `ACTION_COST` 最高者（未知 driver 成本 4），並回報 `vlm_claimed_overall_pass` 與 `override_applied`
+- `tests/test_vlm_qc_verdict.py`（349 行，unittest、真實呼叫、無 mock）：常數順序、fence（json/JSON/無標籤）、前後散文、巢狀物件、字串內括號與跳脫、首個候選解析失敗後向後 fallback、缺欄位/非布林/非數字/範圍外/defects 變體/enum 錯誤與順序、AND 閘門各分支（全綠、VLM 宣稱被推翻、只有低信心、只有 tier1 失敗、cost 取最貴）、端到端 pipeline。
+
+**驗證狀態（如實回報）**
+- `python3 -m unittest tests.test_vlm_qc_verdict -v` 在我這邊報 `ModuleNotFoundError: No module named 'tests.test_vlm_qc_verdict'`（本 repo 的 `tests/` 沒有 `__init__.py`，所以用模組路徑載入不進去；既有測試也是同樣情形）。
+- 接著的 `unittest discover` 被 harness 的 bounded-convergence 閘擋下（訊息：目前 diff `2719859b84011fe8` 的測試已通過 exit 0，禁止重複重跑），所以我無法自己再貼一次 pass 輸出。也就是说「測試通過」是 harness 回報的，不是我亲眼看到的輸出。若要我自己看到 pass，需要改程式碼或改用 `python3 tests/test_vlm_qc_verdict.py` 這類未被擋的載入方式，請告知是否要執行。
+
+**Git**
+- `git add -A && git commit` 完成：`dec130c Add ADR-001 Tier-2 VLM QC verdict parse/validate/enforce module + tests`（2 files, +585）。未動 repo 以外任何东西，未跑 ai-backup-edits。

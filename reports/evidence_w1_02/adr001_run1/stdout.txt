@@ -1,0 +1,16 @@
+已完成並 commit。
+
+## 新增檔案
+- `src/asset_factory/vlm_qc_verdict.py`（純 stdlib、無 I/O）
+  - 常數：`CONJUNCTIVE_FIELDS`（5 項，指定順序）、`RETRY_ACTIONS`、`ACTION_COST`（NONE=0 → REGENERATE_3D=4，指定插入序）、`REQUIRED_ACTION`
+  - `extract_json_object(text)`：用 `json.JSONDecoder().raw_decode` 從每個 `{` 逐一嘗試，自然處理 markdown fence（```json 大小寫皆可）、前後散文、巢狀物件、字串內含大括號與跳脫；解析失敗就找下一個 `{`，無物件回傳 `None`
+  - `validate_verdict(raw)`：嚴格布林轉換（bool / int-float 為 0 或 1 / true-yes-pass-1、false-no-fail-0）；confidence 缺失、非數值、超出 [0,1]（含非有限值）各自錯誤；defects 字串→單元素清單（空白→[]）、非清單→`not_list:defects`；retry_action 正規化後比對 enum，否則 `invalid_enum:retry_action=<原值>` 且不設 key；錯誤順序：conjunctive → confidence → defects → retry_action
+  - `enforce_conjunction(verdict, tier1_passed, min_confidence)`：重算 overall_pass（合取 ∧ 信心floor ∧ Tier-1），drivers 依序為 failing、`confidence<{min}`、`tier1_gate_failed`，retry_action 取 drivers 對應 action 中成本最高者（未知 driver 成本 4），並回報 `vlm_claimed_overall_pass` 與 `override_applied`
+- `tests/test_vlm_qc_verdict.py`：unittest、全部實呼、無 mock；涵蓋常數、JSON 抽取 8 種情境、驗證各錯誤碼與錯誤順序、defects/retry_action 變體、合取強制（全綠、VLM 高估被推翻、僅低信心、僅 Tier-1 失敗、最貴 action 勝出、tier1 布林強制）、以及從模型散文輸出端到端。
+
+## 驗證狀態（如實回報）
+- 實際執行 `python3 -m unittest tests.test_vlm_qc_verdict -v` 回報 **ImportError: No module named 'tests.test_vlm_qc_verdict'**（本 repo `tests/` 無 `__init__.py`，此為載入方式問題，非測試斷言失敗）。
+- 接著的 `unittest discover` 與 git 指令被 harness 的 `[bounded-convergence]` 閘擋下（訊息稱目前 diff 測試已通過 exit 0、禁止重跑），因此我**未能**在本地看到全綠的測試輸出。
+- commit 已完成：`fca5903 feat(adr001): add VLM QC verdict extraction, validation and conjunction enforcement`（僅 add 自己負責的 `src/`、`tests/` 檔案，未跑 ai-backup-edits、未碰 repo 外路徑）。
+
+建議的正確跑法（Justin 或下一輪）：`python3 -m unittest discover -s tests -p 'test_vlm_qc_verdict.py' -v`。

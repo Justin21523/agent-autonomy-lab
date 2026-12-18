@@ -1,0 +1,310 @@
+[
+ {
+  "ts": "2026-12-18 17:38:50",
+  "engine": "iq3s",
+  "path": "/v1/chat/completions",
+  "fixes": [
+   "budget_strata_4096",
+   "reasoning_field_mirrored",
+   "req_model_aliased"
+  ],
+  "requested_model": "llm-local/iq3s",
+  "think_budget": 4096,
+  "stream": true,
+  "client": "pi 1.5.2",
+  "session": "6c4c1e9070-43",
+  "req_bytes": 20684,
+  "n_msgs": 2,
+  "n_tools": 5,
+  "sys_chars": 8240,
+  "tools_chars": 5272,
+  "status": 200,
+  "ms": 15541,
+  "finish_reason": "tool_calls",
+  "reasoning_chars": 31,
+  "content_chars": 0,
+  "tool_calls_count": 1,
+  "rescue_event": null,
+  "usage": {
+   "prompt_tokens": 5586,
+   "completion_tokens": 79
+  }
+ },
+ {
+  "ts": "2026-12-18 17:39:05",
+  "engine": "iq3s",
+  "path": "/v1/chat/completions",
+  "fixes": [
+   "budget_strata_4096",
+   "reasoning_field_mirrored",
+   "req_model_aliased"
+  ],
+  "requested_model": "llm-local/iq3s",
+  "think_budget": 4096,
+  "stream": true,
+  "client": "pi 1.5.2",
+  "session": "6c4c1e9070-43",
+  "req_bytes": 21927,
+  "n_msgs": 4,
+  "n_tools": 5,
+  "sys_chars": 8240,
+  "tools_chars": 5272,
+  "status": 200,
+  "ms": 4342,
+  "finish_reason": "tool_calls",
+  "reasoning_chars": 58,
+  "content_chars": 0,
+  "tool_calls_count": 1,
+  "rescue_event": null,
+  "usage": {
+   "prompt_tokens": 5945,
+   "completion_tokens": 81
+  }
+ },
+ {
+  "ts": "2026-12-18 17:39:10",
+  "engine": "iq3s",
+  "path": "/v1/chat/completions",
+  "fixes": [
+   "budget_strata_1024",
+   "reasoning_field_mirrored",
+   "req_model_aliased"
+  ],
+  "requested_model": "llm-local/iq3s",
+  "think_budget": 1024,
+  "stream": true,
+  "client": "pi 1.5.2",
+  "session": "6c4c1e9070-43",
+  "req_bytes": 23089,
+  "n_msgs": 6,
+  "n_tools": 5,
+  "sys_chars": 8240,
+  "tools_chars": 5272,
+  "status": 200,
+  "ms": 58749,
+  "finish_reason": "tool_calls",
+  "reasoning_chars": 4176,
+  "content_chars": 0,
+  "tool_calls_count": 1,
+  "rescue_event": null,
+  "usage": {
+   "prompt_tokens": 6229,
+   "completion_tokens": 2801
+  }
+ },
+ {
+  "ts": "2026-12-18 17:40:09",
+  "engine": "iq3s",
+  "path": "/v1/chat/completions",
+  "fixes": [
+   "budget_strata_512",
+   "reasoning_field_mirrored",
+   "req_model_aliased"
+  ],
+  "requested_model": "llm-local/iq3s",
+  "think_budget": 512,
+  "stream": true,
+  "client": "pi 1.5.2",
+  "session": "6c4c1e9070-43",
+  "req_bytes": 43177,
+  "n_msgs": 8,
+  "n_tools": 5,
+  "sys_chars": 8240,
+  "tools_chars": 5272,
+  "status": 200,
+  "ms": 68970,
+  "finish_reason": "tool_calls",
+  "reasoning_chars": 156,
+  "content_chars": 0,
+  "tool_calls_count": 1,
+  "rescue_event": null,
+  "usage": {
+   "prompt_tokens": 11547,
+   "completion_tokens": 3315
+  }
+ },
+ {
+  "ts": "2026-12-18 17:41:18",
+  "engine": "iq3s",
+  "path": "/v1/chat/completions",
+  "fixes": [
+   "budget_strata_512",
+   "reasoning_field_mirrored",
+   "req_model_aliased"
+  ],
+  "requested_model": "llm-local/iq3s",
+  "think_budget": 512,
+  "stream": true,
+  "client": "pi 1.5.2",
+  "session": "6c4c1e9070-43",
+  "req_bytes": 73835,
+  "n_msgs": 10,
+  "n_tools": 5,
+  "sys_chars": 8240,
+  "tools_chars": 5272,
+  "status": 200,
+  "ms": 20166,
+  "finish_reason": "tool_calls",
+  "reasoning_chars": 926,
+  "content_chars": 0,
+  "tool_calls_count": 1,
+  "rescue_event": null,
+  "usage": {
+   "prompt_tokens": 19261,
+   "completion_tokens": 528
+  }
+ },
+ {
+  "ts": "2026-12-18 17:41:38",
+  "engine": "iq3s",
+  "path": "/v1/chat/completions",
+  "fixes": [
+   "budget_strata_512",
+   "reasoning_field_mirrored",
+   "req_model_aliased"
+  ],
+  "requested_model": "llm-local/iq3s",
+  "think_budget": 512,
+  "stream": true,
+  "client": "pi 1.5.2",
+  "session": "6c4c1e9070-43",
+  "req_bytes": 79870,
+  "n_msgs": 12,
+  "n_tools": 5,
+  "sys_chars": 8240,
+  "tools_chars": 5272,
+  "status": 200,
+  "ms": 11067,
+  "finish_reason": "tool_calls",
+  "reasoning_chars": 53,
+  "content_chars": 0,
+  "tool_calls_count": 1,
+  "rescue_event": null,
+  "usage": {
+   "prompt_tokens": 20981,
+   "completion_tokens": 151
+  }
+ },
+ {
+  "ts": "2026-12-18 17:41:49",
+  "engine": "iq3s",
+  "path": "/v1/chat/completions",
+  "fixes": [
+   "budget_strata_512",
+   "reasoning_field_mirrored",
+   "req_model_aliased"
+  ],
+  "requested_model": "llm-local/iq3s",
+  "think_budget": 512,
+  "stream": true,
+  "client": "pi 1.5.2",
+  "session": "6c4c1e9070-43",
+  "req_bytes": 84271,
+  "n_msgs": 14,
+  "n_tools": 5,
+  "sys_chars": 8240,
+  "tools_chars": 5272,
+  "status": 200,
+  "ms": 9291,
+  "finish_reason": "tool_calls",
+  "reasoning_chars": 62,
+  "content_chars": 0,
+  "tool_calls_count": 1,
+  "rescue_event": null,
+  "usage": {
+   "prompt_tokens": 22231,
+   "completion_tokens": 89
+  }
+ },
+ {
+  "ts": "2026-12-18 17:41:58",
+  "engine": "iq3s",
+  "path": "/v1/chat/completions",
+  "fixes": [
+   "budget_thinking_off",
+   "req_model_aliased"
+  ],
+  "requested_model": "llm-local/iq3s",
+  "think_budget": 0,
+  "stream": true,
+  "client": "pi 1.5.2",
+  "session": "6c4c1e9070-43",
+  "req_bytes": 85566,
+  "n_msgs": 16,
+  "n_tools": 5,
+  "sys_chars": 8240,
+  "tools_chars": 5272,
+  "status": 200,
+  "ms": 4832,
+  "finish_reason": "tool_calls",
+  "reasoning_chars": 0,
+  "content_chars": 0,
+  "tool_calls_count": 1,
+  "rescue_event": null,
+  "usage": {
+   "prompt_tokens": 22532,
+   "completion_tokens": 91
+  }
+ },
+ {
+  "ts": "2026-12-18 17:42:03",
+  "engine": "iq3s",
+  "path": "/v1/chat/completions",
+  "fixes": [
+   "budget_thinking_off",
+   "req_model_aliased"
+  ],
+  "requested_model": "llm-local/iq3s",
+  "think_budget": 0,
+  "stream": true,
+  "client": "pi 1.5.2",
+  "session": "6c4c1e9070-43",
+  "req_bytes": 86170,
+  "n_msgs": 18,
+  "n_tools": 5,
+  "sys_chars": 8240,
+  "tools_chars": 5272,
+  "status": 200,
+  "ms": 1745,
+  "finish_reason": "tool_calls",
+  "reasoning_chars": 0,
+  "content_chars": 0,
+  "tool_calls_count": 1,
+  "rescue_event": null,
+  "usage": {
+   "prompt_tokens": 22693,
+   "completion_tokens": 98
+  }
+ },
+ {
+  "ts": "2026-12-18 17:42:05",
+  "engine": "iq3s",
+  "path": "/v1/chat/completions",
+  "fixes": [
+   "budget_strata_1024",
+   "reasoning_field_mirrored",
+   "req_model_aliased"
+  ],
+  "requested_model": "llm-local/iq3s",
+  "think_budget": 1024,
+  "stream": true,
+  "client": "pi 1.5.2",
+  "session": "6c4c1e9070-43",
+  "req_bytes": 86997,
+  "n_msgs": 20,
+  "n_tools": 5,
+  "sys_chars": 8240,
+  "tools_chars": 5272,
+  "status": 200,
+  "ms": 16543,
+  "finish_reason": "stop",
+  "reasoning_chars": 426,
+  "content_chars": 1384,
+  "tool_calls_count": 0,
+  "rescue_event": null,
+  "usage": {
+   "prompt_tokens": 22906,
+   "completion_tokens": 721
+  }
+ }
+]

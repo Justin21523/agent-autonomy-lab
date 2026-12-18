@@ -1,0 +1,14 @@
+{"ts":"2026-12-18T09:38:50.377Z","pid":27209,"ev":"session_start","max_turns":35,"write_max_lines":250}
+{"ts":"2026-12-18T09:38:50.386Z","pid":27209,"ev":"turn","turn":1,"phase":"plan","hash":"e3b0c44298fc1c14","session":"01a28884-bd57-73bd-a69f-9e283d287daf"}
+{"ts":"2026-12-18T09:39:05.967Z","pid":27209,"ev":"turn","turn":2,"phase":"plan","hash":"e3b0c44298fc1c14","session":"01a28884-bd57-73bd-a69f-9e283d287daf"}
+{"ts":"2026-12-18T09:39:10.324Z","pid":27209,"ev":"turn","turn":3,"phase":"edit","hash":"e3b0c44298fc1c14","session":"01a28884-bd57-73bd-a69f-9e283d287daf"}
+{"ts":"2026-12-18T09:40:09.089Z","pid":27209,"ev":"turn","turn":4,"phase":"verify","hash":"4a0c57f058185393","session":"01a28884-bd57-73bd-a69f-9e283d287daf"}
+{"ts":"2026-12-18T09:41:18.071Z","pid":27209,"ev":"turn","turn":5,"phase":"verify","hash":"62149ea9b80f8544","session":"01a28884-bd57-73bd-a69f-9e283d287daf"}
+{"ts":"2026-12-18T09:41:38.252Z","pid":27209,"ev":"turn","turn":6,"phase":"verify","hash":"ec92acfcebfeda3e","session":"01a28884-bd57-73bd-a69f-9e283d287daf"}
+{"ts":"2026-12-18T09:41:49.334Z","pid":27209,"ev":"turn","turn":7,"phase":"verify","hash":"47081722afccdfad","session":"01a28884-bd57-73bd-a69f-9e283d287daf"}
+{"ts":"2026-12-18T09:41:58.637Z","pid":27209,"ev":"test_start","hash":"47081722afccdfad","cmd":"cd /mnt/c/ai_projects/agent-autonomy-lab/agent_work/adr001_run_3 && python3 -m unittest tests.test_vlm_qc_verdict -v 2>&1 | tail -20","turn":7}
+{"ts":"2026-12-18T09:41:58.698Z","pid":27209,"ev":"test_end","hash":"47081722afccdfad","exit":0,"fails_same_diff":0,"streak":0,"turn":7}
+{"ts":"2026-12-18T09:41:58.703Z","pid":27209,"ev":"turn","turn":8,"phase":"closing","hash":"47081722afccdfad","session":"01a28884-bd57-73bd-a69f-9e283d287daf"}
+{"ts":"2026-12-18T09:42:03.547Z","pid":27209,"ev":"block","gate":"G2-pass","hash":"47081722afccdfad","cmd":"cd /mnt/c/ai_projects/agent-autonomy-lab/agent_work/adr001_run_3 && ls tests/__init__.py 2>&1; python3 -m unittest discover -s tests -p 'test_vlm_qc_verdict.py' 2>&1 | tail -20","turn":8}
+{"ts":"2026-12-18T09:42:03.553Z","pid":27209,"ev":"turn","turn":9,"phase":"closing","hash":"47081722afccdfad","session":"01a28884-bd57-73bd-a69f-9e283d287daf"}
+{"ts":"2026-12-18T09:42:05.320Z","pid":27209,"ev":"turn","turn":10,"phase":"edit","hash":"e3b0c44298fc1c14","session":"01a28884-bd57-73bd-a69f-9e283d287daf"}

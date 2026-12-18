@@ -1,0 +1,12 @@
+{"ts":"2026-12-18T09:35:36.968Z","pid":26428,"ev":"session_start","max_turns":35,"write_max_lines":250}
+{"ts":"2026-12-18T09:35:36.977Z","pid":26428,"ev":"turn","turn":1,"phase":"plan","hash":"e3b0c44298fc1c14","session":"01a28881-c9d2-756e-9c41-08bf8f0bd02d"}
+{"ts":"2026-12-18T09:35:52.518Z","pid":26428,"ev":"turn","turn":2,"phase":"plan","hash":"e3b0c44298fc1c14","session":"01a28881-c9d2-756e-9c41-08bf8f0bd02d"}
+{"ts":"2026-12-18T09:35:56.987Z","pid":26428,"ev":"turn","turn":3,"phase":"edit","hash":"e3b0c44298fc1c14","session":"01a28881-c9d2-756e-9c41-08bf8f0bd02d"}
+{"ts":"2026-12-18T09:36:52.517Z","pid":26428,"ev":"turn","turn":4,"phase":"verify","hash":"36b4560b69e7409a","session":"01a28881-c9d2-756e-9c41-08bf8f0bd02d"}
+{"ts":"2026-12-18T09:38:07.496Z","pid":26428,"ev":"turn","turn":5,"phase":"verify","hash":"a8695501d0feefbd","session":"01a28881-c9d2-756e-9c41-08bf8f0bd02d"}
+{"ts":"2026-12-18T09:38:20.766Z","pid":26428,"ev":"test_start","hash":"a8695501d0feefbd","cmd":"cd /mnt/c/ai_projects/agent-autonomy-lab/agent_work/adr001_run_2 && python3 -m unittest tests.test_vlm_qc_verdict -v 2>&1 | tail -40","turn":5}
+{"ts":"2026-12-18T09:38:20.829Z","pid":26428,"ev":"test_end","hash":"a8695501d0feefbd","exit":0,"fails_same_diff":0,"streak":0,"turn":5}
+{"ts":"2026-12-18T09:38:20.834Z","pid":26428,"ev":"turn","turn":6,"phase":"closing","hash":"a8695501d0feefbd","session":"01a28881-c9d2-756e-9c41-08bf8f0bd02d"}
+{"ts":"2026-12-18T09:38:25.976Z","pid":26428,"ev":"block","gate":"G2-pass","hash":"a8695501d0feefbd","cmd":"cd /mnt/c/ai_projects/agent-autonomy-lab/agent_work/adr001_run_2 && python3 -m unittest discover -s tests -p 'test_vlm_qc_verdict.py' -v 2>&1 | tail -45","turn":6}
+{"ts":"2026-12-18T09:38:25.980Z","pid":26428,"ev":"turn","turn":7,"phase":"closing","hash":"a8695501d0feefbd","session":"01a28881-c9d2-756e-9c41-08bf8f0bd02d"}
+{"ts":"2026-12-18T09:38:29.520Z","pid":26428,"ev":"turn","turn":8,"phase":"edit","hash":"e3b0c44298fc1c14","session":"01a28881-c9d2-756e-9c41-08bf8f0bd02d"}

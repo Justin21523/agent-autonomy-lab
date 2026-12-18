@@ -1,0 +1,3 @@
+GRADER cases_failed=2
+FAIL (('extract', 'x {bad} {"ok": [1,2]} y'), 'TIMEOUT>5s', None)
+FAIL (('extract', 'x {bad} {"ok": [1,2]} y'), '__TIMEOUT__', {'ok': [1, 2]})

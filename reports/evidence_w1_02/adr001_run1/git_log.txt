@@ -1,0 +1,2 @@
+fca5903 feat(adr001): add VLM QC verdict extraction, validation and conjunction enforcement
+fbbbae0 baseline

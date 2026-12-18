@@ -1,0 +1,2 @@
+5611b5d Add VLM QC verdict extraction, validation and conjunction enforcement (ADR-001 Tier-2)
+fbbbae0 baseline

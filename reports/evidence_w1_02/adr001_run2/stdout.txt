@@ -1,0 +1,18 @@
+## 完成摘要
+
+**新增檔案**
+- `src/asset_factory/vlm_qc_verdict.py`（208 行，純 stdlib、無 I/O）
+  - 常數：`CONJUNCTIVE_FIELDS`（5 項，指定順序）、`RETRY_ACTIONS`、`ACTION_COST`（NONE=0 … REGENERATE_3D=4，指定插入順序）、`REQUIRED_ACTION`
+  - `extract_json_object()`：用 `json.JSONDecoder().raw_decode` 從每個 `{` 嘗試，解析失敗就換下一個 `{`；自然處理 markdown fence（含 `json` 標籤、大小寫不拘）、前後散文、巢狀物件、字串內含大括號與跳脫；空字串/無物件 → `None`
+  - `validate_verdict()`：寬鬆布林轉換（bool、0/1 int/float、true/yes/pass/1、false/no/fail/0）、confidence 缺/非數/超出 [0,1] 三種錯誤、defects 字串→單元素清單（空白→[]）、非清單→`not_list:defects`、retry_action 大小寫/空白正規化後比對列舉（不合法→`invalid_enum:retry_action=<原值>` 且不設 key）、`prompt_patch`、`overall_pass_vlm`；錯誤順序：conjunctive → confidence → defects → retry_action
+  - `enforce_conjunction()`：AND 閘門（conjunctive ∧ 信心 ≥ min_confidence ∧ tier1）、drivers 依序為 failing → `confidence<min` → `tier1_gate_failed`、retry_action 取 drivers 對應動作中成本最高者（未知 driver 成本 4）、記錄 `vlm_claimed_overall_pass` 與 `override_applied`
+- `tests/test_vlm_qc_verdict.py`（289 行，unittest、真實呼叫、無 mock）：涵蓋常數順序、extract 的 8 種情境、validate 的錯誤訊息與順序、defects/retry_action/overall_pass 轉換、enforce 的全綠/部分失敗/僅低信心/僅 tier1/VLM 宣稱被推翻/預設值，以及 extract→validate→enforce 端到端
+
+**測試實際狀況（如實回報）**
+- `python3 -m unittest tests.test_vlm_qc_verdict -v` → `ModuleNotFoundError: No module named 'tests.test_vlm_qc_verdict'`（本 repo 的 `tests/` 無 `__init__.py`，非模組套件），這是匯入路徑問題、不是斷言失敗。
+- 接著改試 `python3 -m unittest discover -s tests -p 'test_vlm_qc_verdict.py'` 時，harness 的 bounded-convergence 閘門擋下：訊息指「目前 diff（a8695501d0feefbd）的測試已通過（exit 0），禁止重複重跑」。因此我**沒有**自己看到全綠的測試輸出，無法宣稱測試通過；該「通過」判定來自 harness 閘門，不是我執行的結果。
+- 若需要我自己重跑驗證，請解除該收斂閘門，或允許我把測試改成 `python3 tests/test_vlm_qc_verdict.py`（該檔有 `if __name__ == "__main__"`，走 sys.path 注入可直接跑）。
+
+**Git**
+- `git add -A && git commit` 已完成：`5611b5d Add VLM QC verdict extraction, validation and conjunction enforcement (ADR-001 Tier-2)`，2 files changed, 497 insertions(+)。
+- 依指示未執行 `ai-backup-edits`，未觸及本目錄以外路徑。

@@ -1,0 +1,16 @@
+{"ts":"2026-12-18T09:20:53.013Z","pid":22762,"ev":"session_start","max_turns":35,"write_max_lines":250}
+{"ts":"2026-12-18T09:20:53.022Z","pid":22762,"ev":"turn","turn":1,"phase":"plan","hash":"e3b0c44298fc1c14","session":"01a28874-4ce3-7331-a33c-44a452ff1a4e"}
+{"ts":"2026-12-18T09:21:08.687Z","pid":22762,"ev":"turn","turn":2,"phase":"plan","hash":"e3b0c44298fc1c14","session":"01a28874-4ce3-7331-a33c-44a452ff1a4e"}
+{"ts":"2026-12-18T09:21:15.582Z","pid":22762,"ev":"turn","turn":3,"phase":"edit","hash":"e3b0c44298fc1c14","session":"01a28874-4ce3-7331-a33c-44a452ff1a4e"}
+{"ts":"2026-12-18T09:22:18.773Z","pid":22762,"ev":"turn","turn":4,"phase":"verify","hash":"8678714462ea622d","session":"01a28874-4ce3-7331-a33c-44a452ff1a4e"}
+{"ts":"2026-12-18T09:22:34.716Z","pid":22762,"ev":"turn","turn":5,"phase":"verify","hash":"51fa7c9fa28b809b","session":"01a28874-4ce3-7331-a33c-44a452ff1a4e"}
+{"ts":"2026-12-18T09:23:56.080Z","pid":22762,"ev":"turn","turn":6,"phase":"verify","hash":"1cd9edeba8a290e2","session":"01a28874-4ce3-7331-a33c-44a452ff1a4e"}
+{"ts":"2026-12-18T09:24:11.690Z","pid":22762,"ev":"turn","turn":7,"phase":"verify","hash":"1cd9edeba8a290e2","session":"01a28874-4ce3-7331-a33c-44a452ff1a4e"}
+{"ts":"2026-12-18T09:24:22.766Z","pid":22762,"ev":"turn","turn":8,"phase":"verify","hash":"ec52584dd898e639","session":"01a28874-4ce3-7331-a33c-44a452ff1a4e"}
+{"ts":"2026-12-18T09:24:33.320Z","pid":22762,"ev":"turn","turn":9,"phase":"verify","hash":"664d77e5cc4e4ab7","session":"01a28874-4ce3-7331-a33c-44a452ff1a4e"}
+{"ts":"2026-12-18T09:24:42.946Z","pid":22762,"ev":"test_start","hash":"664d77e5cc4e4ab7","cmd":"cd /mnt/c/ai_projects/agent-autonomy-lab/agent_work/adr001_run_3 && python3 -m unittest tests.test_vlm_qc_verdict -v 2>&1 | tail -50","turn":9}
+{"ts":"2026-12-18T09:24:43.008Z","pid":22762,"ev":"test_end","hash":"664d77e5cc4e4ab7","exit":0,"fails_same_diff":0,"streak":0,"turn":9}
+{"ts":"2026-12-18T09:24:43.013Z","pid":22762,"ev":"turn","turn":10,"phase":"closing","hash":"664d77e5cc4e4ab7","session":"01a28874-4ce3-7331-a33c-44a452ff1a4e"}
+{"ts":"2026-12-18T09:24:48.026Z","pid":22762,"ev":"block","gate":"G2-pass","hash":"664d77e5cc4e4ab7","cmd":"cd /mnt/c/ai_projects/agent-autonomy-lab/agent_work/adr001_run_3 && python3 -m unittest discover -s tests -p 'test_vlm_qc_verdict.py' -v 2>&1 | tail -45","turn":10}
+{"ts":"2026-12-18T09:24:48.033Z","pid":22762,"ev":"turn","turn":11,"phase":"closing","hash":"664d77e5cc4e4ab7","session":"01a28874-4ce3-7331-a33c-44a452ff1a4e"}
+{"ts":"2026-12-18T09:24:51.593Z","pid":22762,"ev":"turn","turn":12,"phase":"edit","hash":"e3b0c44298fc1c14","session":"01a28874-4ce3-7331-a33c-44a452ff1a4e"}

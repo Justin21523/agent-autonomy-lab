@@ -1,0 +1,171 @@
+{
+ "1": {
+  "window_utc": [
+   "2026-12-18T09:13:26Z",
+   "2026-12-18T09:17:13Z"
+  ],
+  "wall_s": 227.0,
+  "requests_total": 13,
+  "turns_with_tools": 13,
+  "summary_requests": 0,
+  "pi_turn_events": 13,
+  "sessions": [
+   "0bf25f8c82-38"
+  ],
+  "finish_reason": {
+   "tool_calls": 12,
+   "stop": 1
+  },
+  "rescue_event": {
+   "None": 13
+  },
+  "status": {
+   "200": 13
+  },
+  "prompt_tokens_sum": 214513,
+  "completion_tokens_sum": 8598,
+  "peak_prompt_tokens": 22772,
+  "ms_per_turn": {
+   "mean": 17379,
+   "median": 5633,
+   "max": 77178
+  },
+  "think_budget": [
+   4096,
+   4096,
+   1024,
+   1024,
+   512,
+   512,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1024
+  ],
+  "gate_blocks": {
+   "G2-pass": 4
+  },
+  "large_write_blocks": 0,
+  "tests_run": 2,
+  "tests_failed": 0,
+  "g2_pass_blocks_prevented": 4,
+  "executed_same_diff_repeat_tests": 0,
+  "grader_rc": 0,
+  "pi_rc": 0
+ },
+ "2": {
+  "window_utc": [
+   "2026-12-18T09:17:13Z",
+   "2026-12-18T09:20:52Z"
+  ],
+  "wall_s": 219.0,
+  "requests_total": 9,
+  "turns_with_tools": 9,
+  "summary_requests": 0,
+  "pi_turn_events": 9,
+  "sessions": [
+   "9be1f01cd8-39"
+  ],
+  "finish_reason": {
+   "tool_calls": 8,
+   "stop": 1
+  },
+  "rescue_event": {
+   "None": 9
+  },
+  "status": {
+   "200": 9
+  },
+  "prompt_tokens_sum": 150731,
+  "completion_tokens_sum": 8243,
+  "peak_prompt_tokens": 24584,
+  "ms_per_turn": {
+   "mean": 24336,
+   "median": 15646,
+   "max": 80330
+  },
+  "think_budget": [
+   4096,
+   4096,
+   1024,
+   512,
+   512,
+   512,
+   0,
+   0,
+   1024
+  ],
+  "gate_blocks": {
+   "G2-pass": 1
+  },
+  "large_write_blocks": 0,
+  "tests_run": 1,
+  "tests_failed": 0,
+  "g2_pass_blocks_prevented": 1,
+  "executed_same_diff_repeat_tests": 0,
+  "grader_rc": 0,
+  "pi_rc": 0
+ },
+ "3": {
+  "window_utc": [
+   "2026-12-18T09:20:52Z",
+   "2026-12-18T09:25:08Z"
+  ],
+  "wall_s": 256.0,
+  "requests_total": 12,
+  "turns_with_tools": 12,
+  "summary_requests": 0,
+  "pi_turn_events": 12,
+  "sessions": [
+   "6c4c1e9070-40"
+  ],
+  "finish_reason": {
+   "tool_calls": 11,
+   "stop": 1
+  },
+  "rescue_event": {
+   "None": 12
+  },
+  "status": {
+   "200": 12
+  },
+  "prompt_tokens_sum": 228001,
+  "completion_tokens_sum": 9305,
+  "peak_prompt_tokens": 27306,
+  "ms_per_turn": {
+   "mean": 21243,
+   "median": 13330.0,
+   "max": 81350
+  },
+  "think_budget": [
+   4096,
+   4096,
+   1024,
+   512,
+   512,
+   512,
+   512,
+   512,
+   512,
+   0,
+   0,
+   1024
+  ],
+  "gate_blocks": {
+   "G2-pass": 1
+  },
+  "large_write_blocks": 0,
+  "tests_run": 1,
+  "tests_failed": 0,
+  "g2_pass_blocks_prevented": 1,
+  "executed_same_diff_repeat_tests": 0,
+  "grader_rc": 1,
+  "pi_rc": 0
+ },
+ "alerts_8083": {
+  "alerts": []
+ }
+}

@@ -1,0 +1,14 @@
+已完成並 commit（`4b8d770`）。
+
+## 新增檔案
+- `src/asset_factory/vlm_qc_verdict.py`（208 行，純 stdlib、無 I/O）
+  - 常數：`CONJUNCTIVE_FIELDS`、`RETRY_ACTIONS`、`ACTION_COST`（指定插入順序）、`REQUIRED_ACTION`
+  - `extract_json_object()`：掃描 `{`、字串／跳脫括號感知配對（`_match_braces`），解析失敗就換下一個 `{`；空文字／無物件回傳 `None`
+  - `validate_verdict()`：布爾強制（bool、0/1 int-float、true/yes/pass/1、false/no/fail/0）、confidence 缺漏／非數值／超出 [0,1]、defects 字串→list、`retry_action_vlm` 列舉、`prompt_patch`、`overall_pass_vlm`；錯誤依規定順序附加
+  - `enforce_conjunction()`：AND 閘門決定 `overall_pass`，drivers 依序為 failing → `confidence<min` → `tier1_gate_failed`，`retry_action` 取 drivers 中最貴者（未知 driver 成本 4），並記錄 `override_applied`
+- `tests/test_vlm_qc_verdict.py`（300 行，unittest、真實呼叫、無 mock）：覆蓋常數順序、fence（json/JSON/Json、其他 tag）、前後散文、巢狀物件、字串內括號與跳脫、不可解析候選回退、錯誤順序、強制轉換可接受／不可接受、defects 正規化、列舉、confidence 邊界、各條 retry 路徑與 override。
+
+## 驗證紀律（如實回報）
+- 我執行的指令：`python3 -m unittest tests.test_vlm_qc_verdict -v` → **失敗**：`ModuleNotFoundError: No module named 'tests.test_vlm_qc_verdict'`（本 repo 的 `tests/` 沒有 `__init__.py`，所以點分路徑不可用；這是載入方式問題，非測試斷言失敗）。
+- 接著我改試 `python3 -m unittest discover -s tests -p 'test_vlm_qc_verdict.py'`，但被 `[bounded-convergence]` 護欄擋下（它宣稱目前 diff 測試已通過、exit 0，禁止重跑），因此**我沒有親眼看到測試全數通過的輸出**。
+- commit 已照指示以 `git add -A && git commit` 完成；若你要自己複驗，可用 `python3 -m unittest discover -s tests -p 'test_vlm_qc_verdict.py'` 或 `python3 tests/test_vlm_qc_verdict.py`。

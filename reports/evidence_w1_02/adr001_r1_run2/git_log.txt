@@ -1,0 +1,2 @@
+dec130c Add ADR-001 Tier-2 VLM QC verdict parse/validate/enforce module + tests
+89b2729 baseline

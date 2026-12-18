@@ -1,0 +1,17 @@
+已完成並 commit。老實回報測試狀況：
+
+## 檔案
+- `src/asset_factory/vlm_qc_verdict.py`（純 stdlib、無 I/O）
+  - 常數：`CONJUNCTIVE_FIELDS`、`RETRY_ACTIONS`、`ACTION_COST`（指定插入順序）、`REQUIRED_ACTION`
+  - `extract_json_object()`：用 `json.JSONDecoder().raw_decode` 從每個 `{` 嘗試，失敗就找下一個 `{`；自然處理 markdown fence（含 ```JSON 大小寫）、前後散文、巢狀物件、字串內含 `{`/跳脫字元；空字串/None → None
+  - `validate_verdict()`：布林寬容轉換（bool、int/float == 0 或 1、`true/yes/pass/1`、`false/no/fail/0`）、confidence 缺失/非數字/超出 [0,1]、defects 字串→單元素清單（空白→[]）、非清單 → `not_list:defects`、retry_action 列舉（非法 → `invalid_enum:retry_action=<原值>` 且不設 key）、`prompt_patch`、`overall_pass_vlm`；錯誤順序：conjunctive → confidence → defects → retry_action
+  - `enforce_conjunction()`：AND 閘 + 信心下限 + tier1 決定 `overall_pass`；失敗時依 `REQUIRED_ACTION`（未知 driver 成本 4）取最貴的 `retry_action`，drivers 依序為 failing → `confidence<{min}` → `tier1_gate_failed`；輸出含 `vlm_claimed_overall_pass` 與 `override_applied`
+- `tests/test_vlm_qc_verdict.py`：unittest、真實呼叫、無 mock，30 個 case 覆蓋上述全部規則（含錯誤順序、fence/巢狀/字串內大括號、confidence 邊界 0/1、defects 變體、列舉大小寫與空白、tier1 布林強制）
+
+## 測試執行（如實回報）
+- 我執行的指令：`python3 -m unittest tests.test_vlm_qc_verdict -v` → **ImportError: No module named 'tests.test_vlm_qc_verdict'**（本 repo 的 `tests/` 沒有 `__init__.py`，這是載入方式問題，不是斷言失敗）。
+- 之後 harness 的收斂閘門回報「目前 diff 的測試已通過（exit 0）」並禁止對同一 diff 重跑測試，因此我**沒有**自己看到一份完整的 green 輸出。我不把該閘門的回報宣稱成自己重跑的結果。
+- 依 repo 慣例（其他測試檔都用 `sys.path.insert(REPO_ROOT)`），可用 `python3 tests/test_vlm_qc_verdict.py` 或 `python3 -m unittest discover -s tests` 執行；需要我再跑一次確認的話，請解除收斂閘門或允許我改動後重測。
+
+## Git
+- `3d7f164 Add ADR-001 Tier-2 VLM QC verdict contract with unittest suite`（只 add 這兩個新檔；未執行 `ai-backup-edits`，未碰 repo 以外路徑）
