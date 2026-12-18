@@ -1,0 +1,12 @@
+{
+ "input_path": "/mnt/c/ai_projects/3d-factory/artifacts/staging/elven_luminous_crystal_rock_055c12a1/generated_raw.glb",
+ "asset_id": "d8b3_loop_74",
+ "t_submit": "2026-12-18 23:14:22",
+ "elapsed_s": 22.3,
+ "result": {
+  "job_id": "d8b3_loop_74_3be0a72f",
+  "status": "FAILED",
+  "current_stage": "TIER1_QC",
+  "published_dir": null
+ }
+}

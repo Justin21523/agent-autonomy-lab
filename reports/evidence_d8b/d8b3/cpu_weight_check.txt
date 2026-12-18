@@ -1,0 +1,14 @@
+ai.slice cpu.weight=100
+ai.slice/ai-llm-iq3s.service cpu.weight=1000
+ai.slice/mcp-gateway.service cpu.weight=50
+ai.slice/ai-comfyui.service cpu.weight=100
+ai.slice/ai-llm-sidecar.service cpu.weight=100
+app.slice cpu.weight=100
+ai-llm-iq3s CPUWeight=1000
+ai-llm-iq3s-max CPUWeight=1000
+ai-llm-q6 CPUWeight=1000
+ai-llm-fast CPUWeight=1000
+ai-llm-fast-mx CPUWeight=1000
+ai-llm-cydonia CPUWeight=1000
+mcp-gateway CPUWeight=50
+ai-comfyui CPUWeight=[not set]

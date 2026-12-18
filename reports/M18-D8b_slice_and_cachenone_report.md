@@ -5,6 +5,7 @@
 - 證據目錄：`reports/evidence_d8b/`  
 - 狀態標記：8b-1 **verified（PASS）**；8b-2 設定與保護鏈 **verified**；30 分鐘併發壓測 **安全類門檻 PASS、iq3s 解碼門檻 FAIL（44.3 \< 45.27）**  
 - 因為「8b-1 與 8b-2 全數達標」這個條件沒有成立，**沒有更新** `workstation_ops/docs/CURRENT_STATE.md`（見 §8）
+- **追加 8b-3（`CPUWeight`，§11）**：安全類門檻 PASS，iq3s 門檻仍然 **FAIL（42.7 < 45.27）**，CURRENT_STATE 仍然不更新
 
 ## 0\. 總表
 
@@ -276,3 +277,84 @@
 `memory.reclaim`、NVIDIA 驅動、Sidecar 程式與設定（只加 `Slice=` drop-in）、Harness、`:8770` FastMCP 程式（`gateway.py` 沒動，只加 `Slice=`／`OOMScoreAdjust=` drop-in）、`ai-comfyui.service` 本體、3d-factory 程式：**全部沒有修改**。
 
 附帶影響：8b-1 重播重用了 D8a 腳本的輸出前綴，覆寫了 `comfyui/output/d8a_verify/h3_replay/` 下 4 個 `*_00001.safetensors` latent（D8a 的測試產物）。本工單結束時已經把自己產生的 8 個檔案刪除，所以那 4 個 D8a 的 latent 也不在了。它們不是保護資產；D8a 的 mp4 和 JSON 證據都還在。
+---
+
+## 11. 附錄：M18-D8b-3（單一變因 `CPUWeight`）
+
+- 日期：2026-12-18 22:45–23:25 CST
+- 證據：`reports/evidence_d8b/d8b3/`（`cpu_weight_check.txt`、`rollback_dryrun.txt`、`warmup_idle.json`、`stress/`、`stats.txt`、`probe_vs_psi.txt`）
+- 判定：**FAIL**（iq3s 短探針中位數 42.7 < 45.27）。其他硬門檻都 PASS。**沒有更新 CURRENT_STATE.md**。
+
+### 11.1 變因與生效確認
+
+只在既有的 `zz-d8b-slice.conf` 末尾追加一行，其他 8b-1／8b-2 設定都沒動：
+
+| unit | 追加 | `systemctl show CPUWeight` | `/sys/fs/cgroup/.../cpu.weight` |
+| :-- | :-- | :-- | :-- |
+| `ai-llm-iq3s` | `CPUWeight=1000` | 1000 | **1000** |
+| `ai-llm-iq3s-max`／`q6`／`fast`／`fast-mx`／`cydonia` | `CPUWeight=1000` | 1000（皆 inactive） | — |
+| `mcp-gateway` | `CPUWeight=50` | 50 | **50** |
+| `ai-comfyui` | 不變 | [not set] | 100 |
+| `ai-llm-sidecar` | 不變 | [not set] | 100 |
+| `ai.slice`／`app.slice` | 不變 | — | 100／100 |
+
+- `daemon-reload` 後**即時生效**，服務沒有重啟（PID 和套用 8b-2 時相同），`systemd-cgls` 顯示的成員也一樣。
+- `rollback_d8b.sh --dry-run`：仍然列出 14 個 `rm -f`，其中 9 個是 `zz-d8b-slice.conf`。CPUWeight 寫在這些檔案裡，所以會跟著一起移除，回滾腳本不需要修改。
+
+### 11.2 壓測條件（和 8b-2 相同）
+
+- 同一套 `d8b_stress_30m.py` 參數，同樣在 +120 s 送 1 件 Blender 工作。之後的 Blender 迴圈在 +225 s 到 +1620 s 之間執行（用同樣 3 個輸入輪流），跟 8b-2 的時程相同。
+- 壓測前 iq3s 做了 2 次閒置暖機：45.1（剛重啟、冷快取）、48.1。
+- 時間：22:49:21–23:20:47（31.44 分鐘）。Blender 共 81 件。ComfyUI 輸出 40 個檔、Blender 隔離產物 2.2 GB，都已刪除。
+- 背景常駐負載：`system.slice/h3-studio.service`（uvicorn）在三輪壓測期間都在跑（開機後累計約 36 分鐘 CPU time）。沒有動它，三輪條件一致。
+
+### 11.3 結果（與 8b-2 並排）
+
+| 指標 | 8b-2（無 CPUWeight） | **8b-3（CPUWeight）** | 門檻 |
+| :-- | :-- | :-- | :-- |
+| iq3s 短探針 `predicted_per_second` 中位數 | 44.3（n=17） | **42.7**（n=16） | ≥ 45.27 ❌ |
+| 短探針個別值 | 37.0–48.3 | 32.7／36.8／39.3／39.5／40.3／40.3／42.4／42.6／42.8／43.1／43.5／44.4／44.9／45.9／47.0／48.1 | |
+| 短探針 wall tok/s 中位數 | 41.79 | 40.71 | |
+| 長文（實際 35.6K–73.9K tokens） | 17/17 × 200，decode 中位數 45.7 | 16/16 × 200，decode 中位數 42.1（最低 15.1、25.8） | 全 200 ✅ |
+| 長文 prefill 中位數 | 866 tok/s | 792 tok/s | |
+| H3 | 18/18 success，中位數 100.76 s | **20/20 success，中位數 92.50 s**（89.67–97.96） | 全 success ✅ |
+| Blender 單件耗時中位數 | 19.05 s（76 件） | **17.70 s**（81 件，9.4–34.3） | 比對 |
+| `oom_kill`（ai.slice／iq3s／ComfyUI／gateway） | 0 | 0 | ✅ |
+| oomd 擊殺／kernel OOM／Xid | 0／0／0 | 0／0／0 | ✅ |
+| 桌面 | plasmashell 存活、Brave ≥32 程序 | 同左 | ✅ |
+| iq3s 常駐 `memory.current` | 約 32.7 GiB（峰值 37.77） | **約 28 GiB**（峰值 29.08） | |
+| iq3s memory PSI some avg10 最高 | 3.87（幾乎都是 0） | **33.47**（經常 5–33） | |
+| MemAvailable 最低 | 36.45 GiB | 38.65 GiB | |
+
+### 11.4 時間序列摘要（8b-3，每 5 分鐘）
+
+|分鐘|ai.slice 峰值|iq3s 峰值|ComfyUI 峰值|mcp-gateway 峰值|app.slice 峰值|iq3s mem PSI some 最高|MemAvailable 最低|
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+|0–5|42.4|29.1|15.1|1.6|17.0|10.0|38.6|
+|5–10|43.4|28.7|16.9|1.8|5.2|11.1|40.6|
+|10–15|42.5|28.8|15.6|1.9|5.6|27.6|40.7|
+|15–20|42.2|28.6|13.2|2.0|5.6|21.4|40.1|
+|20–25|42.6|28.4|14.3|1.9|5.4|33.5|39.7|
+|25–30|42.0|28.5|13.5|1.8|5.4|28.4|40.0|
+|30–31|41.2|28.2|13.1|0.2|4.9|11.1|40.1|
+
+### 11.5 分析
+
+1. **CPUWeight 有生效，但沒有幫到 iq3s**。壓測中段取樣：weight 只有 50 的 `mcp-gateway` 的 `cpu.pressure some` 只有約 1–2%，Blender 單件反而稍快（17.7 s 對 19.05 s）；而 weight 1000 的 iq3s，`cpu.pressure some` 仍然有 29–58%。這表示 iq3s 等的 CPU 大多不是被 Blender 搶走的。可能的來源有：strata 15 個 pool worker 加上自己的其他執行緒互相競爭（SMT）、ai.slice 以外的程序（例如 system.slice 的 h3-studio），或記憶體缺頁造成的連鎖等待。這些都還沒有逐一驗證。
+2. **這一輪的主要差異在記憶體，不在 CPU**。iq3s 的 `--mmap-experts` page cache 常駐量從約 32.7 GiB 降到約 28 GiB，memory PSI 從幾乎 0 升到經常 5–33%。expert 頁被全域回收後要重新讀回，decode 就會掉速。`probe_vs_psi.txt` 顯示：8b-3 期間 iq3s memory PSI < 1 的請求，decode 中位數 **44.65**（n=8）；PSI ≥ 1 的只有 **41.4**（n=24）。8b-2 期間 34 次請求裡有 33 次 PSI < 1。
+3. **為什麼兩輪常駐量不同**：兩輪壓測前 iq3s 都是在重新套用設定後重啟，但 8b-2 開始時 iq3s 已經有 32–38 GiB 常駐，8b-3 只有約 26–29 GiB。全域 MemFree 一直只有約 1 GiB（MemAvailable 約 40 GiB 都是 cache），kswapd 持續回收。iq3s 只有前 14 GiB 受 `MemoryLow` 保護，超出的部分可以被回收。造成起始常駐量差異的確切原因**無法從現有數據判定**。
+4. **因此 CPUWeight 的效果無法單獨評估**：兩輪之間 iq3s 記憶體狀態這個不受控變因的差異，明顯大於 CPUWeight 帶來的變化。H3 變快（100.76 → 92.50 s）也可能是同一個原因：iq3s 少占了 page cache，留給 ComfyUI 的 I/O 和 cache 比較多。只用這兩輪資料，不能說這是 CPUWeight 的效果。
+5. **`low` 事件確實有出現**：ai.slice `low` 計數從 17 升到 37（發生在 8b-3 前重啟到壓測之間），iq3s 自己的 `low=1`、mcp-gateway `low=8`。這表示保護邊界有被碰到，但壓測期間這些計數沒有再增加。
+
+### 11.6 下一步建議（沒有放寬門檻）
+
+依照工單，未達標時的下一步是改測 `mcp-gateway CPUQuota` 或 `AllowedCPUs`。但 §11.5 的數據顯示，目前最大的不受控變因是 **iq3s 的 expert page cache 常駐量**，而不是 Blender 搶 CPU。建議先處理記憶體，再考慮 CPU 隔離：
+
+1. **（建議 8b-4，單一變因）提高 iq3s 的保護量**：把 `ai-llm-iq3s` 的 `MemoryLow` 從 14G 提到約 32G，讓它涵蓋 expert 工作集（8b-2 時無壓力狀態下常駐約 32.7 GiB）。**整條父鏈**（`user.slice`、`user-1000.slice`、`user@1000.service`、`ai.slice`）也要一起提到 ≥ 32G，否則子層的保護會被父層上限卡住。代價是：桌面在記憶體壓力下能回收的空間會變少，所以要搭配 §7 建議 3 一起看。
+2. 每輪壓測前，**用固定程序把 iq3s 的 expert cache 暖到相同常駐量**（例如重啟後跑固定的 3 次長文），並把起始 `memory.current` 記為控制變因，避免像這次一樣兩輪起始狀態不同。
+3. 記憶體保護穩定之後，如果 iq3s 的 `cpu.pressure` 仍然很高，再依工單原訂順序測 `mcp-gateway CPUQuota`，或用 `AllowedCPUs` 讓 strata 的 15 個 worker 獨占一組實體核心。
+
+### 11.7 目前實機狀態
+
+- 8b-1（`--cache-none`）、8b-2（ai.slice＋MemoryLow 鏈）、8b-3（CPUWeight）**三者目前都還套用在實機上**。8b-1 已 PASS；8b-2、8b-3 的安全類門檻都通過，但 iq3s 速度門檻都沒通過。要退回，執行 `scripts/rollback_d8b.sh`（全部回滾）或 `--only-8b2`（保留 `--cache-none`）即可。
+- `CURRENT_STATE.md` 沒有更新。

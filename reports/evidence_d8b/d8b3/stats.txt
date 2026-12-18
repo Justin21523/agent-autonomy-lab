@@ -1,0 +1,28 @@
+== 8b-2
+ short n 17 pps [37.0, 46.5, 48.3, 42.4, 43.8, 43.7, 44.1, 45.2, 43.3, 45.6, 44.9, 43.2, 44.9, 44.3, 42.4, 44.5, 48.0] median 44.3 mean 44.24
+ short wall median 41.79
+ long n 17 http [200] pps [48.9, 50.3, 40.3, 48.0, 48.0, 44.9, 38.5, 45.9, 45.7, 48.5, 44.9, 43.9, 44.2, 45.1, 45.1, 50.2, 50.2] median 45.7 prompt tok range 36205 73949
+ prefill median 866.4
+ all median 44.9
+ H3 18 success 18 median 100.75999999999999 range 97.78 107.27
+ blender jobs 76 published 25 elapsed median 19.05 range 9.9 31.2
+  ai.slice peak 44.92 ev0 {'low': 17, 'high': 1583, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 0} ev1 {'low': 17, 'high': 1583, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 26}
+  ai-llm-iq3s peak 37.77 ev0 {'low': 0, 'high': 1583, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 0} ev1 {'low': 0, 'high': 1583, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 0}
+  ai-comfyui peak 13.13 ev0 {'low': 17, 'high': 0, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 0} ev1 {'low': 17, 'high': 0, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 26}
+  mcp-gateway peak 3.28 ev0 {'low': 0, 'high': 0, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 0} ev1 {'low': 0, 'high': 0, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 0}
+  app.slice peak 11.94 ev0 {'low': 0, 'high': 503, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 69} ev1 {'low': 0, 'high': 503, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 75}
+ iq3s mem psi max 3.87 min avail 36.45 oomd 0 xid 0 koom 0 plasma True brave min 32 sys psi max 10.39
+== 8b-3
+ short n 16 pps [42.4, 43.1, 42.6, 32.7, 36.8, 44.4, 47.0, 43.5, 44.9, 40.3, 39.3, 39.5, 40.3, 42.8, 48.1, 45.9] median 42.7 mean 42.1
+ short wall median 40.71
+ long n 16 http [200] pps [15.1, 41.2, 44.7, 48.1, 46.3, 48.4, 37.5, 47.0, 42.6, 38.7, 41.6, 25.8, 34.4, 35.3, 48.7, 49.2] median 42.1 prompt tok range 35574 73949
+ prefill median 792.45
+ all median 42.6
+ H3 20 success 20 median 92.495 range 89.67 97.96
+ blender jobs 81 published 27 elapsed median 17.7 range 9.4 34.3
+  ai.slice peak 43.40 ev0 {'low': 37, 'high': 1583, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 26} ev1 {'low': 37, 'high': 1583, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 369}
+  ai-llm-iq3s peak 29.08 ev0 {'low': 1, 'high': 0, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 0} ev1 {'low': 1, 'high': 0, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 19}
+  ai-comfyui peak 16.85 ev0 {'low': 11, 'high': 0, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 0} ev1 {'low': 11, 'high': 0, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 324}
+  mcp-gateway peak 1.99 ev0 {'low': 8, 'high': 0, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 0} ev1 {'low': 8, 'high': 0, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 0}
+  app.slice peak 17.03 ev0 {'low': 0, 'high': 503, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 303} ev1 {'low': 0, 'high': 503, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 417}
+ iq3s mem psi max 33.47 min avail 38.65 oomd 0 xid 0 koom 0 plasma True brave min 32 sys psi max 11.3

@@ -1,0 +1,160 @@
+job1 22:53:06
+{"elapsed_s": 15.1, "status": "PUBLISHED", "job_id": "d8b3_loop_1_4e83892d"}
+job2 22:53:22
+{"elapsed_s": 23.1, "status": "FAILED", "job_id": "d8b3_loop_2_8a5f1253"}
+job3 22:53:46
+{"elapsed_s": 18.2, "status": "FAILED", "job_id": "d8b3_loop_3_a5b0df7e"}
+job4 22:54:05
+{"elapsed_s": 13.6, "status": "PUBLISHED", "job_id": "d8b3_loop_4_59a30fd6"}
+job5 22:54:19
+{"elapsed_s": 18.2, "status": "FAILED", "job_id": "d8b3_loop_5_9d62876d"}
+job6 22:54:38
+{"elapsed_s": 19.3, "status": "FAILED", "job_id": "d8b3_loop_6_bc7efffd"}
+job7 22:54:58
+{"elapsed_s": 11.8, "status": "PUBLISHED", "job_id": "d8b3_loop_7_7dd5207d"}
+job8 22:55:10
+{"elapsed_s": 19.4, "status": "FAILED", "job_id": "d8b3_loop_8_7f76cb1e"}
+job9 22:55:30
+{"elapsed_s": 24.4, "status": "FAILED", "job_id": "d8b3_loop_9_96959fd4"}
+job10 22:55:55
+{"elapsed_s": 14.2, "status": "PUBLISHED", "job_id": "d8b3_loop_10_ec970b85"}
+job11 22:56:10
+{"elapsed_s": 16.3, "status": "FAILED", "job_id": "d8b3_loop_11_972168b6"}
+job12 22:56:27
+{"elapsed_s": 17.7, "status": "FAILED", "job_id": "d8b3_loop_12_bf105754"}
+job13 22:56:46
+{"elapsed_s": 10.8, "status": "PUBLISHED", "job_id": "d8b3_loop_13_34555834"}
+job14 22:56:57
+{"elapsed_s": 20.7, "status": "FAILED", "job_id": "d8b3_loop_14_9b8b63c1"}
+job15 22:57:18
+{"elapsed_s": 25.6, "status": "FAILED", "job_id": "d8b3_loop_15_7e1c4ad4"}
+job16 22:57:45
+{"elapsed_s": 10.0, "status": "PUBLISHED", "job_id": "d8b3_loop_16_3de3c1b5"}
+job17 22:57:56
+{"elapsed_s": 15.8, "status": "FAILED", "job_id": "d8b3_loop_17_ee46afcb"}
+job18 22:58:12
+{"elapsed_s": 16.7, "status": "FAILED", "job_id": "d8b3_loop_18_191d446b"}
+job19 22:58:29
+{"elapsed_s": 9.5, "status": "PUBLISHED", "job_id": "d8b3_loop_19_87130af2"}
+job20 22:58:39
+{"elapsed_s": 17.5, "status": "FAILED", "job_id": "d8b3_loop_20_1393bde4"}
+job21 22:58:58
+{"elapsed_s": 27.1, "status": "FAILED", "job_id": "d8b3_loop_21_f0120817"}
+job22 22:59:26
+{"elapsed_s": 11.3, "status": "PUBLISHED", "job_id": "d8b3_loop_22_43842900"}
+job23 22:59:38
+{"elapsed_s": 15.6, "status": "FAILED", "job_id": "d8b3_loop_23_e8c1e213"}
+job24 22:59:54
+{"elapsed_s": 19.0, "status": "FAILED", "job_id": "d8b3_loop_24_bd4f18d9"}
+job25 23:00:13
+{"elapsed_s": 10.9, "status": "PUBLISHED", "job_id": "d8b3_loop_25_ebf59877"}
+job26 23:00:25
+{"elapsed_s": 18.3, "status": "FAILED", "job_id": "d8b3_loop_26_49715518"}
+job27 23:00:43
+{"elapsed_s": 17.2, "status": "FAILED", "job_id": "d8b3_loop_27_e00f2625"}
+job28 23:01:01
+{"elapsed_s": 11.2, "status": "PUBLISHED", "job_id": "d8b3_loop_28_f6f26a88"}
+job29 23:01:13
+{"elapsed_s": 22.3, "status": "FAILED", "job_id": "d8b3_loop_29_73498ab4"}
+job30 23:01:36
+{"elapsed_s": 18.0, "status": "FAILED", "job_id": "d8b3_loop_30_d7275e1c"}
+job31 23:01:55
+{"elapsed_s": 12.2, "status": "PUBLISHED", "job_id": "d8b3_loop_31_c859d520"}
+job32 23:02:08
+{"elapsed_s": 17.1, "status": "FAILED", "job_id": "d8b3_loop_32_998c40d7"}
+job33 23:02:25
+{"elapsed_s": 19.7, "status": "FAILED", "job_id": "d8b3_loop_33_c4b7cbc4"}
+job34 23:02:46
+{"elapsed_s": 13.6, "status": "PUBLISHED", "job_id": "d8b3_loop_34_7602534e"}
+job35 23:03:00
+{"elapsed_s": 22.1, "status": "FAILED", "job_id": "d8b3_loop_35_39bf6d93"}
+job36 23:03:23
+{"elapsed_s": 18.6, "status": "FAILED", "job_id": "d8b3_loop_36_1c9bb415"}
+job37 23:03:42
+{"elapsed_s": 10.4, "status": "PUBLISHED", "job_id": "d8b3_loop_37_8d53c66b"}
+job38 23:03:53
+{"elapsed_s": 15.2, "status": "FAILED", "job_id": "d8b3_loop_38_5517370c"}
+job39 23:04:09
+{"elapsed_s": 18.1, "status": "FAILED", "job_id": "d8b3_loop_39_aa8f47fc"}
+job40 23:04:28
+{"elapsed_s": 11.6, "status": "PUBLISHED", "job_id": "d8b3_loop_40_effef1aa"}
+job41 23:04:40
+{"elapsed_s": 22.7, "status": "FAILED", "job_id": "d8b3_loop_41_8ea3d7a7"}
+job42 23:05:03
+{"elapsed_s": 21.2, "status": "FAILED", "job_id": "d8b3_loop_42_2484e4f6"}
+job43 23:05:25
+{"elapsed_s": 9.8, "status": "PUBLISHED", "job_id": "d8b3_loop_43_cfe764a4"}
+job44 23:05:36
+{"elapsed_s": 15.4, "status": "FAILED", "job_id": "d8b3_loop_44_083cbdf8"}
+job45 23:05:51
+{"elapsed_s": 18.8, "status": "FAILED", "job_id": "d8b3_loop_45_e99753b6"}
+job46 23:06:11
+{"elapsed_s": 10.5, "status": "PUBLISHED", "job_id": "d8b3_loop_46_e89bdb9c"}
+job47 23:06:22
+{"elapsed_s": 16.2, "status": "FAILED", "job_id": "d8b3_loop_47_9e031296"}
+job48 23:06:39
+{"elapsed_s": 23.2, "status": "FAILED", "job_id": "d8b3_loop_48_739b6556"}
+job49 23:07:03
+{"elapsed_s": 14.9, "status": "PUBLISHED", "job_id": "d8b3_loop_49_31fa020f"}
+job50 23:07:18
+{"elapsed_s": 18.7, "status": "FAILED", "job_id": "d8b3_loop_50_2cd7f936"}
+job51 23:07:38
+{"elapsed_s": 20.0, "status": "FAILED", "job_id": "d8b3_loop_51_307a5dcf"}
+job52 23:07:58
+{"elapsed_s": 11.5, "status": "PUBLISHED", "job_id": "d8b3_loop_52_209f85e4"}
+job53 23:08:10
+{"elapsed_s": 19.7, "status": "FAILED", "job_id": "d8b3_loop_53_0c06d11b"}
+job54 23:08:30
+{"elapsed_s": 24.2, "status": "FAILED", "job_id": "d8b3_loop_54_11161606"}
+job55 23:08:55
+{"elapsed_s": 15.7, "status": "PUBLISHED", "job_id": "d8b3_loop_55_ff750288"}
+job56 23:09:12
+{"elapsed_s": 17.9, "status": "FAILED", "job_id": "d8b3_loop_56_ab88a79d"}
+job57 23:09:30
+{"elapsed_s": 16.5, "status": "FAILED", "job_id": "d8b3_loop_57_743f691b"}
+job58 23:09:47
+{"elapsed_s": 12.4, "status": "PUBLISHED", "job_id": "d8b3_loop_58_b09dcf04"}
+job59 23:10:00
+{"elapsed_s": 18.1, "status": "FAILED", "job_id": "d8b3_loop_59_e4080815"}
+job60 23:10:19
+{"elapsed_s": 20.7, "status": "FAILED", "job_id": "d8b3_loop_60_c726e51b"}
+job61 23:10:40
+{"elapsed_s": 14.7, "status": "PUBLISHED", "job_id": "d8b3_loop_61_96d03825"}
+job62 23:10:56
+{"elapsed_s": 21.0, "status": "FAILED", "job_id": "d8b3_loop_62_214856a5"}
+job63 23:11:18
+{"elapsed_s": 20.1, "status": "FAILED", "job_id": "d8b3_loop_63_b17f5401"}
+job64 23:11:39
+{"elapsed_s": 9.4, "status": "PUBLISHED", "job_id": "d8b3_loop_64_0e25f965"}
+job65 23:11:49
+{"elapsed_s": 15.5, "status": "FAILED", "job_id": "d8b3_loop_65_d076c533"}
+job66 23:12:05
+{"elapsed_s": 18.4, "status": "FAILED", "job_id": "d8b3_loop_66_1b4719ca"}
+job67 23:12:24
+{"elapsed_s": 10.4, "status": "PUBLISHED", "job_id": "d8b3_loop_67_3e001f69"}
+job68 23:12:35
+{"elapsed_s": 18.5, "status": "FAILED", "job_id": "d8b3_loop_68_7d4f9a34"}
+job69 23:12:54
+{"elapsed_s": 25.1, "status": "FAILED", "job_id": "d8b3_loop_69_870dc368"}
+job70 23:13:20
+{"elapsed_s": 11.8, "status": "PUBLISHED", "job_id": "d8b3_loop_70_448d783a"}
+job71 23:13:33
+{"elapsed_s": 15.4, "status": "FAILED", "job_id": "d8b3_loop_71_a991d530"}
+job72 23:13:48
+{"elapsed_s": 19.0, "status": "FAILED", "job_id": "d8b3_loop_72_7fc313b5"}
+job73 23:14:08
+{"elapsed_s": 12.6, "status": "PUBLISHED", "job_id": "d8b3_loop_73_d8797014"}
+job74 23:14:21
+{"elapsed_s": 22.3, "status": "FAILED", "job_id": "d8b3_loop_74_3be0a72f"}
+job75 23:14:44
+{"elapsed_s": 22.8, "status": "FAILED", "job_id": "d8b3_loop_75_8bcedbf9"}
+job76 23:15:08
+{"elapsed_s": 13.0, "status": "PUBLISHED", "job_id": "d8b3_loop_76_e279f31f"}
+job77 23:15:21
+{"elapsed_s": 18.1, "status": "FAILED", "job_id": "d8b3_loop_77_f59b2a7d"}
+job78 23:15:40
+{"elapsed_s": 18.3, "status": "FAILED", "job_id": "d8b3_loop_78_e41b19dc"}
+job79 23:15:59
+{"elapsed_s": 12.2, "status": "PUBLISHED", "job_id": "d8b3_loop_79_55491536"}
+job80 23:16:12
+{"elapsed_s": 19.7, "status": "FAILED", "job_id": "d8b3_loop_80_733863a3"}
