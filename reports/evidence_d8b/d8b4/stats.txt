@@ -1,0 +1,45 @@
+== 8b-2
+ short n 17 median 44.3 vals [37.0, 46.5, 48.3, 42.4, 43.8, 43.7, 44.1, 45.2, 43.3, 45.6, 44.9, 43.2, 44.9, 44.3, 42.4, 44.5, 48.0]
+  with blender-loop n 13 median 44.1 | without n 4 median 47.25 [37.0, 46.5, 48.3, 48.0]
+ long n 17 http [200] median 45.7 min 38.5
+ req psi<1 n 33 median 44.9 | psi>=1 n 1 median 45.1
+ H3 18 success 18 median 100.75999999999999 range 97.78 107.27
+ blender 76 published 25 median 19.05
+ iq3s cur min/median/max GiB 27.1 32.65 37.77
+ iq3s psi some avg10 max 3.87 median 0.0 samples>=5: 0 / 184
+ iq3s psi total delta (us) 1276536.0
+ iq3s events first {'low': 0, 'high': 1583, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 0} last {'low': 0, 'high': 1583, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 0}
+ ai.slice ev last {'low': 17, 'high': 1583, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 26} peak 44.92
+ app.slice peak 11.94 min avail 36.45 swapfree min 8.83
+ zram first /dev/zram0 3.1G 815.7M 854.9M last /dev/zram0 5.4G 1.7G 1.7G
+ oomd 0 xid 0 koom 0 plasma True brave min 32 sys psi some max 10.39 full max 10.26
+== 8b-3
+ short n 16 median 42.7 vals [42.4, 43.1, 42.6, 32.7, 36.8, 44.4, 47.0, 43.5, 44.9, 40.3, 39.3, 39.5, 40.3, 42.8, 48.1, 45.9]
+  with blender-loop n 13 median 42.6 | without n 3 median 43.1 [42.4, 43.1, 45.9]
+ long n 16 http [200] median 42.1 min 15.1
+ req psi<1 n 8 median 44.65 | psi>=1 n 24 median 41.400000000000006
+ H3 20 success 20 median 92.495 range 89.67 97.96
+ blender 81 published 27 median 17.7
+ iq3s cur min/median/max GiB 25.1 28.15 29.08
+ iq3s psi some avg10 max 33.47 median 0.7 samples>=5: 50 / 188
+ iq3s psi total delta (us) 84814399.0
+ iq3s events first {'low': 1, 'high': 0, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 0} last {'low': 1, 'high': 0, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 19}
+ ai.slice ev last {'low': 37, 'high': 1583, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 369} peak 43.4
+ app.slice peak 17.03 min avail 38.65 swapfree min 5.04
+ zram first /dev/zram0 3.8G 1.1G 1.4G last /dev/zram0 7.3G 2.4G 2.5G
+ oomd 0 xid 0 koom 0 plasma True brave min 32 sys psi some max 11.3 full max 7.96
+== 8b-4
+ short n 17 median 46.0 vals [43.4, 46.7, 48.8, 46.0, 41.1, 41.7, 43.8, 46.1, 45.0, 46.2, 47.2, 46.9, 38.6, 45.6, 41.0, 47.0, 47.2]
+  with blender-loop n 12 median 45.3 | without n 5 median 47.0 [43.4, 46.7, 48.8, 47.0, 47.2]
+ long n 17 http [200] median 47.1 min 16.1
+ req psi<1 n 16 median 46.45 | psi>=1 n 18 median 45.2
+ H3 20 success 20 median 93.17 range 88.82 100.45
+ blender 82 published 27 median 17.3
+ iq3s cur min/median/max GiB 25.92 27.84 28.28
+ iq3s psi some avg10 max 36.28 median 0.34 samples>=5: 44 / 189
+ iq3s psi total delta (us) 81443546.0
+ iq3s events first {'low': 174581, 'high': 0, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 21} last {'low': 3553496, 'high': 0, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 26}
+ ai.slice ev last {'low': 3553532, 'high': 1583, 'max': 0, 'oom': 0, 'oom_kill': 0, 'oom_group_kill': 0, 'sock_throttled': 702} peak 43.54
+ app.slice peak 6.16 min avail 39.56 swapfree min 3.12
+ zram first /dev/zram0 7.1G 2.5G 2.6G last /dev/zram0 7G 2.2G 2.3G
+ oomd 0 xid 0 koom 0 plasma True brave min 30 sys psi some max 10.45 full max 6.81

@@ -1,0 +1,10 @@
+before {"cur_gib": 25.73, "psi": "some avg10=0.00 avg60=0.00 avg300=0.58 total=84814633", "events": "low 1 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 21 "}
+warm 32768 {"http": 200, "prompt_tokens": 36836, "predicted_per_second": 32.8, "prompt_per_second": 909.5, "wall_s": 49.42} {"cur_gib": 27.66, "psi": "some avg10=0.75 avg60=3.87 avg300=1.87 total=89646290", "events": "low 174214 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 21 "}
+warm 49152 {"http": 200, "prompt_tokens": 55210, "predicted_per_second": 48.5, "prompt_per_second": 946.1, "wall_s": 64.51} {"cur_gib": 28.35, "psi": "some avg10=0.59 avg60=5.38 avg300=3.22 total=95843117", "events": "low 174247 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 21 "}
+warm 40960 {"http": 200, "prompt_tokens": 45167, "predicted_per_second": 49.8, "prompt_per_second": 1037.9, "wall_s": 49.52} {"cur_gib": 28.25, "psi": "some avg10=0.00 avg60=2.34 avg300=2.71 total=95858143", "events": "low 174265 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 21 "}
+after {"cur_gib": 28.25, "psi": "some avg10=0.00 avg60=1.98 avg300=2.62 total=95858143", "events": "low 174265 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 21 "}
+extra-warm round (bounded: 2 requests)
+warm 65536 {"http": 200, "prompt_tokens": 73949, "predicted_per_second": 49.5, "wall_s": 78.39} {"cur_gib": 28.48, "psi": "some avg10=0.00 avg60=0.27 avg300=1.71 total=95886772", "low_ev": "low 174581"}
+warm 49152 {"http": 200, "prompt_tokens": 55210, "predicted_per_second": 49.9, "wall_s": 62.35} {"cur_gib": 28.37, "psi": "some avg10=0.00 avg60=0.09 avg300=1.38 total=95886772", "low_ev": "low 174581"}
+short 49.7 {"cur_gib": 28.06, "psi": "some avg10=0.00 avg60=0.04 avg300=1.22 total=95886778", "low_ev": "low 174581"}
+START_POINT {"cur_gib": 28.06, "psi": "some avg10=0.00 avg60=0.03 avg300=1.16 total=95886778", "low_ev": "low 174581"}

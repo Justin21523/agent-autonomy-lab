@@ -1,0 +1,6 @@
+memory.low chain:
+ /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service 34359738368
+ /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/ai.slice 34359738368
+ /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/ai.slice/ai-llm-iq3s.service 34359738368
+ /sys/fs/cgroup/user.slice 34359738368
+ /sys/fs/cgroup/user.slice/user-1000.slice 34359738368

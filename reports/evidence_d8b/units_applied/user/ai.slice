@@ -8,4 +8,5 @@ Description=AI workload pool (54G cap; LLM/ComfyUI/MCP gateway)
 MemoryAccounting=yes
 MemoryMax=54G
 MemoryHigh=50G
-MemoryLow=14G
+MemoryLow=32G
+# M18-D8b-4: MemoryLow 14G -> 32G (cover the iq3s mmap-expert working set)

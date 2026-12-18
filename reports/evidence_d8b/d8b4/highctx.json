@@ -1,0 +1,74 @@
+{
+ "ts": "2026-12-19 00:10:13",
+ "runs": [
+  {
+   "http": 200,
+   "wall_s": 93.46,
+   "prompt_tokens": 73980,
+   "completion_tokens": 1024,
+   "predicted_per_second": 49.8,
+   "prompt_per_second": 1015.4,
+   "predicted_n": 1024,
+   "prompt_n": 73980,
+   "wall_tok_s": 10.96,
+   "finish_reason": "length",
+   "target": 65536,
+   "cg_before": {
+    "cur_gib": 28.09,
+    "psi": "some avg10=0.00 avg60=0.04 avg300=1.33 total=177330324",
+    "events": "low 3553496 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 26"
+   },
+   "cg_after": {
+    "cur_gib": 28.18,
+    "psi": "some avg10=0.05 avg60=2.00 avg300=1.98 total=181344807",
+    "events": "low 3600678 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 26"
+   }
+  },
+  {
+   "http": 200,
+   "wall_s": 166.34,
+   "prompt_tokens": 148939,
+   "completion_tokens": 1024,
+   "predicted_per_second": 48.6,
+   "prompt_per_second": 1025.6,
+   "predicted_n": 1024,
+   "prompt_n": 148939,
+   "wall_tok_s": 6.16,
+   "finish_reason": "length",
+   "target": 131072,
+   "cg_before": {
+    "cur_gib": 28.18,
+    "psi": "some avg10=0.05 avg60=2.00 avg300=1.98 total=181344807",
+    "events": "low 3600678 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 26"
+   },
+   "cg_after": {
+    "cur_gib": 28.31,
+    "psi": "some avg10=0.01 avg60=0.17 avg300=1.13 total=181469905",
+    "events": "low 3600702 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 26"
+   }
+  },
+  {
+   "http": 200,
+   "wall_s": 237.19,
+   "prompt_tokens": 229384,
+   "completion_tokens": 1024,
+   "predicted_per_second": 46.0,
+   "prompt_per_second": 1067.5,
+   "predicted_n": 1024,
+   "prompt_n": 229384,
+   "wall_tok_s": 4.32,
+   "finish_reason": "length",
+   "target": 204800,
+   "cg_before": {
+    "cur_gib": 28.31,
+    "psi": "some avg10=0.01 avg60=0.17 avg300=1.13 total=181469905",
+    "events": "low 3600702 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 26"
+   },
+   "cg_after": {
+    "cur_gib": 28.33,
+    "psi": "some avg10=0.00 avg60=0.00 avg300=0.47 total=181470118",
+    "events": "low 3600725 high 0 max 0 oom 0 oom_kill 0 oom_group_kill 0 sock_throttled 26"
+   }
+  }
+ ]
+}
