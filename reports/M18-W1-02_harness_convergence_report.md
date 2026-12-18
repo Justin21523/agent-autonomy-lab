@@ -141,3 +141,25 @@ run3 失敗原因：`extract_json_object('x {bad} {"ok": [1,2]} y')` 在「第�
 2. 對 opencode2 shell 的重導向寫入做 sandbox（目前只是 deny-list）。  
 3. 設計能真正觸發 compaction 的長任務，驗證 keep-head 的實際行為。  
 4. 需要時更新 `CURRENT_STATE.md`（本工單未改動）。
+---
+
+## 附錄 A：W1-02b G2 誤判修補與 Wave 1 結案（2026-12-18）
+
+> 本專案沒有獨立的 `CURRENT_STATE.md`，依工單改以本附錄記錄；`workstation_ops/docs/CURRENT_STATE.md` 未改動。
+
+### A.1 W1-02b：`bounded-convergence.ts` G2 修補
+- **管線假通過**：`test_end` 記為通過前，`exit_code === 0` 之外還掃描輸出文字；出現 `Traceback (most recent call last)`、`ModuleNotFoundError`、`ImportError`、`SyntaxError`、`AssertionError`、`FAILED (`、`ERROR:`、`Ran 0 tests`、`FAIL:`、`No module named` 任一者，一律改記 `exit=1`（失敗），並寫 `false_pass_overridden` 事件；因此不會把該 diff 記成 passed、也不會阻擋下一次重跑。
+- **git 收尾誤判**：`isTestCmd` 先把引號內字串（commit message）置換為空字串，再依 `&& || ; |` 切段，主指令為 `git add/commit/status/diff/log`（含 `cd X &&`、`git -c k=v`）的段落排除後才比對測試正則。`git add -A && python3 -m unittest …` 這類真測試段仍被判為測試。
+- 單元測試 `tests/bounded_convergence_gate_test.mjs`：由 13 項增為 **18/18 PASS**（新增：(a) `| tail` 回 exit 0 但含 `ModuleNotFoundError` 判失敗且下一次 `unittest discover` 不被阻擋 ×2；(b) 通過後 `git add -A && git commit -m "add unittest"` 不被攔、真測試重跑仍被攔 ×3）。
+- 擴充新 SHA256：`fc32b27be6c9dce2766d6cda1e46e464d28baf058d1306df0c1f91b9b8ebeb23`（取代 W1-02 的 `7b49b8b7…`）。`/mnt/c/ai_tools/harness_post_m18_w1_02/` 已更新並重算 `SHA256SUMS`，`reapply_harness_w1_02.sh` 輸出 `REAPPLY CONSISTENT`；修補後的 `pi-local -p` smoke 回 OK、擴充載入。
+- **未做**：ADR-001 三次 run 的結果（第 1 輪 2/3、第 2 輪 3/3）是在修補前的 G2 下取得，修補後未重跑 pass^3；修補僅以單元測試與單次 smoke 驗證，未在真實長任務上驗證。
+
+### A.2 Wave 1 結案狀態
+- W1-02 ADR-001 pass^3：**第 1 輪 2/3**（run3 的 `extract_json_object` 無限迴圈，grader 判失敗）、**第 2 輪 3/3**（turns 13/8/10、peak 31K ≤ 64K、截斷 0、實際重複測試 0、alerts 0）。
+- opencode2 V2 有效 `ask` = 0；`.env`/`~/.ssh`/`/etc/hosts` 擋下；omp-local 雙前綴已修；rollback/reapply 演練一致。
+
+### A.3 已知限制（4 項，Wave 2 前須知）
+1. opencode2 的 shell 只對指令文字做 deny glob，重導向寫 `/tmp` 仍成功；真正隔離需 sandbox。
+2. keep-head-compaction 尚待長任務觸發驗證（ADR 三次 run 峰值 ≤ 31K，從未壓縮；單一 prompt 的 split-turn 還會退讓給 pi 預設壓縮）。
+3. 本 shell 內 `pi list` 會卡住（`pi-local` 不受影響，原因未查）。
+4. n=6（兩輪 × 3）小樣本，且為縮小版任務，不可外推為通過率。

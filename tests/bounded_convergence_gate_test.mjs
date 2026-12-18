@@ -33,6 +33,17 @@ const pl2=H.before_provider_request({payload:{messages:[],tools:[{}]}}); ok('clo
 fs.appendFileSync(repo+'/small.py','z=2\n'); r=await run('g',0); ok('changed diff -> test allowed',!r);
 // pycache noise must not change hash
 fs.mkdirSync(repo+'/__pycache__',{recursive:true}); fs.writeFileSync(repo+'/__pycache__/a.pyc','x'); r=await run('h',0); ok('pycache noise ignored (rerun blocked)',r?.block===true);
+// M18-W1-02b (a): `| tail` swallows failure; exit_code 0 but ModuleNotFoundError text => failure, must NOT block next unittest
+await H.session_start({},ctx); execSync('git checkout -q . && git clean -fdq',{cwd:repo});
+const runCmd=async(id,cmd,exit,text)=>{const rr=await H.tool_call({toolName:'bash',toolCallId:id,input:{command:cmd}},ctx); if(rr?.block) return rr;
+  await H.tool_result({toolName:'bash',toolCallId:id,isError:false,structuredContent:{exit_code:exit},content:[{type:'text',text}],input:{}},ctx); return rr;};
+await H.turn_start({},ctx); r=await runCmd('p1','python3 -m unittest discover -s tests | tail -20',0,'ModuleNotFoundError: No module named foo\nRan 0 tests'); ok('(a) piped fake-pass first run allowed',!r);
+await H.turn_start({},ctx); r=await runCmd('p2','python3 -m unittest discover -s tests | tail -20',0,'ModuleNotFoundError: No module named foo'); ok('(a) rerun after fake-pass NOT blocked',!r);
+// (b) real pass, then git bookkeeping with test word in commit message must not be blocked
+await H.session_start({},ctx); execSync('git checkout -q . && git clean -fdq',{cwd:repo});
+await H.turn_start({},ctx); r=await runCmd('q1','python3 -m unittest discover -s tests',0,'Ran 3 tests\n\nOK'); ok('(b) real pass allowed',!r);
+await H.turn_start({},ctx); r=await H.tool_call({toolName:'bash',toolCallId:'q2',input:{command:'git add -A && git commit -m "add unittest"'}},ctx); ok('(b) git add && commit "unittest" NOT blocked',!r);
+await H.turn_start({},ctx); r=await H.tool_call({toolName:'bash',toolCallId:'q3',input:{command:'git add -A && python3 -m unittest discover -s tests'}},ctx); ok('(b) real test rerun after pass still blocked',r?.block===true);
 // MAX_TURNS=8
 await H.session_start({},ctx); for(let i=0;i<8;i++) await H.turn_start({},ctx);
 r=await H.tool_call({toolName:'bash',toolCallId:'z',input:{command:'ls'}},ctx); ok('MAX_TURNS blocks + terminate',r?.block&&r?.terminate);
