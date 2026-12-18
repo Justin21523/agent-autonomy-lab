@@ -1,0 +1,341 @@
+{
+ "ticket": "M18-W1-00",
+ "generated": "2026-12-18T15:40+08:00",
+ "mode": "READ_ONLY",
+ "timebox_min": 45,
+ "skipped": [],
+ "A": {
+  "repo": {
+   "branch": "master",
+   "head": "d99fcfa",
+   "untracked": [
+    "docs/DR-M18-1…⁄…Discord Bot.md"
+   ],
+   "remote": "git@github.com:Justin21523/agent-autonomy-lab.git",
+   "core.hooksPath": "/home/justin/.local/share/git-hooks/agent-autonomy-lab",
+   "sync_manifest_exists": true,
+   "sync_manifest_gitignored": true,
+   "in_workspaces_json": true,
+   "manifest_has_ascii_slash_keys": true
+  },
+  "system": {
+   "kernel": "7.0.0-42-generic",
+   "os": "Ubuntu 26.04.1 LTS (resolute)",
+   "systemd": "259 (259.9-0ubuntu0.1)",
+   "plasmashell": "6.6.7",
+   "kwin": "6.6.7",
+   "xdg-desktop-portal": "1.21.1",
+   "xdg-desktop-portal-kde": "6.6.7",
+   "pipewire": "1.6.2",
+   "mesa-vulkan-drivers": "26.2.4",
+   "libei1": "1.5.0-3",
+   "fcitx5": "5.1.19",
+   "fcitx5-chewing": "5.1.10"
+  },
+  "gpu_r9700": {
+   "rocm_info_version": "7.2.3",
+   "rocm_smi_installed": false,
+   "power_cap_W": 275,
+   "power_cap_max_W": 330,
+   "power_cap_default_W": 300,
+   "fan_curve_sysfs": "/sys/class/drm/card1/device/gpu_od/fan_ctrl/fan_curve",
+   "fan_curve": "55C30% 62C65% 68C90% 74C100% 82C100%",
+   "fan_script": "/mnt/c/ai_tools/power/r9700-fan-profile.sh",
+   "boot_unit": "r9700-production-profile.service",
+   "boot_unit_enabled": true,
+   "boot_unit_state": "active(exited) Result=success since 2026-12-12 14:11",
+   "root_snapshot": "/usr/local/libexec/r9700-profile/",
+   "fw": {
+    "smc": "0x00684f00",
+    "sos": "0x003a1214",
+    "mes": "0x91",
+    "pfp": "0x6c",
+    "me": "0x0c08",
+    "mec": "0x0d66",
+    "rlc": "0x00be7da0",
+    "vcn": "0x0910d001"
+   },
+   "vbios": "113-R9700AT-F50"
+  },
+  "gpu_nvidia": {
+   "model": "RTX 5080",
+   "driver": "595.112.07 (open)",
+   "cuda": "13.2",
+   "power_limit_W": 300,
+   "default_W": 360,
+   "persistence": "Disabled"
+  },
+  "engines": {
+   "active": "Strata (ai-llm-iq3s.service)",
+   "strata_binary": "/home/justin/strata_v0145_lab/build-gfx1201/strata",
+   "strata_version": "0.1.45 (binary strings; v0145 build; NOT v0.2.29)",
+   "strata_src_cmake": "0.1.43 (strata_src_v2)",
+   "strata_git_hash": "N/A (no .git)",
+   "strata_cfg": "/mnt/c/ai_tools/ai-llm/strata_iq3s.json",
+   "strata_vision_flag": true,
+   "vision_exe": "/home/justin/strata_v0145_lab/build-vision-vulkan/bin/strata-vision",
+   "engine_health": "images:true, max_context 262144",
+   "strata_args": "--mmap-experts --expert-cache auto --prefill auto --spec 4 --max-context 262144 --kv int8 --pool-workers 15 --vram-reserve-mib 3072 --kv-resident 16384 --prompt-cache-every 4096 --reasoning-effort medium --vision",
+   "vllm_radiance": {
+    "image": "localhost/vllm-radiance:0.9.3-d45694209",
+    "active": false,
+    "thinking_token_budget_in_plugin": "referenced in paiton plugin target_head_policy.py; server acceptance NOT verified (not started)"
+   },
+   "llama_server": {
+    "build": "9235 (d14ce3dab)",
+    "active": false,
+    "flags": "N/A not running"
+   }
+  },
+  "harness": {
+   "pi": "1.5.2",
+   "pi-local": "wrapper->pi 1.5.2",
+   "opencode": "1.18.34",
+   "opencode2": "v2.5.1",
+   "omp": "not in PATH (omp-local wrapper via bun)",
+   "hermes": "v0.23.6 (2026.9.24) [CURRENT_STATE says 0.23.5]",
+   "openclaw": "2026.5.18 (50a2481)",
+   "claude": "2.1.348",
+   "claude-local": "wrapper",
+   "mcp_gateway": {
+    "python": "3.14.4",
+    "fastmcp": "4.2.7"
+   },
+   "3d_factory_venv_mcp": {
+    "python": "3.10.18",
+    "fastmcp": "4.1.8"
+   },
+   "spoke_b_tools": {
+    "/mcp/3d_create": 17,
+    "/mcp/3d_game": 6,
+    "/mcp/3d_world": 5,
+    "method": "initialize+tools/list only, no tool called"
+   }
+  },
+  "torch_cuda": {
+   "comfyui-next": "2.14.1+cu130",
+   "3dgen/direct3d_s2": "cu130",
+   "3dgen/holopart": "cu130",
+   "3dgen/hunyuan21": "cu130",
+   "3dgen/hunyuan2mv": "cu130",
+   "3dgen/partcrafter": "cu130",
+   "3dgen/partpacker": "cu130",
+   "3dgen/hunyuan3d_part": "2.7.1+cu128",
+   "3dgen/p3sam": "2.7.1+cu128",
+   "3dgen/comfy_rocm": "rocm7.2 (hip)",
+   "3d-factory/.venv-mcp": "2.9.1+cu130",
+   "3dgen/common & 3d-factory/.venv-bot": "no torch",
+   "trellis": "runs inside comfyui-next (nodes_trellis2.py, cu130); spellcast3d/models/trellis2 weights only; no dedicated venv found"
+  }
+ },
+ "B": {
+  "nonloopback_listeners": [],
+  "note": "only 127.0.0.53/54:53 resolver stubs (loopback range); 6379 and 18789 also on ::1",
+  "ports": {
+   "8080": "strata python pid804661",
+   "8082": "sidecar",
+   "8083": "sidecar trace",
+   "8084": "EMPTY",
+   "8085": "EMPTY",
+   "8770": "mcp-gateway",
+   "8774": "EMPTY",
+   "8775": "EMPTY",
+   "8783": "EMPTY",
+   "8931": "EMPTY",
+   "9105": "EMPTY",
+   "6379": "listen 127.0.0.1+::1",
+   "6380": "EMPTY",
+   "8790": "listen",
+   "8792": "EMPTY",
+   "8793": "EMPTY",
+   "8795": "EMPTY",
+   "9222": "EMPTY",
+   "18789": "listen 127.0.0.1+::1",
+   "5900": "EMPTY",
+   "6080": "EMPTY"
+  },
+  "forbidden_ports_listening": [],
+  "forbidden_ports_in_configs": [],
+  "dr_m18_doc_mentions": {
+   "DR-M18-1": ":8771-:8774 x1 each",
+   "DR-M18-3": ":8771-8774,:8778,:8779 x1; :8789 x4; :8783 x4; :8931 x2; :9222 x9"
+  }
+ },
+ "C": {
+  "mem": {
+   "total": "61Gi",
+   "used": "27Gi",
+   "avail": "34Gi",
+   "swap_total": "15Gi",
+   "swap_used": "12Gi"
+  },
+  "zram": "8G zstd (5.7G data)",
+  "swapfile": "/swap.img 8G",
+  "swappiness": 10,
+  "ai_slice": {
+   "exists": false,
+   "unit": "none",
+   "cgroup": "none",
+   "MemoryMax": "infinity",
+   "MemoryCurrent": "not set"
+  },
+  "slice_of_services": "all under user@1000.service/app.slice (strata, vision, sidecar, comfyui, mcp-gateway)",
+  "limits": {
+   "ai-llm-iq3s": {
+    "MemoryMax_B": 50465865728,
+    "MemoryHigh_B": 40802189312
+   },
+   "ai-comfyui": {
+    "MemoryMax": "48G",
+    "MemoryHigh": "40G",
+    "dropin": "memguard.conf"
+   }
+  },
+  "strata_memory_stat_B": {
+   "anon": 391565312,
+   "file": 7883837440,
+   "file_mapped": 7776264192,
+   "shmem": 4374405120,
+   "memory.current": 8488890368
+  },
+  "comfy_memory_stat_B": {
+   "anon": 830468096,
+   "file": 219455488,
+   "file_mapped": 196194304
+  },
+  "memory_reclaim": {
+   "ai.slice": "absent",
+   "per_service_cgroup": "present (write-only root 0200)",
+   "swappiness_arg_support": "not tested (write required); kernel 7.0 > 6.9 so expected supported"
+  },
+  "comfy_flags": "--listen 127.0.0.1 --port 8188 --cuda-device 0 --vram-headroom 2 --disable-pinned-memory --use-sage-attention --preview-method auto --disable-partner-nodes (no --cache-none)",
+  "comfy_unit_version_drift": "base unit text 0.46.2 vs drop-in description 0.47.1"
+ },
+ "D": {
+  "dri": {
+   "card0": "NVIDIA 01:00.0 renderD130",
+   "card1": "R9700 05:00.0 renderD128",
+   "card2": "iGPU Raphael 7c:00.0 renderD129 (igpu-card)"
+  },
+  "KWIN_DRM_DEVICES": "/dev/dri/igpu-card (environment.d/gpu.conf + session env)",
+  "vainfo": "NOT INSTALLED",
+  "kernel_errors_7d": {
+   "matches": 98,
+   "amdgpu_7c:00.0_iGPU": 97,
+   "amdgpu_R9700_05:00.0": 0,
+   "nvrm_xid": {
+    "count": 1,
+    "when": "12-15 12:35",
+    "code": 8,
+    "pid": 3588,
+    "proc": "python"
+   },
+   "by_day": {
+    "12-13": 83,
+    "12-14": 5,
+    "12-15": 10,
+    "12-16..18": 0
+   },
+   "ring_timeout": 7,
+   "ring_reset_succeeded": 7,
+   "page_fault": 6
+  },
+  "evidence_dirs": {
+   "~/r9700_incident_20261106": "2 files, 2026-11-06",
+   "~/r9700_smu_evidence": "3 files, 2026-10-13",
+   "~/hf3u_r9700_incident_evidence": "5 subdirs+1 json, 2026-11-06..07",
+   "~/hf3u_driver_migration": "3 dirs + files, 2026-11-06..08"
+  },
+  "nvidia_compute_apps": "pid1857467 ComfyUI 562MiB",
+  "gpu_lease": "daemon up; no leases; no waiters; R9700 profile iq3s; MemAvailable 34.47GiB"
+ },
+ "E": {
+  "sidecar": {
+   "path": "/mnt/c/ai_tools/ai-llm/sidecar",
+   "git": false,
+   "git_log": "N/A not a repo",
+   "backups": [
+    "sidecar.py.before_m17d4",
+    "sidecar.py.before_p12"
+   ],
+   "unit": "ai-llm-sidecar.service MemoryMax=256M",
+   "models_endpoint": "200, llm-local/iq3s default, input text+image",
+   "source_grep": {
+    "stream_guard": 0,
+    "finish_reason": 9,
+    "reasoning_content": 9,
+    "tool_calls": 17,
+    "1408x768_resize": 0,
+    "thinking_budget_translation": 0,
+    "reasoning_effort/enable_thinking_mapping": "present (fixes: req_enable_thinking_moved, req_effort_off_to_enable_thinking, profile_effort_*)"
+   }
+  },
+  "trace_8083": {
+   "retention": "in-memory ring MAX_SESSIONS=50, MAX_BYTES=64MiB",
+   "window": "2026-12-18 09:17:46~09:57:41 (~40 min)",
+   "fourteen_day_baseline_available": false,
+   "sessions": 50,
+   "turns": 50,
+   "finish_length": 7,
+   "empty_content_with_reasoning_no_calls": 6,
+   "http400": 0,
+   "reasoning_chars": {
+    "n_nonzero": 7,
+    "P50": 1294,
+    "P95": 1583,
+    "max": 1583
+   }
+  },
+  "sidecar_jsonl_2026-12-11..18": {
+   "requests": 4064,
+   "status200": 3956,
+   "status400": 5,
+   "status502": 41,
+   "status_none": 62,
+   "note": "metadata only; no finish_reason/reasoning; only 8 days exist (since 12-11)"
+  }
+ },
+ "F": {
+  "pi_models_json": "llm-local/{iq3s,fast,q6}+qwen-local all input=['text'] (no image); maxTokens 16384; ctx 262144/200000/131072; extra providers ai-llm-local, ai-llm-proxy(:8090)",
+  "pi_settings": "defaultProvider llm-local, defaultModel llm-local/iq3s, enabledModels llm-local/*",
+  "pi_extensions": "none",
+  "opencode": "no compaction block; no modalities; reasoning true; limit.output 16384; same in opencode2",
+  "omp": "models.yml provider llm-local with id 'llm-local/iq3s'; omp-local wrapper default --model 'llm-local/llm-local/iq3s' (literal double prefix; resolves as provider llm-local + id llm-local/iq3s — runtime resolution NOT executed)",
+  "hermes_ailocal": {
+   "fallback_providers": "key absent (default profile: [])",
+   "max_iterations": "key absent; agent.max_turns=100"
+  },
+  "openclaw": "2026.5.18; gateway User=agent via /usr/local/libexec/openclaw-sandbox (bwrap 0.11.1 --unshare-user/pid/ipc/uts/cgroup); nftables.service inactive; agent-netguard active",
+  "cloud_refs": {
+   "active_keys": [
+    "BRAVE_SEARCH_API_KEY (search)",
+    "DISCORD_BOT_TOKEN"
+   ],
+   "commented_templates": "~/.hermes/.env (openrouter/anthropic/gemini/groq/openai/together — all comments)",
+   "catalog_only": "~/.pi/agent/models-store.json (google/anthropic/deepseek model catalog with cloud baseUrl; not enabled)",
+   "opencode/omp/pi models.json": "none"
+  },
+  "apiKey_fields": "pi models.json x3, opencode.json x2, opencode2 x2, omp models.yml x2 (values not printed)"
+ },
+ "G": {
+  "agent-gate": "~/.local/bin/agent-gate -> /mnt/c/ai_tools/agent-gate/agent-gate; last gateway log 2026-12-18 10:04",
+  "asudo": "/usr/local/sbin/asudo (2026-12-11)",
+  "agent-kill": "~/.local/bin/agent-kill -> /usr/local/sbin/agent-kill (2026-12-11)",
+  "w2": "agent-guard-w2.service active since 2026-12-12 17:11; last log 2026-12-18 13:53",
+  "netguard": "agent-netguard active; audit-lock timer active",
+  "ai-backup-edits": "default flat ~/Downloads root, --prefix none by default, --write-manifest optional; ~/Downloads has 4314 entries"
+ },
+ "H": {
+  "driver_580_open": "candidate 580.196.07-0ubuntu0.26.04.1 (resolute-updates)",
+  "prebuilt_module_current_kernel": "linux-modules-nvidia-580-open-7.0.0-42-generic candidate 7.0.0-42.42 AVAILABLE (also -43/-44/-48); no DKMS needed",
+  "dkms_state": "nvidia/595.112.07 built for 31/39/42/43/44 kernels; mediatek-mt7927/2.16",
+  "secure_boot": "disabled (no MOK needed)",
+  "installed_nvidia_pkgs": "nvidia-dkms-595-open, nvidia-driver-595-open, nvidia-driver-590-open(meta, 595.112.07)",
+  "cuda_checkpoint": "not installed; no apt candidate; cuda & nvidia-container-toolkit apt lists are *.disabled; min driver requirement not verified offline"
+ },
+ "deviations": [
+  "llama-server --version (vulkan build) enumerated Vulkan devices (radv warning) — no model load/compute",
+  "torch.version.cuda run with CUDA_VISIBLE_DEVICES='' (static string)",
+  "sudo-only items skipped: dmesg fw lines, nft list ruleset, debugfs; replaced by sysfs/journal"
+ ]
+}
