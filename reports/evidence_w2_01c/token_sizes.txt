@@ -1,0 +1,4 @@
+codebase idle list: ['search_tools', 'call_tool'] ~tokens 304
+docs_online idle list: ['resolve-library-id', 'query-docs'] ~tokens 1483
+codebase search find symbol callers ~tokens 1005
+codebase search search code ~tokens 989

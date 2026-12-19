@@ -1,0 +1,32 @@
+== restore snapshot files (only those that differ)
+  would: cp -a /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/files/mnt/c/ai_tools/ai-llm/omp-local /mnt/c/ai_tools/ai-llm/omp-local
+  would: cp -a /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/files/mnt/c/ai_tools/mcp-gateway/gateway.py /mnt/c/ai_tools/mcp-gateway/gateway.py
+  would: cp -a /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/files/mnt/c/ai_tools/omp/agent/mcp.json /mnt/c/ai_tools/omp/agent/mcp.json
+  3 file(s) differ
+== move added files aside
+  would: mkdir -p /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824
+  would: mv /mnt/c/ai_tools/mcp-gateway/oss_mcp.py /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824/oss_mcp.py
+  would: mkdir -p /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824
+  would: mv /mnt/c/ai_tools/mcp-gateway/profiles/claude-local.daily_online.json /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824/claude-local.daily_online.json
+  would: mkdir -p /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824
+  would: mv /mnt/c/ai_tools/mcp-gateway/profiles/claude-local.coding_offline.json /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824/claude-local.coding_offline.json
+  would: mkdir -p /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824
+  would: mv /mnt/c/ai_tools/mcp-gateway/profiles/pi-local.daily_online.json /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824/pi-local.daily_online.json
+  would: mkdir -p /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824
+  would: mv /mnt/c/ai_tools/mcp-gateway/profiles/pi-local.coding_offline.json /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824/pi-local.coding_offline.json
+  would: mkdir -p /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824
+  would: mv /home/justin/.config/systemd/user/ai-coding.slice /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824/ai-coding.slice
+  would: mkdir -p /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824
+  would: mv /home/justin/.local/bin/brave-cdp /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824/brave-cdp
+  would: mkdir -p /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824
+  would: mv /home/justin/.local/bin/code-project /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824/code-project
+  would: mkdir -p /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824
+  would: mv /mnt/c/ai_tools/mcp-gateway/code-project /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824/code-project
+  would: mkdir -p /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824
+  would: mv /mnt/c/ai_tools/mcp-gateway/empty /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824/empty
+  would: mkdir -p /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824
+  would: mv /mnt/c/ai_tools/mcp-gateway/brave-cdp /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/removed_20261219_225824/brave-cdp
+== restart mcp-gateway
+  would: systemctl --user daemon-reload
+  would: systemctl --user restart mcp-gateway
+DRY RUN: nothing changed

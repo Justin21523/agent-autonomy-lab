@@ -1,0 +1,7 @@
+
+> interactive · iq3s
+
+⚙ web-read_search_tools {"query":"list browser tabs"}
+⚙ web-read_call_tool {"name":"browser_tabs","arguments":{"action":"list"}}
+search_tools returned `browser_tabs` (list/create/close/select) among others; call_tool result: `- 0: (current) [](about:blank)`
+rc=0

@@ -1,0 +1,6 @@
+test_serena_exits_and_releases_memory (__main__.Z_IdleExit.test_serena_exits_and_releases_memory) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 201.782s
+
+OK

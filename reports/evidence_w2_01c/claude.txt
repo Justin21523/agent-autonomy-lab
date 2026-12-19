@@ -1,0 +1,4 @@
+claude-local: CLAUDE_CODE_MAX_CONTEXT_TOKENS=262144 (source: props)
+[claude-code:unrecognized_model] {"model":"llm-local/iq3s","query_source":"sdk"}
+mnt-c-ai_projects-agent-autonomy-lab
+rc=0

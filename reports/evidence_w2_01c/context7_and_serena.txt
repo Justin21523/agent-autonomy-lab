@@ -1,0 +1,3 @@
+context7 real query (daily_online): error= False chars= 1790 Available Libraries:  - Title: FastMCP - Context7-compatible library ID: /prefecthq/fastmcp - Description: FastMCP is a Python framework for building Model Context Protocol (MCP) servers, clients, and
+serena idle list ~tokens 315
+serena search peak ~tokens 802

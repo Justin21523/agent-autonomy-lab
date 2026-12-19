@@ -1,0 +1,8 @@
+
+> interactive · iq3s
+⚙ execute {"code":"const s = await tools[\"web-read\"][\"search_tools\"]({ query: \"list browser tabs\" });\nconst c = await tools[\"web-read\"][\"call_tool\"]({ name: \"browser_tabs\", arguments: { action: \"list\" } });\nreturn { search: s, call: c };\n"} 
+> interactive · iq3s
+⚙ execute {"code":"const s = await tools[\"web-read\"].search_tools({ query: \"list browser tabs\" });\nconst c = await tools[\"web-read\"].call_tool({ name: \"browser_tabs\", arguments: { action: \"list\" } });\nreturn { search: s, call: c };\n"} 
+> interactive · iq3s
+search_tools 回傳 browser_tabs 等 5 個工具定義（browser_tabs: List, create, close, or select a browser tab，參數 action/index/url/isolatedContext），call_tool 回傳 `- 0: (current) [](about:blank)`。
+rc=0

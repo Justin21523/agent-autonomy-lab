@@ -1,0 +1,1 @@
+{"rc": 0, "wall_s": 28.5, "stdout": "{\"elapsed_s\": 27.7, \"status\": \"FAILED\", \"job_id\": \"d8b_stress_blender_224040_5ca8d104\"}\n", "stderr": "Tool submit_asset_job not listed by server, cannot validate any structured content\n"}

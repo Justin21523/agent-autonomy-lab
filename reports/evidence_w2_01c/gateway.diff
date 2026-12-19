@@ -1,0 +1,109 @@
+--- /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01c/files/mnt/c/ai_tools/mcp-gateway/gateway.py	2026-12-19 20:52:13.000106730 +0800
++++ /mnt/c/ai_tools/mcp-gateway/gateway.py	2026-12-19 21:48:37.995904482 +0800
+@@ -10,6 +10,10 @@
+        arguments to the 3d-factory artifacts/games dirs and agent_work, ids to [A-Za-z0-9_.-], bridge host to loopback).
+       Rollback: cp gateway.py.bak_p39_3dfactory gateway.py && systemctl --user restart mcp-gateway
+   http://127.0.0.1:8770/mcp/3d_factory -> the same 28 Spoke B tools in one place (M18-W2-01b).
++  http://127.0.0.1:8770/mcp/serena | codebase | docs_online -> open-source servers (M18-W2-01c), launched by oss_mcp.py (bwrap;
++      serena/codebase have no network and live in ai-coding.slice). Each needs the header X-MCP-Profile (see PROFILE_GATED), else 403
++      and nothing is started. docs_online = Context7 = ONLINE, daily_online only, never for exam profiles.
++      Rollback: agent-autonomy-lab/scripts/rollback_w2_01c_oss_mcp.sh
+ Search transform (M18-W2-01b): web, web-read, desktop, 3d_create and 3d_factory list only search_tools + call_tool (BM25, top 5).
+   Real tool names stay directly callable; call_tool re-enters the same middleware (audit, allow list, Spoke B guard).
+   Rollback: agent-autonomy-lab/scripts/rollback_w2_01b_bm25.sh
+@@ -67,13 +71,27 @@
+     "3d_world": (SPOKEB_PY, ["-m", "src.mcp_servers.world_server"]),
+     "real": ("/usr/bin/python3", [("/usr/local/lib/agent-guard/real_gate.py" if os.path.exists("/usr/local/lib/agent-guard/real_gate.py") else "/mnt/c/ai_tools/real-desktop/real_gate.py"), "--client"]),        # C2: REAL desktop through the Action Gateway (runs as justin, NOT sandboxed; L1/L2/L3 + W2 receipts)
+ }
++OSS_MCP = os.path.join(os.path.dirname(os.path.realpath(__file__)), "oss_mcp.py")
++OSS_BACKENDS = {"serena": "serena", "codebase": "codebase", "docs_online": "context7"}   # backend -> oss_mcp.py kind
++for _b, _k in OSS_BACKENDS.items():
++    BACKEND_CMD[_b] = ("/usr/bin/python3", [OSS_MCP, _k])
++# M18-W2-01c: path -> X-MCP-Profile values allowed to reach it. NOT for exam profiles (3d_factory, coding, ...).
++PROFILE_GATED = {"/mcp/serena": {"daily_online", "coding_offline"}, "/mcp/codebase": {"daily_online", "coding_offline"},
++                 "/mcp/docs_online": {"daily_online"}}
++SERENA_TOOLS = {"get_symbols_overview", "find_symbol", "find_referencing_symbols", "search_for_pattern", "get_diagnostics_for_file",
++                "replace_symbol_body", "insert_after_symbol", "insert_before_symbol", "rename_symbol", "replace_in_files"}
++CODEBASE_TOOLS = {"index_repository", "index_status", "list_projects", "search_graph", "trace_path", "query_graph", "get_graph_schema",
++                  "get_code_snippet", "get_file_outline", "get_architecture", "search_code", "check_index_coverage", "detect_changes"}
++DOCS_TOOLS = {"resolve-library-id", "query-docs"}
++# Idle seconds before a backend is closed, where it differs from IDLE_SECONDS (language server memory is returned quickly).
++IDLE_TTL = {"serena": float(os.environ.get("MCP_GW_SERENA_IDLE_SECONDS", "180")), "codebase": 300.0, "docs_online": 300.0}
+ POOL = {}   # (backend, client) -> Client (persistent stdio subprocess, keep_alive)
+ LAST = {}   # (backend, client) -> last activity (monotonic); INFLIGHT: running tool calls per key
+ INFLIGHT = {}
+ IDLE_SECONDS = float(os.environ.get("MCP_GW_IDLE_SECONDS", "600"))   # B2a: idle backends of REAPABLE kinds are closed, respawned on next use
+-REAPABLE = {"web", "create", "game", "desktop", "real", *SPOKEB_BACKENDS}
++REAPABLE = {"web", "create", "game", "desktop", "real", *SPOKEB_BACKENDS, *OSS_BACKENDS}
+ GROUP_BACKEND = {"knowledge": "knowledge", "web": "web", "web-read": "web", "create": "create", "game": "game", "desktop": "desktop", "real": "real",
+-                 **{b: b for b in SPOKEB_BACKENDS}}
++                 **{b: b for b in SPOKEB_BACKENDS}, **{b: b for b in OSS_BACKENDS}}
+ WEB_READ_TOOLS = {"browser_navigate", "browser_navigate_back", "browser_snapshot", "browser_take_screenshot",
+                   "browser_find", "browser_wait_for", "browser_tabs", "browser_close"}
+ SYNTH_TOOLS = {"search_tools", "call_tool"}
+@@ -85,6 +103,10 @@
+     "3d_create": "the Spoke B 3D asset factory (search published 3D assets, asset generation jobs, QC/diagnose/repair, rig and motion, VRM, export)",
+     "3d_factory": "the Spoke B 3D factory: published 3D asset search, asset jobs, QC, rig and motion; game gates (GLB validation, spatial layout, "
+                   "physics preflight, deterministic gates, engine import); open-world blueprint, terrain, bake and walkthrough",
++    "serena": "Serena symbol-level code tools for the active project (symbol overview/find/references, diagnostics, pattern search, "
++              "symbol edits, rename, replace in files with dry_run preview)",
++    "codebase": "the codebase knowledge graph of the active project (index_repository first; then symbol search, call paths, "
++                "architecture, code search)",
+ }
+ 
+ 
+@@ -117,7 +139,7 @@
+     LAST[key] = time.monotonic()
+     if key not in POOL:
+         cmd, args = BACKEND_CMD[backend]
+-        args = args + ["gw-" + name] if backend == "web" else (args + [name] if backend in ("create", "game", "desktop", "real") else args)
++        args = args + ["gw-" + name] if backend == "web" else (args + [name] if backend in ("create", "game", "desktop", "real", *OSS_BACKENDS) else args)
+         if backend in SPOKEB_BACKENDS:
+             POOL[key] = Client(StdioTransport(cmd, args, env=SPOKEB_ENV, cwd=SPOKEB_REPO))
+         else:
+@@ -327,6 +349,13 @@
+                 return await JSONResponse({"error": "/mcp/real is not available from this process"}, status_code=403)(scope, receive, send)
+             if not _real_enabled(client):
+                 return await JSONResponse({"error": "real desktop not enabled for this client (code-run --profile real --i-know-real-desktop / real-enable)"}, status_code=403)(scope, receive, send)
++        allowed = PROFILE_GATED.get(scope.get("path", "").rstrip("/"))
++        if allowed is not None:
++            profile = dict(scope["headers"]).get(b"x-mcp-profile", b"").decode("latin-1")
++            if profile not in allowed:
++                audit({"ts": round(time.time(), 3), "iso": time.strftime("%FT%T"), "client": client, "group": scope["path"].rsplit("/", 1)[-1],
++                       "tool": "_profile_gate", "args_sha256": "-", "duration_ms": 0, "ok": False, "denied": f"profile {profile[:40]!r}"})
++                return await JSONResponse({"error": "not available in this MCP profile"}, status_code=403)(scope, receive, send)
+         scope["mcp_client"] = client
+         return await self.app(scope, receive, send)
+ 
+@@ -403,14 +432,14 @@
+ 
+ async def reaper():
+     while True:
+-        await asyncio.sleep(max(1.0, min(30.0, IDLE_SECONDS / 4)))
++        await asyncio.sleep(max(1.0, min(30.0, min(IDLE_SECONDS, *IDLE_TTL.values()) / 4)))
+         try: await asyncio.get_running_loop().run_in_executor(None, _desktop_reconcile)   # C1: close the per-job ACL of desktop dirs whose launcher died without cleanup
+         except Exception as e: print("desktop reconcile failed:", repr(e)[:100], file=sys.stderr)
+         now = time.monotonic()
+         for key in list(POOL):
+             if key[0] in ("create", "game") and active_tickets(key[1], (TICKET_ROOT if key[0] == "create" else GAME_TICKET_ROOT,)):
+                 LAST[key] = now; continue          # a background render/screenshot of this client is still queued/running
+-            if key[0] in REAPABLE and INFLIGHT.get(key, 0) <= 0 and now - LAST.get(key, now) > IDLE_SECONDS:
++            if key[0] in REAPABLE and INFLIGHT.get(key, 0) <= 0 and now - LAST.get(key, now) > IDLE_TTL.get(key[0], IDLE_SECONDS):
+                 c = POOL.pop(key, None)
+                 try:
+                     if c is not None: await c.close()
+@@ -443,10 +472,12 @@
+ r_app = make_proxy("web-read", "web", WEB_READ_TOOLS).http_app(path="/mcp/web-read", stateless_http=True)
+ sb_apps = [make_proxy(b, b).http_app(path=f"/mcp/{b}", stateless_http=True) for b in SPOKEB_BACKENDS]   # P3-9: /mcp/3d_create|3d_game|3d_world
+ sb_apps.append(make_factory().http_app(path="/mcp/3d_factory", stateless_http=True))
++oss_apps = [make_proxy(b, b, a).http_app(path=f"/mcp/{b}", stateless_http=True)          # M18-W2-01c
++            for b, a in (("serena", SERENA_TOOLS), ("codebase", CODEBASE_TOOLS), ("docs_online", DOCS_TOOLS))]
+ inner = Starlette(routes=[*k_app.routes, *w_app.routes, *r_app.routes, *c_app.routes, *g_app.routes, *d_app.routes, *real_app.routes,
+-                          *[r for a in sb_apps for r in a.routes]],
++                          *[r for a in (*sb_apps, *oss_apps) for r in a.routes]],
+                   lifespan=combine_lifespans(backends, k_app.lifespan, w_app.lifespan, r_app.lifespan, c_app.lifespan, g_app.lifespan, d_app.lifespan, real_app.lifespan,
+-                                             *[a.lifespan for a in sb_apps]))
++                                             *[a.lifespan for a in (*sb_apps, *oss_apps)]))
+ app = HostOriginASGI(AuthASGI(inner))
+ 
+ if __name__ == "__main__":
