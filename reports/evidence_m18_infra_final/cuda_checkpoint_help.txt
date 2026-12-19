@@ -1,0 +1,32 @@
+CUDA checkpoint and restore utility.
+Version 580.196.07. Copyright (C) 2026 NVIDIA Corporation. All rights reserved.
+
+Operations:
+--get-state --pid <pid>
+	Prints the current checkpoint state of the process specified by <pid>
+
+--action lock | checkpoint | restore | unlock --pid <pid> [--timeout <ms>] [--device-map <uuids>]
+	Performs the specified action on <pid>.
+	For the lock action a timeout can be provided, the lock operation will wait up to <ms> milliseconds for the operation to succeed.
+	For the restore action a device map can be provided in the format oldUuid=newUuid,oldUuid=newUuid,... which will be used to remap old devices to new devices.
+
+--toggle --pid <pid>
+	Toggles the CUDA state in the specified process between the running and checkpointed states
+
+--get-restore-tid --pid <pid>
+	Retrieves the CUDA restore thread ID of the process specified by <pid>
+
+Options:
+--pid|-p <pid>
+	The pid upon which to perform the operation
+
+--timeout|-t <timeout>
+	Optional timeout that can be specified for the lock action in milliseconds
+
+--device-map|-d <deviceUuids>
+	Optional device map used during the restore action to manually remap old devices onto new ones.
+	<deviceUuids> is a comma delimited list in the format oldUuid1=newUuid1,oldUuid2=newUuid2,...
+	Must contain all checkpointed devices if specified.
+
+--help|-h
+	Print this help message

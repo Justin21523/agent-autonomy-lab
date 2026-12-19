@@ -1,0 +1,29 @@
+gpu-lease: lease #8 granted (BATCH, ckpt-probe) after 0.09 s
+READY pid=728152 bytes=268435456 ptr=0x7d5f2a000000
+== A: lock / checkpoint / restore / unlock
+[before] state=running probe_vram=518 MiB gpu_used=808 MiB VmRSS:398060kB VmSwap:0kB  beats=4
+cuda-checkpoint --action lock --timeout 10000 rc=0 secs=.011364961
+[locked] state=locked probe_vram=518 MiB gpu_used=808 MiB VmRSS:398180kB VmSwap:0kB  beats=4
+cuda-checkpoint --action checkpoint rc=0 secs=.154125966
+[checkpointed] state=checkpointed probe_vram=none gpu_used=285 MiB VmRSS:882920kB VmSwap:0kB  beats=4
+beats during checkpoint (3 s): 0
+cuda-checkpoint --action restore rc=0 secs=.365264000
+[restored_locked] state=locked probe_vram=518 MiB gpu_used=808 MiB VmRSS:398212kB VmSwap:0kB  beats=4
+cuda-checkpoint --action unlock rc=0 secs=.028866511
+[resumed] state=running probe_vram=518 MiB gpu_used=808 MiB VmRSS:398212kB VmSwap:0kB  beats=7
+== B: toggle x2, three rounds
+cuda-checkpoint --toggle rc=0 secs=.154278269
+[r1 off] state=checkpointed probe_vram=none gpu_used=285 MiB VmRSS:882940kB VmSwap:0kB  beats=7
+cuda-checkpoint --toggle rc=0 secs=.152470707
+[r1 on] state=running probe_vram=518 MiB gpu_used=808 MiB VmRSS:398216kB VmSwap:0kB  beats=9
+cuda-checkpoint --toggle rc=0 secs=.150967421
+[r2 off] state=checkpointed probe_vram=none gpu_used=285 MiB VmRSS:882944kB VmSwap:0kB  beats=9
+cuda-checkpoint --toggle rc=0 secs=.329095358
+[r2 on] state=running probe_vram=518 MiB gpu_used=808 MiB VmRSS:398216kB VmSwap:0kB  beats=11
+cuda-checkpoint --toggle rc=0 secs=.155354196
+[r3 off] state=checkpointed probe_vram=none gpu_used=285 MiB VmRSS:882944kB VmSwap:0kB  beats=11
+cuda-checkpoint --toggle rc=0 secs=.162511738
+[r3 on] state=running probe_vram=518 MiB gpu_used=808 MiB VmRSS:398216kB VmSwap:0kB  beats=13
+FINAL total_bad=0
+probe_exit=0
+distinct_fnv=1 beats=13 bad_beats=0

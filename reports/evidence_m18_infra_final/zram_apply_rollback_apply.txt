@@ -1,0 +1,88 @@
+=== args='--rollback' 19:30:55
+mode=rollback dry_run=0 size_now=16384MiB size_new=8192MiB zram_used=0MiB mem_available=38903MiB
+OK zram0=8192MiB
+NAME       ALGORITHM DISKSIZE DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 zstd            8G   4K   64B   20K         [SWAP]
+NAME       TYPE      SIZE USED PRIO
+/swap.img  file        8G 474M   -1
+/dev/zram0 partition   8G   0B  100
+               total        used        free      shared  buff/cache   available
+Mem:            61Gi        23Gi       1.0Gi       4.3Gi        42Gi        38Gi
+Swap:           15Gi       474Mi        15Gi
+rc=0 disksize=8589934592
+zram-size = 8192
+Filename				Type		Size		Used		Priority
+/swap.img                               file		8388604		485384		-1
+/dev/zram0                              partition	8388604		0		100
+=== args='' 19:30:55
+mode=apply dry_run=0 size_now=8192MiB size_new=16384MiB zram_used=0MiB mem_available=39315MiB
+--- /etc/systemd/zram-generator.conf	2026-12-19 19:30:55.405788406 +0800
++++ /tmp/tmp.2EqmyAxIz3	2026-12-19 19:30:55.835302306 +0800
+@@ -1,4 +1,4 @@
+ [zram0]
+-zram-size = 8192
++zram-size = 16384
+ compression-algorithm = zstd
+ swap-priority = 100
+OK zram0=16384MiB
+NAME       ALGORITHM DISKSIZE DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 zstd           16G   4K   64B   20K         [SWAP]
+NAME       TYPE      SIZE USED PRIO
+/swap.img  file        8G 474M   -1
+/dev/zram0 partition  16G   0B  100
+               total        used        free      shared  buff/cache   available
+Mem:            61Gi        23Gi       918Mi       4.3Gi        42Gi        38Gi
+Swap:           23Gi       474Mi        23Gi
+rc=0 disksize=17179869184
+zram-size = 16384
+Filename				Type		Size		Used		Priority
+/swap.img                               file		8388604		485384		-1
+/dev/zram0                              partition	16777212	0		100
+=== args='--rollback' 19:30:56
+mode=rollback dry_run=0 size_now=16384MiB size_new=8192MiB zram_used=0MiB mem_available=39222MiB
+--- /etc/systemd/zram-generator.conf	2026-12-19 19:30:55.841789802 +0800
++++ /tmp/tmp.XdONNgJgIv	2026-12-19 19:30:56.275791197 +0800
+@@ -1,4 +1,4 @@
+ [zram0]
+-zram-size = 16384
++zram-size = 8192
+ compression-algorithm = zstd
+ swap-priority = 100
+OK zram0=8192MiB
+NAME       ALGORITHM DISKSIZE DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 zstd            8G   4K   64B   20K         [SWAP]
+NAME       TYPE      SIZE USED PRIO
+/swap.img  file        8G 474M   -1
+/dev/zram0 partition   8G   0B  100
+               total        used        free      shared  buff/cache   available
+Mem:            61Gi        23Gi       936Mi       4.3Gi        42Gi        38Gi
+Swap:           15Gi       474Mi        15Gi
+rc=0 disksize=8589934592
+zram-size = 8192
+Filename				Type		Size		Used		Priority
+/swap.img                               file		8388604		485384		-1
+/dev/zram0                              partition	8388604		0		100
+=== args='' 19:30:56
+mode=apply dry_run=0 size_now=8192MiB size_new=16384MiB zram_used=0MiB mem_available=39243MiB
+--- /etc/systemd/zram-generator.conf	2026-12-19 19:30:56.283791223 +0800
++++ /tmp/tmp.vx5fGrsQ3E	2026-12-19 19:30:56.719175503 +0800
+@@ -1,4 +1,4 @@
+ [zram0]
+-zram-size = 8192
++zram-size = 16384
+ compression-algorithm = zstd
+ swap-priority = 100
+OK zram0=16384MiB
+NAME       ALGORITHM DISKSIZE DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 zstd           16G   4K   64B   20K         [SWAP]
+NAME       TYPE      SIZE USED PRIO
+/swap.img  file        8G 474M   -1
+/dev/zram0 partition  16G   0B  100
+               total        used        free      shared  buff/cache   available
+Mem:            61Gi        23Gi       861Mi       4.3Gi        42Gi        38Gi
+Swap:           23Gi       474Mi        23Gi
+rc=0 disksize=17179869184
+zram-size = 16384
+Filename				Type		Size		Used		Priority
+/swap.img                               file		8388604		485384		-1
+/dev/zram0                              partition	16777212	0		100

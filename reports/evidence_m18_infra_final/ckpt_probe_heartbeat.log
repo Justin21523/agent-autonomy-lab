@@ -1,0 +1,15 @@
+READY pid=728152 bytes=268435456 ptr=0x7d5f2a000000
+BEAT 1 t=1797679881.689 gpu_bad=0 host_bad=0 dev_counter=1 fnv=fd0544e49b9d0383
+BEAT 2 t=1797679882.260 gpu_bad=0 host_bad=0 dev_counter=2 fnv=fd0544e49b9d0383
+BEAT 3 t=1797679882.832 gpu_bad=0 host_bad=0 dev_counter=3 fnv=fd0544e49b9d0383
+BEAT 4 t=1797679883.438 gpu_bad=0 host_bad=0 dev_counter=4 fnv=fd0544e49b9d0383
+BEAT 5 t=1797679887.244 gpu_bad=0 host_bad=0 dev_counter=5 fnv=fd0544e49b9d0383
+BEAT 6 t=1797679887.819 gpu_bad=0 host_bad=0 dev_counter=6 fnv=fd0544e49b9d0383
+BEAT 7 t=1797679888.390 gpu_bad=0 host_bad=0 dev_counter=7 fnv=fd0544e49b9d0383
+BEAT 8 t=1797679891.139 gpu_bad=0 host_bad=0 dev_counter=8 fnv=fd0544e49b9d0383
+BEAT 9 t=1797679891.708 gpu_bad=0 host_bad=0 dev_counter=9 fnv=fd0544e49b9d0383
+BEAT 10 t=1797679894.706 gpu_bad=0 host_bad=0 dev_counter=10 fnv=fd0544e49b9d0383
+BEAT 11 t=1797679895.277 gpu_bad=0 host_bad=0 dev_counter=11 fnv=fd0544e49b9d0383
+BEAT 12 t=1797679898.118 gpu_bad=0 host_bad=0 dev_counter=12 fnv=fd0544e49b9d0383
+BEAT 13 t=1797679898.688 gpu_bad=0 host_bad=0 dev_counter=13 fnv=fd0544e49b9d0383
+FINAL total_bad=0

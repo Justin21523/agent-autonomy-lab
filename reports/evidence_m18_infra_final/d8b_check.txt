@@ -1,0 +1,18 @@
+D8b five items + core ports:
+  OK   ai-comfyui cmdline has --cache-none
+  OK   ai-comfyui MemoryHigh = 9663676416
+  OK   ai.slice MemoryMax = 57982058496
+  OK   user.slice memory.low = 34359738368
+  OK   user-1000.slice memory.low = 34359738368
+  OK   user@1000.service memory.low = 34359738368
+  OK   ai.slice memory.low = 34359738368
+  OK   ai-llm-iq3s memory.low = 34359738368
+  OK   ai-llm-iq3s CPUWeight = 1000
+  OK   mcp-gateway CPUWeight = 50
+  OK   active LLM profile = iq3s
+  OK   :8080 listening
+  OK   :8082 listening
+  OK   :8188 listening
+  OK   :8770 listening
+  OK   h3-studio = active
+D8B_CHECK=ALL_OK

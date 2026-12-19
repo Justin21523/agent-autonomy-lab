@@ -1,0 +1,2 @@
+mode=apply dry_run=1 size_now=16384MiB size_new=16384MiB zram_used=0MiB mem_available=38992MiB
+already 16384MiB, nothing to do

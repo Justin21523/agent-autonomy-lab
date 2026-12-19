@@ -1,0 +1,15 @@
+=== apply args='' 19:30:39
+mode=apply dry_run=0 size_now=8192MiB size_new=16384MiB zram_used=3933MiB mem_available=41925MiB
+--- /etc/systemd/zram-generator.conf	2026-11-21 13:23:51.644513978 +0800
++++ /tmp/tmp.1XTB8KVNNc	2026-12-19 19:30:39.866309087 +0800
+@@ -1,4 +1,4 @@
+ [zram0]
+-zram-size = 8192
++zram-size = 16384
+ compression-algorithm = zstd
+ swap-priority = 100
+FAILED: restoring previous config
+
+real	0m4.864s
+user	0m0.041s
+sys	0m0.046s

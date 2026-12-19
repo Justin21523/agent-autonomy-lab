@@ -1,0 +1,10 @@
+mode=rollback dry_run=1 size_now=16384MiB size_new=8192MiB zram_used=0MiB mem_available=38982MiB
+--- /etc/systemd/zram-generator.conf	2026-12-19 19:30:56.726792649 +0800
++++ /tmp/tmp.ECF3RmbOFx	2026-12-19 19:31:53.329368041 +0800
+@@ -1,4 +1,4 @@
+ [zram0]
+-zram-size = 16384
++zram-size = 8192
+ compression-algorithm = zstd
+ swap-priority = 100
+would: install new /etc/systemd/zram-generator.conf; daemon-reload; swapoff /dev/zram0; restart systemd-zram-setup@zram0.service; start dev-zram0.swap; verify 8192MiB
