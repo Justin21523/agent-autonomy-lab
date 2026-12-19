@@ -1,0 +1,21 @@
+## 結果
+
+**1. `search_tools(query="search published 3D assets")`** — 回傳 5 個工具定義，最符合的是 `search_3d_assets`（LanceDB 語意＋結構化搜尋，參數：`query` 必填、`category`、`max_tris`、`rigged_only`、`min_score` 預設 0.75、`top_k` 預設 5、`artifacts_root`）。其餘為 `diagnose_asset`、`export_3d_print_stl`、`run_asset_qc`、`submit_theme_kit`。
+
+**2. `call_tool(name="search_3d_assets", arguments={query:"lantern"})`** — `ok: true`、backend `lancedb`、`count: 5`、`reuse_recommended: false`。
+
+回傳的 5 個 asset id（依分數）：
+
+| # | asset_id | score | tris | 尺寸 (m) | Tier1 / Tier2 |
+|---|---|---|---|---|---|
+| 1 | `elven_glowing_vine_lantern` | 0.6953 | 12000 | 0.54 × 0.37 × 1.00 | pass / pass |
+| 2 | `elven_glowing_vine_lantern_v25` | 0.6953 | 12000 | 0.37 × 0.61 × 0.97 | pass / pass |
+| 3 | `elven_glowing_vine_lantern_v26b` | 0.6921 | 12000 | 0.47 × 0.24 × 1.00 | pass / pass |
+| 4 | `witch_crooked_lantern_sign` | 0.6601 | 12000 | 0.39 × 0.69 × 1.00 | pass / pass |
+| 5 | `witch_crooked_lantern_sign_v25` | 0.6562 | 12000 | 0.63 × 0.14 × 1.01 | pass / pass |
+
+補充說明：
+- 全部為 `prop` 類別、profile `personal_unrestricted`、皆未 rig（`rigged: false`、無 animation）。
+- 注意最高分只有 0.6953，低於預設 `min_score` 0.75，且 `reuse_recommended: false`，代表沒有達到建議直接reuse 的門檻；若要放進場景，建議先對候選跑 `diagnose_asset` 或看 `qc_sheet.jpg` 再決定。
+- GLB 路徑格式：`/mnt/c/ai_projects/3d-factory/artifacts/published/prop/<asset_id>/asset_master.glb`。
+rc=0

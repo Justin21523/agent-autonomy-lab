@@ -1,0 +1,12 @@
+兩項都已實際執行完毕，結果如下。
+
+1) search_3d_assets（query "lantern", top_k 3）— 回傳 3 筆，皆為已發布 prop：
+- elven_glowing_vine_lantern（score 0.6953，12000 tris，tier1/tier2 皆通過）
+- elven_glowing_vine_lantern_v25（score 0.6953，12000 tris，tier1/tier2 皆通過）
+- elven_glowing_vine_lantern_v26b（score 0.6921，12000 tris，tier1/tier2 皆通過）
+
+備註：三者分數都低於 min_score 0.75，故 reuse_recommended 為 false（後端 lancedb，ok=true）。
+
+2) run_deterministic_gates — 通過（passed: true）：
+- Gate 3（AST 常數契約 diff）：PICKUP_RADIUS 1.0→1.0、TIME_LIMIT_S 90→90，easing_ratio 皆為 0，無違規，無 fail_reasons。
+- 已簽發 SHA-256 憑證：certificate_sha256 = 3ab4058401c0b509c67393a3861690ad11c8c5ea95aa9f278e1ac43bf413e509（game_git_sha f9c8f628…，issued_at 2026-12-19T21:01:04+08:00）。

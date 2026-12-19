@@ -1,0 +1,19 @@
+已完成（透過 `mcp__web_read` 的 `call_tool`）：
+
+**使用流程**
+1. `search_tools` 找到工具：`browser_navigate`、`browser_snapshot`、`browser_find`、`browser_close`
+2. `browser_navigate` → `data:text/html,<h1>w2-01b-ok</h1>`
+3. `browser_snapshot`（無障礙樹快照）
+4. `browser_close` 收尾
+
+**無障礙快照輸出**
+```yaml
+- heading "w2-01b-ok" [level=1] [ref=f2e2]
+```
+
+**標題文字：`w2-01b-ok`**（level 1 標題）
+
+- Page URL：`data:text/html,<h1>w2-01b-ok</h1>`
+- 快照存檔：`web/page-2026-12-19T13-25-42-911Z.yml`
+- 瀏覽器已關閉（`No open tabs`），未留下開啟的分頁。
+rc=0

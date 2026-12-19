@@ -1,0 +1,12 @@
+claude-local: CLAUDE_CODE_MAX_CONTEXT_TOKENS=262144 (source: props)
+[claude-code:unrecognized_model] {"model":"llm-local/iq3s","query_source":"sdk"}
+已完成。透過 `3d_create` MCP 的 `search_3d_assets`（LanceDB 語意搜尋）查詢 "lantern"，回傳 5 筆已發布資產，ids 依分數排序如下：
+
+1. `elven_glowing_vine_lantern`（score 0.6953）
+2. `elven_glowing_vine_lantern_v25`（score 0.6953）
+3. `elven_glowing_vine_lantern_v26b`（score 0.6921）
+4. `witch_crooked_lantern_sign`（score 0.6601）
+5. `witch_crooked_lantern_sign_v25`（score 0.6562）
+
+補充：全部是 prop 類別、皆通過 Tier-1／Tier-2 QC、未綁架（rigged: false）、各 12,000 tris。值得注意的是 `reuse_recommended` 為 false 且所有分數都低於預設 min_score 0.75（結果仍回傳，但索引標記為不建議直接重用）。
+rc=0

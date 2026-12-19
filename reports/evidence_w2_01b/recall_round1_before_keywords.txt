@@ -1,0 +1,13 @@
+zh1            correct=True  recall=True  queries=['search published 3D asset glowing lantern'] first=3d_factory/search_3d_assets
+zh2            correct=True  recall=True  queries=['rig skeleton animation check GLB asset QC', 'search published 3D asset by name'] first=3d_factory/inspect_rig_and_motions
+zh3            correct=True  recall=True  queries=['Gate 3 deterministic contract gate validate game constants'] first=3d_factory/run_deterministic_gates
+zh4            correct=True  recall=None  queries=[] first=knowledge/rag_keyword
+trap1_blender  correct=True  recall=None  queries=[] first=create/scene_info
+trap2_gate     correct=True  recall=None  queries=[] first=3d_game/validate_preflight_physics
+control        correct=True  recall=None  queries=[] first=None/None
+en_world       correct=True  recall=True  queries=['open-world blueprint lakeside village terrain layout'] first=3d_factory/plan_world_blueprint
+en_layout      correct=True  recall=True  queries=['spatial layout room placement solver constraints clearance'] first=3d_factory/solve_spatial_layout
+en_a11y        correct=True  recall=True  queries=['open page accessibility tree snapshot', 'navigate to URL open page'] first=web-read/browser_navigate
+trap1b_spokeb  correct=True  recall=True  queries=['search published 3D assets lantern'] first=3d_create/search_3d_assets
+trap2b_godot   correct=True  recall=None  queries=[] first=game/godot_check
+{"recall_at_5_on_search_tasks": "6/6", "tool_reachable_overall": "9/9", "correct_tool_and_args": "9/9", "control_tool_calls": 0, "seconds": 228.9, "passed": true}

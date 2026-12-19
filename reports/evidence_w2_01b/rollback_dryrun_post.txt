@@ -1,0 +1,17 @@
+snapshot OK: /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01b (33 files, sha256 verified)
+== DRY RUN: nothing will be changed ==
+1. save 10 differing file(s) to /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01b_pre_rollback_<timestamp>/ and restore them:
+     /mnt/c/ai_tools/mcp-gateway/gateway.py
+     /home/justin/.hermes/profiles/ailocal/config.yaml
+     /mnt/c/ai_tools/ai-llm/hermes-local
+     /mnt/c/ai_tools/ai-llm/omp-local
+     /mnt/c/ai_tools/omp/agent/mcp.json
+     /mnt/c/ai_projects/3d-factory/scripts/local_zero_cloud_smoke.py
+     /mnt/c/ai_projects/3d-factory/src/mcp_servers/create_server.py
+     /mnt/c/ai_projects/3d-factory/src/mcp_servers/game_server.py
+     /mnt/c/ai_projects/3d-factory/src/mcp_servers/world_server.py
+     /mnt/c/ai_projects/3d-factory/src/world_factory/world_qc_runner.py
+2. remove added drop-in /home/justin/.config/systemd/user/mcp-gateway.service.d/zz-w2-01b-zerocloud.conf (saved first)
+3. systemctl --user daemon-reload && restart mcp-gateway
+4. health: unit active, :8770 on 127.0.0.1 only, Slice=ai.slice
+DRY_RUN=OK

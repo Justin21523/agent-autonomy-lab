@@ -1,0 +1,28 @@
+Working...
+## 我從 3d_factory server 取得的確切 MCP 工具名稱
+
+這個 server 只直接暴露兩個工具：
+
+1. `mcp__3d_factory_search_tools` — 搜尋 Spoke B 3D factory 的已發布工具
+2. `mcp__3d_factory_call_tool` — 以名稱呼叫搜尋到的工具
+
+透過 `search_tools` 查 "deterministic gates" 回傳了 4 個可經 `call_tool` 間接呼叫的內部工具定義：`run_asset_qc`、`run_deterministic_gates`、`solve_spatial_layout`、`validate_preflight_physics`。
+
+## `run_deterministic_gates` 執行結果
+
+呼叫參數：`baseline_snapshot = {"TIME_LIMIT_S": 90}`、`current_constants = {"TIME_LIMIT_S": 90}`（其餘採預設 `max_drop_ratio = 0.1`）。
+
+**結果：通過（`passed: true`）**
+
+Gate 3（`gate3_ast_contract_diff`，AST 常數契約 diff 守衛）：
+- `fail_reasons`：空
+- `TIME_LIMIT_S`：baseline 90.0 → current 90.0，方向 `lower_is_harder`，easing_ratio 0.0（完全沒放寬），`violated: false`，`authorized: false`（不需要授權覆寫）
+
+簽章憑證（`agent-gate-certificate-v1`）：
+- `issued_at`: 2026-12-19T21:08:03+08:00
+- `game_git_sha`: `f9c8f6285547947e2e80e0793c1184c9a57d7f33`
+- `bridge_version`: 1.0.0
+- `certificate_sha256`: `b13db0c82ceb8bbe5a8d29e82e6c941bf813fd9e26b3f9c8f55dc49681267db4`
+
+結論：基準與現值完全相同（90 → 90，無鬆綁），契約 diff 無違規，已核發 SHA-256 簽章憑證。
+rc=0

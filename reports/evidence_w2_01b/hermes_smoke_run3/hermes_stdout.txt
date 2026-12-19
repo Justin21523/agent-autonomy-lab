@@ -1,0 +1,23 @@
+兩個工具都已實際執行完畢，結果如下：
+
+**1) search_3d_assets（query="lantern", top_k=3）**
+後端 lancedb，回傳 3 筆命中（皆為 prop、12000 tris、tier1/tier2 皆通過）：
+
+| asset_id | score |
+|---|---|
+| elven_glowing_vine_lantern | 0.6953 |
+| elven_glowing_vine_lantern_v25 | 0.6953 |
+| elven_glowing_vine_lantern_v26b | 0.6921 |
+
+注意：三筆 score 都低於預設 min_score 0.75，工具仍回傳但它們屬低相似度命中，`reuse_recommended: false`，不建議直接重用。
+
+**2) run_deterministic_gates（Gate 3 AST 常數契約 diff）**
+- 結果：passed = true
+- PICKUP_RADIUS：baseline 1.0 → current 1.0，無放寬、未違規
+- TIME_LIMIT_S：baseline 90 → current 90，無放寬、未違規
+- fail_reasons 為空，已簽發 SHA-256 憑證：
+  - certificate_sha256: `5b58c99b05f8ccb03746817a200299ee8d134165ee0ee3bfdcd544db1e300999`
+  - game_git_sha: `f9c8f6285547947e2e80e0793c1184c9a57d7f33`
+  - issued_at: 2026-12-19T21:15:19+08:00
+
+結論：柵門通過（baseline 與 current 完全相同，easing_ratio 為 0），但燈籠搜尋的三筆命中品質分數未達 0.75 門檻，若要採用建議先跑 `run_asset_qc` 或 `diagnose_asset` 再決定。

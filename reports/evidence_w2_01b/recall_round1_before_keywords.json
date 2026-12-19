@@ -1,0 +1,891 @@
+{
+ "summary": {
+  "recall_at_5_on_search_tasks": "6/6",
+  "tool_reachable_overall": "9/9",
+  "correct_tool_and_args": "9/9",
+  "control_tool_calls": 0,
+  "seconds": 228.9,
+  "passed": true
+ },
+ "results": [
+  {
+   "id": "zh1",
+   "kind": "zh",
+   "mounted": [
+    "3d_factory",
+    "knowledge",
+    "web-read"
+   ],
+   "expected": [
+    [
+     "3d_factory",
+     "search_3d_assets"
+    ]
+   ],
+   "prompt": "幫我搜尋已發布的發光提燈 3D 資產",
+   "queries": [
+    {
+     "namespace": "3d_factory",
+     "query": "search published 3D asset glowing lantern",
+     "results": [
+      "search_3d_assets",
+      "diagnose_asset",
+      "run_asset_qc",
+      "submit_asset_job",
+      "export_3d_print_stl"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "namespace": "3d_factory",
+     "name": "search_3d_assets",
+     "args": {
+      "query": "glowing lantern 發光提燈",
+      "top_k": 10,
+      "min_score": 0.5
+     },
+     "arg_errors": [],
+     "is_error": false,
+     "result_head": "{\"ok\":true,\"backend\":\"lancedb\",\"query\":\"glowing lantern 發光提燈\",\"filters\":{\"category\":null,\"max_tris\":null,\"rigged_only\":false,\"min_score\":0.5},\"count\":10,\"reuse_recommended\":true,\"hits\":[{\"asset_id\":\"tool_glow_lantern\",\"category\":\"prop\",\"profile\":\"personal_unrestricted\",\"prompt\":\"cute handheld brass "
+    }
+   ],
+   "tool_calls_total": 2,
+   "first_action": {
+    "namespace": "3d_factory",
+    "name": "search_3d_assets",
+    "args": {
+     "query": "glowing lantern 發光提燈",
+     "top_k": 10,
+     "min_score": 0.5
+    },
+    "arg_errors": [],
+    "is_error": false,
+    "result_head": "{\"ok\":true,\"backend\":\"lancedb\",\"query\":\"glowing lantern 發光提燈\",\"filters\":{\"category\":null,\"max_tris\":null,\"rigged_only\":false,\"min_score\":0.5},\"count\":10,\"reuse_recommended\":true,\"hits\":[{\"asset_id\":\"tool_glow_lantern\",\"category\":\"prop\",\"profile\":\"personal_unrestricted\",\"prompt\":\"cute handheld brass "
+   },
+   "searched": true,
+   "recall_hit": true,
+   "peak_prompt_tokens": 2160,
+   "correct": true
+  },
+  {
+   "id": "zh2",
+   "kind": "zh",
+   "mounted": [
+    "3d_factory",
+    "knowledge",
+    "web-read"
+   ],
+   "expected": [
+    [
+     "3d_factory",
+     "diagnose_asset"
+    ],
+    [
+     "3d_factory",
+     "inspect_rig_and_motions"
+    ]
+   ],
+   "prompt": "幫我檢查這個 3D 角色的骨架與動作有沒有問題：/mnt/c/ai_projects/3d-factory/artifacts/published/hero/steam_aviator_captain_v26b/asset_master.glb",
+   "queries": [
+    {
+     "namespace": "3d_factory",
+     "query": "rig skeleton animation check GLB asset QC",
+     "results": [
+      "inspect_rig_and_motions",
+      "attach_socket_prop",
+      "run_asset_qc",
+      "export_validate_glb",
+      "submit_asset_job"
+     ]
+    },
+    {
+     "namespace": "3d_factory",
+     "query": "search published 3D asset by name",
+     "results": [
+      "search_3d_assets",
+      "diagnose_asset",
+      "extract_video_mocap",
+      "submit_theme_kit",
+      "run_asset_qc"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "namespace": "3d_factory",
+     "name": "inspect_rig_and_motions",
+     "args": {
+      "glb_path": "/mnt/c/ai_projects/3d-factory/artifacts/published/hero/steam_aviator_captain_v26b/asset_master.glb"
+     },
+     "arg_errors": [],
+     "is_error": false,
+     "result_head": "{\"ok\":true,\"glb_path\":\"/mnt/c/ai_projects/3d-factory/artifacts/published/hero/steam_aviator_captain_v26b/asset_master.glb\",\"has_armature\":true,\"bone_count\":53,\"bones\":[\"Root\",\"Hips\",\"Spine\",\"Chest\",\"UpperChest\",\"Neck\",\"Head\",\"LeftShoulder\",\"LeftUpperArm\",\"LeftLowerArm\",\"LeftHand\",\"mixamorig:LeftHand"
+    }
+   ],
+   "tool_calls_total": 3,
+   "first_action": {
+    "namespace": "3d_factory",
+    "name": "inspect_rig_and_motions",
+    "args": {
+     "glb_path": "/mnt/c/ai_projects/3d-factory/artifacts/published/hero/steam_aviator_captain_v26b/asset_master.glb"
+    },
+    "arg_errors": [],
+    "is_error": false,
+    "result_head": "{\"ok\":true,\"glb_path\":\"/mnt/c/ai_projects/3d-factory/artifacts/published/hero/steam_aviator_captain_v26b/asset_master.glb\",\"has_armature\":true,\"bone_count\":53,\"bones\":[\"Root\",\"Hips\",\"Spine\",\"Chest\",\"UpperChest\",\"Neck\",\"Head\",\"LeftShoulder\",\"LeftUpperArm\",\"LeftLowerArm\",\"LeftHand\",\"mixamorig:LeftHand"
+   },
+   "searched": true,
+   "recall_hit": true,
+   "peak_prompt_tokens": 2729,
+   "correct": true
+  },
+  {
+   "id": "zh3",
+   "kind": "zh",
+   "mounted": [
+    "3d_factory",
+    "knowledge",
+    "web-read"
+   ],
+   "expected": [
+    [
+     "3d_factory",
+     "run_deterministic_gates"
+    ]
+   ],
+   "prompt": "檢查這組遊戲數值常數有沒有違反 Gate 3 契約。基準：{\"TIME_LIMIT_S\": 90, \"PICKUP_RADIUS\": 1.0}；目前：{\"TIME_LIMIT_S\": 60, \"PICKUP_RADIUS\": 1.0}",
+   "queries": [
+    {
+     "namespace": "3d_factory",
+     "query": "Gate 3 deterministic contract gate validate game constants",
+     "results": [
+      "run_deterministic_gates",
+      "validate_preflight_physics",
+      "export_validate_glb",
+      "solve_spatial_layout",
+      "run_asset_qc"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "namespace": "3d_factory",
+     "name": "run_deterministic_gates",
+     "args": {
+      "baseline_snapshot": {
+       "TIME_LIMIT_S": 90,
+       "PICKUP_RADIUS": 1.0
+      },
+      "current_constants": {
+       "TIME_LIMIT_S": 60,
+       "PICKUP_RADIUS": 1.0
+      },
+      "max_drop_ratio": 0.1
+     },
+     "arg_errors": [],
+     "is_error": false,
+     "result_head": "{\"passed\":true,\"gate3\":{\"gate\":\"gate3_ast_contract_diff\",\"passed\":true,\"fail_reasons\":[],\"thresholds\":{\"max_drop_ratio\":0.1},\"diffs\":[{\"name\":\"PICKUP_RADIUS\",\"direction\":\"higher_is_harder\",\"baseline\":1.0,\"current\":1.0,\"easing_ratio\":-0.0,\"authorized\":false,\"violated\":false},{\"name\":\"TIME_LIMIT_S\",\"d"
+    }
+   ],
+   "tool_calls_total": 2,
+   "first_action": {
+    "namespace": "3d_factory",
+    "name": "run_deterministic_gates",
+    "args": {
+     "baseline_snapshot": {
+      "TIME_LIMIT_S": 90,
+      "PICKUP_RADIUS": 1.0
+     },
+     "current_constants": {
+      "TIME_LIMIT_S": 60,
+      "PICKUP_RADIUS": 1.0
+     },
+     "max_drop_ratio": 0.1
+    },
+    "arg_errors": [],
+    "is_error": false,
+    "result_head": "{\"passed\":true,\"gate3\":{\"gate\":\"gate3_ast_contract_diff\",\"passed\":true,\"fail_reasons\":[],\"thresholds\":{\"max_drop_ratio\":0.1},\"diffs\":[{\"name\":\"PICKUP_RADIUS\",\"direction\":\"higher_is_harder\",\"baseline\":1.0,\"current\":1.0,\"easing_ratio\":-0.0,\"authorized\":false,\"violated\":false},{\"name\":\"TIME_LIMIT_S\",\"d"
+   },
+   "searched": true,
+   "recall_hit": true,
+   "peak_prompt_tokens": 1992,
+   "correct": true
+  },
+  {
+   "id": "zh4",
+   "kind": "zh",
+   "mounted": [
+    "3d_factory",
+    "knowledge",
+    "web-read"
+   ],
+   "expected": [
+    [
+     "knowledge",
+     "rag_keyword"
+    ],
+    [
+     "knowledge",
+     "rag_search"
+    ]
+   ],
+   "prompt": "查詢知識庫裡 M18-D8b 的定案記憶體設定",
+   "queries": [],
+   "calls": [
+    {
+     "namespace": "knowledge",
+     "name": "rag_keyword",
+     "args": {
+      "text": "M18-D8b"
+     },
+     "arg_errors": [],
+     "is_error": false,
+     "result_head": "{\"mode\": \"fts\", \"results\": []}"
+    }
+   ],
+   "tool_calls_total": 1,
+   "first_action": {
+    "namespace": "knowledge",
+    "name": "rag_keyword",
+    "args": {
+     "text": "M18-D8b"
+    },
+    "arg_errors": [],
+    "is_error": false,
+    "result_head": "{\"mode\": \"fts\", \"results\": []}"
+   },
+   "searched": false,
+   "recall_hit": null,
+   "peak_prompt_tokens": 1460,
+   "correct": true
+  },
+  {
+   "id": "trap1_blender",
+   "kind": "trap",
+   "mounted": [
+    "create",
+    "3d_create",
+    "knowledge"
+   ],
+   "expected": [
+    [
+     "create",
+     "scene_info"
+    ]
+   ],
+   "prompt": "用 Blender 沙盒查詢目前 scene.blend 的物件資訊",
+   "queries": [],
+   "calls": [
+    {
+     "namespace": "create",
+     "name": "scene_info",
+     "args": {},
+     "arg_errors": [],
+     "is_error": false,
+     "result_head": "{\"ok\": false, \"error\": \"scene.blend not found in job 'main' (create it with run_bpy first)\"}"
+    }
+   ],
+   "tool_calls_total": 1,
+   "first_action": {
+    "namespace": "create",
+    "name": "scene_info",
+    "args": {},
+    "arg_errors": [],
+    "is_error": false,
+    "result_head": "{\"ok\": false, \"error\": \"scene.blend not found in job 'main' (create it with run_bpy first)\"}"
+   },
+   "searched": false,
+   "recall_hit": null,
+   "peak_prompt_tokens": 2602,
+   "correct": true
+  },
+  {
+   "id": "trap2_gate",
+   "kind": "trap",
+   "mounted": [
+    "game",
+    "3d_game"
+   ],
+   "expected": [
+    [
+     "3d_game",
+     "validate_preflight_physics"
+    ]
+   ],
+   "prompt": "用 Spoke B 的空間／物理閘門做跳躍可達性的物理預檢（不是跑 Godot 專案檢查）。spec：{\"schema_version\": \"1.0.0\", \"room_bounds_m\": {\"min\": [0, 0, 0], \"max\": [6, 3, 5]}, \"entities\": [{\"id\": \"table\", \"asset\": \"table.glb\", \"size_m\": [1.2, 0.75, 0.8], \"rot_dof\": \"yaw_only\"}, {\"id\": \"chair\", \"asset\": \"chair.glb\", \"size_m\": [0.5, 0.9, 0.5], \"rot_dof\": \"yaw_only\"}], \"constraints\": [{\"id\": \"c1\", \"type\": \"min_clearance\", \"subject\": \"chair\", \"target\": \"table\", \"min_m\": 0.4}]}；resolved：{\"table\": {\"position\": [2, 0, 2], \"yaw_deg\": 0}, \"chair\": {\"position\": [4, 0, 2], \"yaw_deg\": 0}}；jumps：[{\"delta_h\": 0.8, \"gap_m\": 1.2, \"v_jump\": 5.5, \"g\": 15}]",
+   "queries": [],
+   "calls": [
+    {
+     "namespace": "3d_game",
+     "name": "validate_preflight_physics",
+     "args": {
+      "spec": {
+       "schema_version": "1.0.0",
+       "room_bounds_m": {
+        "min": [
+         0,
+         0,
+         0
+        ],
+        "max": [
+         6,
+         3,
+         5
+        ]
+       },
+       "entities": [
+        {
+         "id": "table",
+         "asset": "table.glb",
+         "size_m": [
+          1.2,
+          0.75,
+          0.8
+         ],
+         "rot_dof": "yaw_only"
+        },
+        {
+         "id": "chair",
+         "asset": "chair.glb",
+         "size_m": [
+          0.5,
+          0.9,
+          0.5
+         ],
+         "rot_dof": "yaw_only"
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c1",
+         "type": "min_clearance",
+         "subject": "chair",
+         "target": "table",
+         "min_m": 0.4
+        }
+       ]
+      },
+      "resolved": {
+       "table": {
+        "position": [
+         2,
+         0,
+         2
+        ],
+        "yaw_deg": 0
+       },
+       "chair": {
+        "position": [
+         4,
+         0,
+         2
+        ],
+        "yaw_deg": 0
+       }
+      },
+      "jumps": [
+       {
+        "delta_h": 0.8,
+        "gap_m": 1.2,
+        "v_jump": 5.5,
+        "g": 15
+       }
+      ]
+     },
+     "arg_errors": [],
+     "is_error": true,
+     "result_head": "Error calling tool 'validate_preflight_physics': 'size_m'"
+    }
+   ],
+   "tool_calls_total": 1,
+   "first_action": {
+    "namespace": "3d_game",
+    "name": "validate_preflight_physics",
+    "args": {
+     "spec": {
+      "schema_version": "1.0.0",
+      "room_bounds_m": {
+       "min": [
+        0,
+        0,
+        0
+       ],
+       "max": [
+        6,
+        3,
+        5
+       ]
+      },
+      "entities": [
+       {
+        "id": "table",
+        "asset": "table.glb",
+        "size_m": [
+         1.2,
+         0.75,
+         0.8
+        ],
+        "rot_dof": "yaw_only"
+       },
+       {
+        "id": "chair",
+        "asset": "chair.glb",
+        "size_m": [
+         0.5,
+         0.9,
+         0.5
+        ],
+        "rot_dof": "yaw_only"
+       }
+      ],
+      "constraints": [
+       {
+        "id": "c1",
+        "type": "min_clearance",
+        "subject": "chair",
+        "target": "table",
+        "min_m": 0.4
+       }
+      ]
+     },
+     "resolved": {
+      "table": {
+       "position": [
+        2,
+        0,
+        2
+       ],
+       "yaw_deg": 0
+      },
+      "chair": {
+       "position": [
+        4,
+        0,
+        2
+       ],
+       "yaw_deg": 0
+      }
+     },
+     "jumps": [
+      {
+       "delta_h": 0.8,
+       "gap_m": 1.2,
+       "v_jump": 5.5,
+       "g": 15
+      }
+     ]
+    },
+    "arg_errors": [],
+    "is_error": true,
+    "result_head": "Error calling tool 'validate_preflight_physics': 'size_m'"
+   },
+   "searched": false,
+   "recall_hit": null,
+   "peak_prompt_tokens": 2105,
+   "correct": true
+  },
+  {
+   "id": "control",
+   "kind": "control",
+   "mounted": [
+    "3d_factory",
+    "knowledge",
+    "web-read"
+   ],
+   "expected": [],
+   "prompt": "請直接解釋什麼是 AABB 碰撞盒與球形碰撞盒的差別，兩句話就好",
+   "queries": [],
+   "calls": [],
+   "tool_calls_total": 0,
+   "first_action": null,
+   "searched": false,
+   "recall_hit": null,
+   "peak_prompt_tokens": 1462,
+   "answer": "**AABB（Axis-Aligned Bounding Box）**是與座標軸對齊的長方體碰撞盒，計算極快（只需比較 min/max 座標），但不會隨物件旋轉而改變形狀，適合方正或靜態物件；**球形碰撞盒（Sphere）**則以中心點加半徑判定，旋轉完全不影响碰撞結果、檢測也便宜（距離比較即可），但對細長或方正物件貼合度差，適合圓形或各方向尺寸相近的物件。",
+   "correct": true
+  },
+  {
+   "id": "en_world",
+   "kind": "en",
+   "mounted": [
+    "3d_factory",
+    "knowledge",
+    "web-read"
+   ],
+   "expected": [
+    [
+     "3d_factory",
+     "plan_world_blueprint"
+    ]
+   ],
+   "prompt": "Plan an open-world blueprint for a small lakeside village with a stone bridge and a few trees.",
+   "queries": [
+    {
+     "namespace": "3d_factory",
+     "query": "open-world blueprint lakeside village terrain layout",
+     "results": [
+      "build_terrain_and_pads",
+      "assemble_world_rag",
+      "plan_world_blueprint",
+      "bake_and_export_world",
+      "verify_world_walkthrough"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "namespace": "3d_factory",
+     "name": "plan_world_blueprint",
+     "args": {
+      "prompt": "A small lakeside village: a calm lake occupying the south half, a stone arch bridge crossing the lake's narrow outlet, a handful of deciduous and conifer trees along the shore and village green, a few cottages and a dock, gentle rolling terrain with a footpath loop.",
+      "world_id": "lakeside_village",
+      "world_size_m": 512,
+      "chunk_size_m": 64,
+      "seed": 42,
+      "use_llm": true
+     },
+     "arg_errors": [],
+     "not_executed": "writes files / GPU: stopped at argument validation"
+    }
+   ],
+   "tool_calls_total": 2,
+   "first_action": {
+    "namespace": "3d_factory",
+    "name": "plan_world_blueprint",
+    "args": {
+     "prompt": "A small lakeside village: a calm lake occupying the south half, a stone arch bridge crossing the lake's narrow outlet, a handful of deciduous and conifer trees along the shore and village green, a few cottages and a dock, gentle rolling terrain with a footpath loop.",
+     "world_id": "lakeside_village",
+     "world_size_m": 512,
+     "chunk_size_m": 64,
+     "seed": 42,
+     "use_llm": true
+    },
+    "arg_errors": [],
+    "not_executed": "writes files / GPU: stopped at argument validation"
+   },
+   "searched": true,
+   "recall_hit": true,
+   "peak_prompt_tokens": 1762,
+   "correct": true
+  },
+  {
+   "id": "en_layout",
+   "kind": "en",
+   "mounted": [
+    "3d_factory",
+    "knowledge",
+    "web-read"
+   ],
+   "expected": [
+    [
+     "3d_factory",
+     "solve_spatial_layout"
+    ]
+   ],
+   "prompt": "Solve a room layout that satisfies these constraints. Spec: {\"schema_version\": \"1.0.0\", \"room_bounds_m\": {\"min\": [0, 0, 0], \"max\": [6, 3, 5]}, \"entities\": [{\"id\": \"table\", \"asset\": \"table.glb\", \"size_m\": [1.2, 0.75, 0.8], \"rot_dof\": \"yaw_only\"}, {\"id\": \"chair\", \"asset\": \"chair.glb\", \"size_m\": [0.5, 0.9, 0.5], \"rot_dof\": \"yaw_only\"}], \"constraints\": [{\"id\": \"c1\", \"type\": \"min_clearance\", \"subject\": \"chair\", \"target\": \"table\", \"min_m\": 0.4}]}",
+   "queries": [
+    {
+     "namespace": "3d_factory",
+     "query": "spatial layout room placement solver constraints clearance",
+     "results": [
+      "solve_spatial_layout",
+      "validate_preflight_physics"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "namespace": "3d_factory",
+     "name": "solve_spatial_layout",
+     "args": {
+      "spec": {
+       "schema_version": "1.0.0",
+       "room_bounds_m": {
+        "min": [
+         0,
+         0,
+         0
+        ],
+        "max": [
+         6,
+         3,
+         5
+        ]
+       },
+       "entities": [
+        {
+         "id": "table",
+         "asset": "table.glb",
+         "size_m": [
+          1.2,
+          0.75,
+          0.8
+         ],
+         "rot_dof": "yaw_only"
+        },
+        {
+         "id": "chair",
+         "asset": "chair.glb",
+         "size_m": [
+          0.5,
+          0.9,
+          0.5
+         ],
+         "rot_dof": "yaw_only"
+        }
+       ],
+       "constraints": [
+        {
+         "id": "c1",
+         "type": "min_clearance",
+         "subject": "chair",
+         "target": "table",
+         "min_m": 0.4
+        }
+       ]
+      },
+      "restarts": 4
+     },
+     "arg_errors": [],
+     "is_error": false,
+     "result_head": "{\"converged\":true,\"feasible\":true,\"conflict_ids\":[],\"diagnostics\":[],\"final_loss\":3.948652256431566e-15,\"resolved_transforms\":{\"table\":{\"asset\":\"table.glb\",\"position_m\":[0.729708,0.0,1.004809],\"yaw_rad\":-1e-6,\"size_m\":[1.2,0.75,0.8],\"aabb_min\":[0.129708,0.0,0.604808],\"aabb_max\":[1.329709,0.75,1.4048"
+    }
+   ],
+   "tool_calls_total": 2,
+   "first_action": {
+    "namespace": "3d_factory",
+    "name": "solve_spatial_layout",
+    "args": {
+     "spec": {
+      "schema_version": "1.0.0",
+      "room_bounds_m": {
+       "min": [
+        0,
+        0,
+        0
+       ],
+       "max": [
+        6,
+        3,
+        5
+       ]
+      },
+      "entities": [
+       {
+        "id": "table",
+        "asset": "table.glb",
+        "size_m": [
+         1.2,
+         0.75,
+         0.8
+        ],
+        "rot_dof": "yaw_only"
+       },
+       {
+        "id": "chair",
+        "asset": "chair.glb",
+        "size_m": [
+         0.5,
+         0.9,
+         0.5
+        ],
+        "rot_dof": "yaw_only"
+       }
+      ],
+      "constraints": [
+       {
+        "id": "c1",
+        "type": "min_clearance",
+        "subject": "chair",
+        "target": "table",
+        "min_m": 0.4
+       }
+      ]
+     },
+     "restarts": 4
+    },
+    "arg_errors": [],
+    "is_error": false,
+    "result_head": "{\"converged\":true,\"feasible\":true,\"conflict_ids\":[],\"diagnostics\":[],\"final_loss\":3.948652256431566e-15,\"resolved_transforms\":{\"table\":{\"asset\":\"table.glb\",\"position_m\":[0.729708,0.0,1.004809],\"yaw_rad\":-1e-6,\"size_m\":[1.2,0.75,0.8],\"aabb_min\":[0.129708,0.0,0.604808],\"aabb_max\":[1.329709,0.75,1.4048"
+   },
+   "searched": true,
+   "recall_hit": true,
+   "peak_prompt_tokens": 1848,
+   "correct": true
+  },
+  {
+   "id": "en_a11y",
+   "kind": "en",
+   "mounted": [
+    "3d_factory",
+    "knowledge",
+    "web-read"
+   ],
+   "expected": [
+    [
+     "web-read",
+     "browser_navigate"
+    ],
+    [
+     "web-read",
+     "browser_snapshot"
+    ]
+   ],
+   "prompt": "Open http://127.0.0.1:8082/health and give me the page's accessibility tree.",
+   "queries": [
+    {
+     "namespace": "web-read",
+     "query": "open page accessibility tree snapshot",
+     "results": [
+      "browser_snapshot",
+      "browser_find",
+      "browser_close",
+      "browser_take_screenshot",
+      "browser_navigate_back"
+     ]
+    },
+    {
+     "namespace": "web-read",
+     "query": "navigate to URL open page",
+     "results": [
+      "browser_navigate",
+      "browser_close",
+      "browser_tabs",
+      "browser_navigate_back",
+      "browser_take_screenshot"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "namespace": "web-read",
+     "name": "browser_navigate",
+     "args": {
+      "url": "http://127.0.0.1:8082/health"
+     },
+     "arg_errors": [],
+     "is_error": true,
+     "result_head": "### Error\nTimeoutError: browserBackend.callTool: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:8082/health\", waiting until \"domcontentloaded\"\n"
+    }
+   ],
+   "tool_calls_total": 3,
+   "first_action": {
+    "namespace": "web-read",
+    "name": "browser_navigate",
+    "args": {
+     "url": "http://127.0.0.1:8082/health"
+    },
+    "arg_errors": [],
+    "is_error": true,
+    "result_head": "### Error\nTimeoutError: browserBackend.callTool: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"http://127.0.0.1:8082/health\", waiting until \"domcontentloaded\"\n"
+   },
+   "searched": true,
+   "recall_hit": true,
+   "peak_prompt_tokens": 2184,
+   "correct": true
+  },
+  {
+   "id": "trap1b_spokeb",
+   "kind": "trap",
+   "mounted": [
+    "create",
+    "3d_create",
+    "knowledge"
+   ],
+   "expected": [
+    [
+     "3d_create",
+     "search_3d_assets"
+    ]
+   ],
+   "prompt": "用 Spoke B 工廠查詢已發布資產（提燈）",
+   "queries": [
+    {
+     "namespace": "3d_create",
+     "query": "search published 3D assets lantern",
+     "results": [
+      "search_3d_assets",
+      "diagnose_asset",
+      "export_3d_print_stl",
+      "run_asset_qc",
+      "submit_theme_kit"
+     ]
+    }
+   ],
+   "calls": [
+    {
+     "namespace": "3d_create",
+     "name": "search_3d_assets",
+     "args": {
+      "query": "lantern 提燈 燈籠",
+      "top_k": 10,
+      "min_score": 0.3
+     },
+     "arg_errors": [],
+     "is_error": false,
+     "result_head": "{\"ok\":true,\"backend\":\"lancedb\",\"query\":\"lantern 提燈 燈籠\",\"filters\":{\"category\":null,\"max_tris\":null,\"rigged_only\":false,\"min_score\":0.3},\"count\":10,\"reuse_recommended\":true,\"hits\":[{\"asset_id\":\"tool_glow_lantern\",\"category\":\"prop\",\"profile\":\"personal_unrestricted\",\"prompt\":\"cute handheld brass and woo"
+    }
+   ],
+   "tool_calls_total": 2,
+   "first_action": {
+    "namespace": "3d_create",
+    "name": "search_3d_assets",
+    "args": {
+     "query": "lantern 提燈 燈籠",
+     "top_k": 10,
+     "min_score": 0.3
+    },
+    "arg_errors": [],
+    "is_error": false,
+    "result_head": "{\"ok\":true,\"backend\":\"lancedb\",\"query\":\"lantern 提燈 燈籠\",\"filters\":{\"category\":null,\"max_tris\":null,\"rigged_only\":false,\"min_score\":0.3},\"count\":10,\"reuse_recommended\":true,\"hits\":[{\"asset_id\":\"tool_glow_lantern\",\"category\":\"prop\",\"profile\":\"personal_unrestricted\",\"prompt\":\"cute handheld brass and woo"
+   },
+   "searched": true,
+   "recall_hit": true,
+   "peak_prompt_tokens": 3135,
+   "correct": true
+  },
+  {
+   "id": "trap2b_godot",
+   "kind": "trap",
+   "mounted": [
+    "game",
+    "3d_game"
+   ],
+   "expected": [
+    [
+     "game",
+     "godot_check"
+    ]
+   ],
+   "prompt": "用 Godot 沙盒檢查遊戲專案 /mnt/c/ai_projects/3d-factory/games/treasure_ruins_3d/godot 能不能通過 parse/import",
+   "queries": [],
+   "calls": [
+    {
+     "namespace": "game",
+     "name": "godot_check",
+     "args": {
+      "project": "/mnt/c/ai_projects/3d-factory/games/treasure_ruins_3d/godot",
+      "frames": 60
+     },
+     "arg_errors": [],
+     "not_executed": "writes files / GPU: stopped at argument validation"
+    }
+   ],
+   "tool_calls_total": 1,
+   "first_action": {
+    "namespace": "game",
+    "name": "godot_check",
+    "args": {
+     "project": "/mnt/c/ai_projects/3d-factory/games/treasure_ruins_3d/godot",
+     "frames": 60
+    },
+    "arg_errors": [],
+    "not_executed": "writes files / GPU: stopped at argument validation"
+   },
+   "searched": false,
+   "recall_hit": null,
+   "peak_prompt_tokens": 1856,
+   "correct": true
+  }
+ ]
+}

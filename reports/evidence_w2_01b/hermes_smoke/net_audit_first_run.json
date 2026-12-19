@@ -1,0 +1,411 @@
+{
+ "processes_traced": 762,
+ "inet_connects": 176,
+ "external": [
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "tcp",
+   "addr": "20.27.177.116",
+   "port": 443,
+   "count": 10
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "tcp",
+   "addr": "2606:4700::6812:14f",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "tcp",
+   "addr": "2606:4700::6812:273",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "tcp",
+   "addr": "2606:50c0:8001::154",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "tcp",
+   "addr": "2606:50c0:8002::153",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "tcp",
+   "addr": "2606:50c0:8003::154",
+   "port": 443,
+   "count": 4
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "104.18.0.79",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "104.18.1.79",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "104.18.2.115",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "104.18.3.115",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "185.199.108.133",
+   "port": 443,
+   "count": 5
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "185.199.108.153",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "185.199.109.133",
+   "port": 443,
+   "count": 5
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "185.199.109.153",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "185.199.110.133",
+   "port": 443,
+   "count": 5
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "185.199.110.153",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "185.199.111.133",
+   "port": 443,
+   "count": 5
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "185.199.111.153",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "2606:4700::6812:14f",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "2606:4700::6812:273",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "2606:4700::6812:373",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "2606:4700::6812:4f",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "2606:50c0:8000::153",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "2606:50c0:8000::154",
+   "port": 443,
+   "count": 5
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "2606:50c0:8001::153",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "2606:50c0:8001::154",
+   "port": 443,
+   "count": 5
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "2606:50c0:8002::153",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "2606:50c0:8002::154",
+   "port": 443,
+   "count": 5
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "2606:50c0:8003::153",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "?",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "2606:50c0:8003::154",
+   "port": 443,
+   "count": 5
+  },
+  {
+   "exe": "python3",
+   "syscall": "connect",
+   "proto": "tcp",
+   "addr": "2606:4700::6812:4f",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "python3",
+   "syscall": "connect",
+   "proto": "tcp",
+   "addr": "2606:50c0:8002::153",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "python3",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "104.18.0.79",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "python3",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "104.18.1.79",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "python3",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "185.199.108.153",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "python3",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "185.199.109.153",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "python3",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "185.199.110.153",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "python3",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "185.199.111.153",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "python3",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "2606:4700::6812:14f",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "python3",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "2606:4700::6812:4f",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "python3",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "2606:50c0:8000::153",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "python3",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "2606:50c0:8001::153",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "python3",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "2606:50c0:8002::153",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "python3",
+   "syscall": "connect",
+   "proto": "udp",
+   "addr": "2606:50c0:8003::153",
+   "port": 443,
+   "count": 1
+  },
+  {
+   "exe": "ssh",
+   "syscall": "connect",
+   "proto": "tcp",
+   "addr": "20.27.163.208",
+   "port": 22,
+   "count": 2
+  }
+ ],
+ "proxy_sink": [],
+ "udp_route_probes": 0,
+ "dns": [
+  {
+   "exe": "?",
+   "name": "api.github.com",
+   "count": 20
+  },
+  {
+   "exe": "?",
+   "name": "hermes-agent.nousresearch.com",
+   "count": 2
+  },
+  {
+   "exe": "?",
+   "name": "nousresearch.github.io",
+   "count": 2
+  },
+  {
+   "exe": "?",
+   "name": "openrouter.ai",
+   "count": 2
+  },
+  {
+   "exe": "?",
+   "name": "raw.githubusercontent.com",
+   "count": 10
+  },
+  {
+   "exe": "python3",
+   "name": "hermes-agent.nousresearch.com",
+   "count": 2
+  },
+  {
+   "exe": "python3",
+   "name": "nousresearch.github.io",
+   "count": 2
+  },
+  {
+   "exe": "ssh",
+   "name": "github.com",
+   "count": 4
+  }
+ ],
+ "violations": 53
+}

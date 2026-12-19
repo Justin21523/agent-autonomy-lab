@@ -1,0 +1,276 @@
+{
+  "started_at": "2026-12-19T21:10:39+0800",
+  "python": "/mnt/c/ai_projects/3d-factory/.venv-mcp/bin/python",
+  "local_llm_8082": {
+    "ok": true,
+    "model": "llm-local/iq3s",
+    "reply": "ready",
+    "usage": {
+      "prompt_tokens": 19,
+      "completion_tokens": 2,
+      "total_tokens": 21,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "elapsed_s": 8.32
+  },
+  "servers": {
+    "create": {
+      "tools": [
+        "attach_socket_prop",
+        "auto_repair_asset",
+        "build_character_vrm",
+        "create_destructible_asset",
+        "create_material_variant",
+        "diagnose_asset",
+        "edit_character_motion",
+        "export_3d_print_stl",
+        "export_engine_variants",
+        "extract_video_mocap",
+        "get_asset_job_status",
+        "inspect_rig_and_motions",
+        "retry_asset_stage",
+        "run_asset_qc",
+        "search_3d_assets",
+        "submit_asset_job",
+        "submit_theme_kit"
+      ],
+      "calls": [
+        {
+          "tool": "submit_asset_job",
+          "ok": true,
+          "result": "{\"job_id\": \"smoke_p39_wand_5c4651f5\", \"asset_id\": \"smoke_p39_wand\", \"category\": \"prop\", \"profile\": \"personal_unrestricted\", \"status\": \"PUBLISHED\", \"current_stage\": \"TIER2_VLM\", \"input_path\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/inputs/wa",
+          "elapsed_s": 24.84
+        },
+        {
+          "tool": "get_asset_job_status",
+          "ok": true,
+          "result": "{\"job_id\": \"smoke_p39_wand_5c4651f5\", \"asset_id\": \"smoke_p39_wand\", \"category\": \"prop\", \"profile\": \"personal_unrestricted\", \"status\": \"PUBLISHED\", \"current_stage\": \"TIER2_VLM\", \"input_path\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/inputs/wa",
+          "elapsed_s": 0.0
+        },
+        {
+          "tool": "retry_asset_stage",
+          "ok": true,
+          "result": "{\"job_id\": \"smoke_p39_wand_5c4651f5\", \"asset_id\": \"smoke_p39_wand\", \"category\": \"prop\", \"profile\": \"personal_unrestricted\", \"status\": \"PUBLISHED\", \"current_stage\": \"TIER2_VLM\", \"input_path\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/inputs/wa",
+          "elapsed_s": 26.63
+        },
+        {
+          "tool": "run_asset_qc",
+          "ok": true,
+          "result": "{\"exit_code\": 0, \"passed\": true, \"report_path\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/out/qc_wand.json\", \"report\": {\"passed\": true, \"profile\": \"prop\", \"profile_resolved\": \"prop\", \"profile_aliases\": {\"env\": \"modular\"}, \"asset_class\": \"mast",
+          "elapsed_s": 0.84
+        },
+        {
+          "tool": "export_engine_variants",
+          "ok": true,
+          "result": "{\"master_glb\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/out/engine_variants/asset_master.glb\", \"web_glb\": null, \"gltf_transform_available\": false, \"note\": \"gltf-transform CLI not installed; exported uncompressed asset_master.glb only.\", \"exp",
+          "elapsed_s": 0.53
+        },
+        {
+          "tool": "search_3d_assets",
+          "ok": true,
+          "result": "{\"ok\": true, \"backend\": \"lancedb\", \"query\": \"steampunk tesla coil wand\", \"filters\": {\"category\": null, \"max_tris\": null, \"rigged_only\": false, \"min_score\": 0.3}, \"count\": 3, \"reuse_recommended\": true, \"hits\": [{\"asset_id\": \"steam_tesla_coil_wand\", \"category\": ",
+          "elapsed_s": 0.73
+        },
+        {
+          "tool": "submit_theme_kit",
+          "ok": true,
+          "result": "{\"ok\": true, \"kit_name\": \"smoke_p39_kit\", \"dry_run\": true, \"manifest_path\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/artifacts_root/kits/smoke_p39_kit/kit_manifest.json\", \"pipeline_telemetry_path\": \"/mnt/c/ai_projects/3d-factory/artifacts/sm",
+          "elapsed_s": 0.03
+        },
+        {
+          "tool": "build_character_vrm",
+          "ok": true,
+          "result": "{\"ok\": true, \"arkit52_glb\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/out/vrm/asset_arkit52.glb\", \"vrm_path\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/out/vrm/smoke_p39_captain.vrm\", \"expression_sheet_path\": \"/mnt/c/ai_proj",
+          "elapsed_s": 3.81
+        },
+        {
+          "tool": "extract_video_mocap",
+          "ok": true,
+          "result": "{\"ok\": true, \"dry_run\": true, \"clip_name\": \"mocap_clip\", \"env\": {\"models_dir\": \"/mnt/c/ai_models/motion/gvhmr\", \"checkpoint\": \"/mnt/c/ai_models/motion/gvhmr/gvhmr/gvhmr_siga24_release.ckpt\", \"checkpoint_exists\": true, \"subdirs\": {\"gvhmr\": true, \"hmr2\": true, \"",
+          "elapsed_s": 0.0
+        },
+        {
+          "tool": "create_material_variant",
+          "ok": true,
+          "result": "{\"ok\": true, \"variant\": \"snow\", \"out_glb\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/out/wand_snow.glb\", \"baked_materials\": [\"BakedPBRMat_snow_albedo\"], \"compare_jpg\": null}",
+          "elapsed_s": 0.61
+        },
+        {
+          "tool": "create_destructible_asset",
+          "ok": true,
+          "result": "{\"ok\": true, \"intact_glb\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/out/destructible/intact.glb\", \"fractured_glb\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/out/destructible/fractured.glb\", \"piece_count\": 4, \"pieces\": [{\"na",
+          "elapsed_s": 0.79
+        },
+        {
+          "tool": "attach_socket_prop",
+          "ok": true,
+          "result": "{\"ok\": true, \"out_glb\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/out/hero_with_wand.glb\", \"socket\": \"back_socket\", \"bone_name\": \"UpperChest\", \"scale\": 0.6, \"attached_meshes\": [\"socket_back_socket_0\"]}",
+          "elapsed_s": 0.95
+        },
+        {
+          "tool": "export_3d_print_stl",
+          "ok": true,
+          "result": "{\"ok\": true, \"out_stl\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/out/wand.stl\", \"tri_count\": 10154, \"size_bytes\": 507784, \"watertight\": true, \"target_height_mm\": 120.0, \"scale_factor\": 119.9103}",
+          "elapsed_s": 0.45
+        },
+        {
+          "tool": "diagnose_asset",
+          "ok": true,
+          "result": "{\"ok\": true, \"diagnosed_at\": \"2026-12-19T21:11:58+08:00\", \"asset_dir\": \"/mnt/c/ai_projects/3d-factory/artifacts/published/prop/steam_tesla_coil_wand_v26b\", \"asset_id\": \"steam_tesla_coil_wand_v26b\", \"status\": \"PUBLISHED\", \"healthy\": false, \"issues\": {\"mesh_topo",
+          "elapsed_s": 8.03
+        },
+        {
+          "tool": "auto_repair_asset",
+          "ok": true,
+          "result": "{\"ok\": true, \"out_glb\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/out/wand_repaired.glb\", \"welded_meshes\": 1, \"non_manifold_faces_removed\": 0, \"holes_filled\": 0, \"uv_clamped_loops\": 0, \"uv_repacked\": false}",
+          "elapsed_s": 0.6
+        },
+        {
+          "tool": "inspect_rig_and_motions",
+          "ok": true,
+          "result": "{\"ok\": true, \"glb_path\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/inputs/hero.glb\", \"has_armature\": true, \"bone_count\": 53, \"bones\": [\"Root\", \"Hips\", \"Spine\", \"Chest\", \"UpperChest\", \"Neck\", \"Head\", \"LeftShoulder\", \"LeftUpperArm\", \"LeftLowerA",
+          "elapsed_s": 0.84
+        },
+        {
+          "tool": "edit_character_motion",
+          "ok": true,
+          "result": "{\"ok\": true, \"out_glb\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/out/hero_fast_walk.glb\", \"preview_mp4\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/out/preview.mp4\", \"edits\": {\"speed_scale\": 1.25, \"arm_spread_deg\": 0.0, \"mir",
+          "elapsed_s": 8.75
+        }
+      ]
+    },
+    "game": {
+      "tools": [
+        "agent_bridge_rpc",
+        "export_validate_glb",
+        "import_engine_asset",
+        "run_deterministic_gates",
+        "solve_spatial_layout",
+        "validate_preflight_physics"
+      ],
+      "calls": [
+        {
+          "tool": "export_validate_glb",
+          "ok": true,
+          "result": "{\"export\": {\"out_glb\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/out/wand_validated.glb\", \"mesh_objects\": [\"AssetLow\"], \"enforced_colliders\": [], \"shift_z_m\": 0.0, \"draco_enabled\": false}, \"qc_exit_code\": 0, \"qc_passed\": true, \"qc_report_path",
+          "elapsed_s": 1.32
+        },
+        {
+          "tool": "solve_spatial_layout",
+          "ok": true,
+          "result": "{\"converged\": true, \"feasible\": true, \"conflict_ids\": [], \"diagnostics\": [], \"final_loss\": 3.948652256431566e-15, \"resolved_transforms\": {\"table\": {\"asset\": \"table.glb\", \"position_m\": [0.729708, 0.0, 1.004809], \"yaw_rad\": -1e-06, \"size_m\": [1.2, 0.75, 0.8], \"a",
+          "elapsed_s": 0.96
+        },
+        {
+          "tool": "validate_preflight_physics",
+          "ok": true,
+          "result": "{\"passed\": true, \"fail_reasons\": [], \"collision_and_grounding\": {\"passed\": true, \"used_fcl\": false, \"penetrations\": [], \"grounding_failures\": []}, \"jumps\": [{\"reachable\": true, \"reason\": \"OK\", \"detail\": \"gap_m=1.200m <= d_safe=2.692m\", \"h_apex_m\": 1.0083, \"t_f",
+          "elapsed_s": 0.3
+        },
+        {
+          "tool": "import_engine_asset",
+          "ok": true,
+          "result": "{\"engine\": \"godot\", \"source_path\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/inputs/wand.glb\", \"destination_path\": \"/mnt/c/ai_projects/3d-factory/artifacts/smoke_w2_01b_after/out/godot_import/wand.glb\", \"bytes\": 4839636, \"import_note\": \"Prese",
+          "elapsed_s": 0.01
+        },
+        {
+          "tool": "run_deterministic_gates",
+          "ok": true,
+          "result": "{\"passed\": true, \"gate3\": {\"gate\": \"gate3_ast_contract_diff\", \"passed\": true, \"fail_reasons\": [], \"thresholds\": {\"max_drop_ratio\": 0.1}, \"diffs\": [{\"name\": \"PICKUP_RADIUS\", \"direction\": \"higher_is_harder\", \"baseline\": 1.0, \"current\": 1.0, \"easing_ratio\": -0.0,",
+          "elapsed_s": 0.01
+        },
+        {
+          "tool": "agent_bridge_rpc",
+          "ok": true,
+          "result": "{\"bridge_version\": \"1.0.0\", \"clock_mode\": \"PAUSED_CHUNK_STEP\", \"display_driver\": \"headless\", \"dropped_stale_actions\": 0, \"episode_id\": 0, \"errors\": [], \"fixed_dt\": 0.0166666666666667, \"fps\": 145.0, \"headless\": true, \"host\": \"127.0.0.1\", \"max_physics_steps_per_",
+          "elapsed_s": 0.03
+        }
+      ]
+    },
+    "world": {
+      "tools": [
+        "assemble_world_rag",
+        "bake_and_export_world",
+        "build_terrain_and_pads",
+        "plan_world_blueprint",
+        "verify_world_walkthrough"
+      ],
+      "calls": [
+        {
+          "tool": "plan_world_blueprint",
+          "ok": true,
+          "result": "{\"schema_version\": \"1.0.0\", \"world_id\": \"smoke_p39_world\", \"created_at\": \"2026-12-19T21:12:39+08:00\", \"prompt\": \"small cozy lakeside village with a stone bridge and a few trees\", \"planner_source\": \"llm-local/iq3s\", \"license_profile\": \"personal_unrestricted\", \"",
+          "elapsed_s": 26.73
+        },
+        {
+          "tool": "build_terrain_and_pads",
+          "ok": true,
+          "result": "{\"ok\": true, \"world_id\": \"smoke_p39_world\", \"flattened_heightfield_path\": \"/mnt/c/ai_projects/3d-factory/artifacts/worlds/smoke_p39_world/flattened_heightfield.npy\", \"scatter_instances_path\": \"/mnt/c/ai_projects/3d-factory/artifacts/worlds/smoke_p39_world/scat",
+          "elapsed_s": 4.41
+        },
+        {
+          "tool": "assemble_world_rag",
+          "ok": true,
+          "result": "{\"schema_version\": \"1.0.0\", \"world_id\": \"smoke_p39_world\", \"buildings\": [{\"lot_id\": \"lot_01\", \"role\": \"Main Inn\", \"query\": \"cozy timber-framed inn with warm windows and stone chimney\", \"center_xy\": [-16.0, 42.0], \"yaw_rad\": 0.0, \"footprint_m\": [12.0, 8.0], \"z_",
+          "elapsed_s": 8.42
+        },
+        {
+          "tool": "bake_and_export_world",
+          "ok": true,
+          "result": "{\"ok\": true, \"navmesh\": {\"ok\": true, \"cs\": 0.25, \"ch\": 0.2, \"tileSize\": 64, \"tileSizeMeters\": 16, \"navmeshBinBytes\": 532000, \"checks\": [{\"id\": \"central_plaza\", \"kind\": \"plaza\", \"reachable\": true, \"waypoints\": 2}, {\"id\": \"exit_portal\", \"kind\": \"portal\", \"reacha",
+          "elapsed_s": 1.09
+        },
+        {
+          "tool": "verify_world_walkthrough",
+          "ok": true,
+          "result": "{\"schema_version\": \"1.0.0\", \"world_id\": \"smoke_p39_world\", \"audited_at\": \"2026-12-19T21:15:28+08:00\", \"passed\": true, \"gates\": [{\"id\": \"W1\", \"name\": \"Grade <=8% / Pad <=1mm / Normal Seam <=0.01deg\", \"passed\": true, \"detail\": \"grade=0.070589, pad_diff=1e-06m, s",
+          "elapsed_s": 155.19
+        }
+      ]
+    }
+  },
+  "hermes_bridge": {
+    "list": {
+      "rc": 0,
+      "ok": true,
+      "stdout_head": "{\n  \"ok\": true,\n  \"authorized\": true,\n  \"count\": 954,\n  \"jobs\": [\n    {\n      \"job_id\": \"catknight_cartoon_8fe24c90\",\n      \"asset_id\": \"catknight_cartoon\",\n   ",
+      "stderr_tail": ""
+    },
+    "qc": {
+      "rc": 0,
+      "ok": true,
+      "stdout_head": "{\n  \"ok\": true,\n  \"authorized\": true,\n  \"asset_id\": \"steam_tesla_coil_wand_v26b\",\n  \"status\": \"PUBLISHED\",\n  \"base_dir\": \"/mnt/c/ai_projects/3d-factory/artifact",
+      "stderr_tail": ""
+    },
+    "ok": true
+  },
+  "summary": {
+    "tools_listed": {
+      "create": 17,
+      "game": 6,
+      "world": 5
+    },
+    "tools_listed_total": 28,
+    "tools_called": 28,
+    "tools_ok": 28,
+    "failed": [],
+    "zero_cloud_violations": 0,
+    "violation_hosts": [],
+    "skip_world": false,
+    "world_planner_source": "llm-local/iq3s"
+  },
+  "all_ok": true,
+  "finished_at": "2026-12-19T21:15:30+0800",
+  "notes": "Python 程序（MCP server 與其 Python 子程序）的 socket 由 audit hook 攔截；Blender／Godot／Chromium 等原生執行檔只受 proxy 環境變數約束，不在 audit hook 範圍。",
+  "process_tree_audit": {
+    "processes_traced": 4089,
+    "inet_connects": 104,
+    "external": [],
+    "proxy_sink": [],
+    "udp_route_probes": 6,
+    "dns": [],
+    "violations": 0
+  }
+}

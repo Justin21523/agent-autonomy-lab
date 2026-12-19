@@ -1,0 +1,16 @@
+claude-local: CLAUDE_CODE_MAX_CONTEXT_TOKENS=262144 (source: props)
+[claude-code:unrecognized_model] {"model":"llm-local/iq3s","query_source":"sdk"}
+完成。流程與實際結果如下：
+
+1. 以 `mcp__web-read__search_tools` 找到 `browser_navigate` 與 `browser_snapshot`。
+2. `browser_navigate` 導向 `data:text/html,<h1>w2-01b-ok</h1>`，成功。
+3. `browser_snapshot` 無障礙快照實際輸出：
+
+```yaml
+- heading "w2-01b-ok" [level=1] [ref=f1e2]
+```
+
+**標題文字：`w2-01b-ok`**（level 1 標題）。
+
+已用 `browser_close` 關閉瀏覽器，未留下開啟的分頁。
+rc=0

@@ -1,0 +1,15 @@
+................................................................ [ 31%]
+........................................................................ [ 67%]
+.....................................s............................    [100%]
+=============================== warnings summary ===============================
+../../../../home/justin/miniconda3/envs/ai_env/lib/python3.10/site-packages/starlette/testclient.py:53
+  /home/justin/miniconda3/envs/ai_env/lib/python3.10/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+tests/test_spatial_solver.py::TestSpatialSolver::test_6x5_room_colliding_initial_guess_converges_zero_collision
+tests/test_spatial_solver.py::TestSpatialSolver::test_navmesh_worker_wasm_or_fallback
+  /home/justin/miniconda3/envs/ai_env/lib/python3.10/site-packages/scipy/optimize/_slsqp_py.py:435: RuntimeWarning: Values in x were outside bounds during a minimize step, clipping to bounds
+    fx = wrapped_fun(x)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+201 passed, 1 skipped, 3 warnings, 11 subtests passed in 126.03s (0:02:06)

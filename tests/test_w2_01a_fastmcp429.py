@@ -71,6 +71,9 @@ class Regression(unittest.TestCase):
     def test_tools_equal_baseline(self):
         for ns in gw.NAMESPACES:
             with self.subTest(ns=ns):
+                if ns in ("web", "web-read", "desktop", "3d_create"):   # M18-W2-01b: listed through BM25 search
+                    self.assertEqual(sorted(t["name"] for t in gw.list_tools(ns)), ["call_tool", "search_tools"])
+                    continue
                 self.assertEqual([gw.model_view(t) for t in sorted(gw.list_tools(ns), key=lambda t: t["name"])],
                                  [gw.model_view(t) for t in BEFORE[ns]["tools"]])
 

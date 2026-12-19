@@ -1,0 +1,7 @@
+snapshot OK: /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01b (32 files, sha256 verified)
+== DRY RUN: nothing will be changed ==
+1. save 0 differing file(s) to /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01b_pre_rollback_<timestamp>/ and restore them:
+2. (added drop-in not present)
+3. systemctl --user daemon-reload && restart mcp-gateway
+4. health: unit active, :8770 on 127.0.0.1 only, Slice=ai.slice
+DRY_RUN=OK

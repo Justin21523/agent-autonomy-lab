@@ -1,0 +1,183 @@
+diff --git a/mnt/c/ai_tools/mcp_gw_bak_m18_w2_01b/files/mnt/c/ai_tools/mcp-gateway/gateway.py b/mnt/c/ai_tools/mcp-gateway/gateway.py
+index 3deb277..62ef8d5 100644
+--- a/mnt/c/ai_tools/mcp_gw_bak_m18_w2_01b/files/mnt/c/ai_tools/mcp-gateway/gateway.py
++++ b/mnt/c/ai_tools/mcp-gateway/gateway.py
+@@ -9,6 +9,10 @@
+       (P3-9, 2026-12-18; .venv-mcp python, cwd = repo; runs as justin, NOT sandboxed -> SpokeBGuardMW confines path
+        arguments to the 3d-factory artifacts/games dirs and agent_work, ids to [A-Za-z0-9_.-], bridge host to loopback).
+       Rollback: cp gateway.py.bak_p39_3dfactory gateway.py && systemctl --user restart mcp-gateway
++  http://127.0.0.1:8770/mcp/3d_factory -> the same 28 Spoke B tools in one place (M18-W2-01b).
++Search transform (M18-W2-01b): web, web-read, desktop, 3d_create and 3d_factory list only search_tools + call_tool (BM25, top 5).
++  Real tool names stay directly callable; call_tool re-enters the same middleware (audit, allow list, Spoke B guard).
++  Rollback: agent-autonomy-lab/scripts/rollback_w2_01b_bm25.sh
+ Backends are lazy and per client: each Bearer token gets its own pw-mcp-gated instance (own browser, own W2 state);
+ the knowledge backend (rag-mcp, stateless) is also one instance per client. A dead backend (agent-run --timeout) is respawned on next use.
+ Host/Origin: only 127.0.0.1:<port> and localhost:<port> are accepted; anything else gets 421 before auth (M18-W2-01a, DNS rebinding).
+@@ -23,6 +27,8 @@ from fastmcp.exceptions import ToolError
+ from fastmcp.client.transports import StdioTransport
+ from fastmcp.server.providers.proxy import FastMCPProxy
+ from fastmcp.server.middleware import Middleware as FMiddleware
++from fastmcp import FastMCP
++from fastmcp.server.transforms.search import BM25SearchTransform, serialize_tools_for_output_markdown
+ from fastmcp.server.dependencies import get_http_request
+ from fastmcp.utilities.lifespan import combine_lifespans
+ from starlette.applications import Starlette
+@@ -42,7 +48,9 @@ if not TOKENS:
+ # `systemd-run --user --scope`, which needs the user-bus variables (found in B1: rag_search failed with "worker exited rc=1").
+ _UID = os.getuid()
+ BACKEND_ENV = {"HOME": os.path.expanduser("~"), "PATH": os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin"),
+-               "XDG_RUNTIME_DIR": f"/run/user/{_UID}", "DBUS_SESSION_BUS_ADDRESS": f"unix:path=/run/user/{_UID}/bus"}
++               "XDG_RUNTIME_DIR": f"/run/user/{_UID}", "DBUS_SESSION_BUS_ADDRESS": f"unix:path=/run/user/{_UID}/bus",
++               # M18-W2-01b zero cloud: no PyPI update check at FastMCP server start (the value must be "off", "false" is rejected), no telemetry
++               "FASTMCP_CHECK_FOR_UPDATES": "off", "FASTMCP_SHOW_SERVER_BANNER": "false", "HF_HUB_DISABLE_TELEMETRY": "1", "DO_NOT_TRACK": "1"}
+ SPOKEB_REPO = "/mnt/c/ai_projects/3d-factory"
+ SPOKEB_PY = f"{SPOKEB_REPO}/.venv-mcp/bin/python"
+ SPOKEB_BACKENDS = ("3d_create", "3d_game", "3d_world")
+@@ -68,6 +76,32 @@ GROUP_BACKEND = {"knowledge": "knowledge", "web": "web", "web-read": "web", "cre
+                  **{b: b for b in SPOKEB_BACKENDS}}
+ WEB_READ_TOOLS = {"browser_navigate", "browser_navigate_back", "browser_snapshot", "browser_take_screenshot",
+                   "browser_find", "browser_wait_for", "browser_tabs", "browser_close"}
++SYNTH_TOOLS = {"search_tools", "call_tool"}
++# What each compressed namespace holds: the only hint a model gets before it searches.
++SEARCH_HINTS = {
++    "web": "browser automation tools (sandboxed Playwright: open pages, snapshot, click, type, screenshot, tabs)",
++    "web-read": "read-only web browsing tools (open a page, accessibility-tree snapshot, screenshot, find text)",
++    "desktop": "GUI tools for the isolated sandbox desktop (screenshot, accessibility tree, windows, click, type)",
++    "3d_create": "the Spoke B 3D asset factory (search published 3D assets, asset generation jobs, QC/diagnose/repair, rig and motion, VRM, export)",
++    "3d_factory": "the Spoke B 3D factory: published 3D asset search, asset jobs, QC, rig and motion; game gates (GLB validation, spatial layout, "
++                  "physics preflight, deterministic gates, engine import); open-world blueprint, terrain, bake and walkthrough",
++}
++
++
++def compact_markdown(tools):
++    """FastMCP's markdown serializer without the "Returns" block (proxied tools only say `value (object)` there)."""
++    return serialize_tools_for_output_markdown([t.model_copy(update={"output_schema": None}) for t in tools])
++
++
++class GatewaySearch(BM25SearchTransform):
++    """Stock BM25 ranking; only the search tool's description names what the namespace holds."""
++    def __init__(self, hint):
++        super().__init__(max_results=5, search_result_serializer=compact_markdown)
++        self.hint = hint
++
++    def _make_search_tool(self):
++        return super()._make_search_tool().model_copy(update={"description":
++            f"Search {self.hint}. Returns matching tool definitions; then run one with call_tool(name, arguments)."})
+ 
+ 
+ def current_client():
+@@ -100,36 +134,58 @@ def audit(rec):
+         print("audit write failed:", e, file=sys.stderr)
+ 
+ 
++def request_client():
++    try:
++        return get_http_request().scope.get("mcp_client", "?")
++    except Exception:
++        return "?"
++
++
++def call_target(context):
++    """Tool name requested through call_tool (model supplied, so truncated), else None."""
++    if getattr(context.message, "name", "") != "call_tool":
++        return None
++    args = getattr(context.message, "arguments", None) or {}
++    return str(args.get("name", ""))[:80]
++
++
+ class AuditMW(FMiddleware):
+     def __init__(self, group, allow=None):
+-        self.group = group; self.allow = allow
++        self.group = group; self.allow = allow; self.compressed = group in SEARCH_HINTS
+ 
+     async def on_list_tools(self, context, call_next):
+         tools = await call_next(context)
+-        return [t for t in tools if t.name in self.allow] if self.allow is not None else tools
++        if self.allow is None:
++            return tools
++        return [t for t in tools if t.name in self.allow or (self.compressed and t.name in SYNTH_TOOLS)]
+ 
+     async def on_call_tool(self, context, call_next):
+         t0 = time.time(); ok = False
+-        try:
+-            client = get_http_request().scope.get("mcp_client", "?")
+-        except Exception:
+-            client = "?"
++        client = request_client()
+         args = getattr(context.message, "arguments", None) or {}
+-        if self.allow is not None and getattr(context.message, "name", "") not in self.allow:
+-            audit({"ts": round(t0, 3), "iso": time.strftime("%FT%T", time.localtime(t0)), "client": client, "group": self.group,
+-                   "tool": getattr(context.message, "name", "?"), "args_sha256": "-", "duration_ms": 0, "ok": False, "denied": "not in allowed set"})
+-            raise ToolError(f"tool not available in group {self.group}")
++        name = getattr(context.message, "name", "?")
++        target = call_target(context)
++        rec = {"ts": round(t0, 3), "iso": time.strftime("%FT%T", time.localtime(t0)), "client": client, "group": self.group, "tool": name}
++        if target is not None:
++            rec["target"] = target
++        if self.allow is not None and not (self.compressed and name == "search_tools"):
++            wanted = target if (self.compressed and target is not None) else name
++            if wanted not in self.allow:
++                audit({**rec, "args_sha256": "-", "duration_ms": 0, "ok": False, "denied": "not in allowed set"})
++                raise ToolError(f"tool not available in group {self.group}")
+         digest = hashlib.sha256(json.dumps(args, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+-        key = (GROUP_BACKEND.get(self.group, self.group), client)
+-        INFLIGHT[key] = INFLIGHT.get(key, 0) + 1
++        backends_used = SPOKEB_BACKENDS if self.group == "3d_factory" else (GROUP_BACKEND.get(self.group, self.group),)
++        keys = [(b, client) for b in backends_used]
++        for key in keys:
++            INFLIGHT[key] = INFLIGHT.get(key, 0) + 1
+         try:
+             res = await call_next(context)
+             ok = not getattr(res, "is_error", False)
+             return res
+         finally:
+-            INFLIGHT[key] = INFLIGHT.get(key, 1) - 1; LAST[key] = time.monotonic()
+-            audit({"ts": round(t0, 3), "iso": time.strftime("%FT%T", time.localtime(t0)), "client": client, "group": self.group,
+-                   "tool": getattr(context.message, "name", "?"), "args_sha256": digest, "duration_ms": int((time.time() - t0) * 1000), "ok": ok})
++            for key in keys:
++                INFLIGHT[key] = INFLIGHT.get(key, 1) - 1; LAST[key] = time.monotonic()
++            audit({**rec, "args_sha256": digest, "duration_ms": int((time.time() - t0) * 1000), "ok": ok})
+ 
+ 
+ # ---- P3-9: Spoke B argument guard (the 3d-factory servers run as justin, outside the agent-exec sandbox) ----
+@@ -173,9 +229,10 @@ class SpokeBGuardMW(FMiddleware):
+             except Exception:
+                 client = "?"
+             t0 = time.time()
++            target = call_target(context)
+             audit({"ts": round(t0, 3), "iso": time.strftime("%FT%T", time.localtime(t0)), "client": client, "group": self.group,
+-                   "tool": getattr(context.message, "name", "?"), "args_sha256": "-", "duration_ms": 0, "ok": False,
+-                   "denied": "; ".join(bad)[:300]})
++                   "tool": getattr(context.message, "name", "?"), **({} if target is None else {"target": target}),
++                   "args_sha256": "-", "duration_ms": 0, "ok": False, "denied": "; ".join(bad)[:300]})
+             raise ToolError(f"denied by gateway ({self.group}): " + "; ".join(bad)[:300])
+         return await call_next(context)
+ 
+@@ -185,6 +242,19 @@ def make_proxy(group, backend, allow=None):
+     p.add_middleware(AuditMW(group, allow))
+     if backend in SPOKEB_BACKENDS:
+         p.add_middleware(SpokeBGuardMW(group))
++    if group in SEARCH_HINTS:
++        p.add_transform(GatewaySearch(SEARCH_HINTS[group]))
++    return p
++
++
++def make_factory():
++    """M18-W2-01b: one server over the three Spoke B backends (28 unique names), same middleware order as the single ones."""
++    p = FastMCP("gateway-3d_factory")
++    for b in SPOKEB_BACKENDS:
++        p.mount(FastMCPProxy(client_factory=lambda b=b: backend_client(b), name=f"gateway-{b}"))
++    p.add_middleware(AuditMW("3d_factory"))
++    p.add_middleware(SpokeBGuardMW("3d_factory"))
++    p.add_transform(GatewaySearch(SEARCH_HINTS["3d_factory"]))
+     return p
+ 
+ 
+@@ -372,6 +442,7 @@ REAL_TOOLS = {"screenshot", "a11y_tree", "list_windows", "find", "click", "type_
+ real_app = make_proxy("real", "real", REAL_TOOLS).http_app(path="/mcp/real", stateless_http=True)
+ r_app = make_proxy("web-read", "web", WEB_READ_TOOLS).http_app(path="/mcp/web-read", stateless_http=True)
+ sb_apps = [make_proxy(b, b).http_app(path=f"/mcp/{b}", stateless_http=True) for b in SPOKEB_BACKENDS]   # P3-9: /mcp/3d_create|3d_game|3d_world
++sb_apps.append(make_factory().http_app(path="/mcp/3d_factory", stateless_http=True))
+ inner = Starlette(routes=[*k_app.routes, *w_app.routes, *r_app.routes, *c_app.routes, *g_app.routes, *d_app.routes, *real_app.routes,
+                           *[r for a in sb_apps for r in a.routes]],
+                   lifespan=combine_lifespans(backends, k_app.lifespan, w_app.lifespan, r_app.lifespan, c_app.lifespan, g_app.lifespan, d_app.lifespan, real_app.lifespan,

@@ -1,0 +1,13 @@
+{
+ "processes_traced": 3882,
+ "inet_connects": 12,
+ "external": [],
+ "proxy_sink": [
+  {
+   "exe": "python",
+   "count": 3
+  }
+ ],
+ "dns": [],
+ "violations": 1
+}
