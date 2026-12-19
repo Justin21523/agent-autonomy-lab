@@ -8,7 +8,7 @@
 - **追加 8b-3（`CPUWeight`，§11）**：安全類門檻 PASS，iq3s 門檻仍然 **FAIL（42.7 \< 45.27）**，CURRENT\_STATE 仍然不更新  
 - **追加 8b-4（`MemoryLow` 14G→32G＋固定暖機，§12）**：併發短探針 **46.0 ≥ 45.27 PASS**；但 iq3s 常駐 ≥32 GiB、PSI≈0、無併發高上下文 ≥50 三項 **FAIL**，CURRENT\_STATE 仍然不更新  
 - **追加 8b-5（保留 `--cache-none`＋ComfyUI `MemoryHigh=9G`，§13）**：iq3s 卡頓 −86%、併發短探針 **47.7**（有 Blender 47.6）；代價是 H3 \+6.9%，桌面與 zram 指標沒有改善。依指示**暫不更新** CURRENT\_STATE，等定案  
-- **追加 8b-6（ComfyUI `MemoryHigh` 9G→13G，§14）**：H3 回到 94.47 s（比 8b-5 快 5.1%），但 iq3s 卡頓 133 s、併發短探針 **44.1 \< 45.27 FAIL**；這輪起跑時桌面多占 3.4 GiB，是無法排除的干擾。三組裡只有 9G 通過 iq3s 門檻。依指示**暫不更新** CURRENT\_STATE
+- **追加 8b-6（ComfyUI `MemoryHigh` 9G→13G，§14）**：H3 回到 94.47 s（比 8b-5 快 5.1%），但 iq3s 卡頓 133 s、併發短探針 **44.1 \< 45.27 FAIL**；這輪起跑時桌面多占 3.4 GiB，是無法排除的干擾。三組裡只有 9G 通過 iq3s 門檻。依指示**暫不更新** CURRENT\_STATE  
 - **定案（§15，2026-12-19）**：雙架構師拍板 ComfyUI `MemoryHigh=9G`，實機已改回 9G；保留 `--cache-none`、ai.slice 54G、MemoryLow 32G（5 層）、CPUWeight 1000／50。**D8b 結案**，CURRENT\_STATE 已同步更新
 
 ## 0\. 總表
@@ -752,35 +752,36 @@ iq3s 的起點和 8b-5 完全相同。**不同的是桌面**：8b-5 在凌晨跑
 - 生效中：8b-1 `--cache-none`、8b-2 ai.slice 54G、8b-3 CPUWeight 1000／50、8b-4 MemoryLow 32G（5 層）、**8b-6 ComfyUI MemoryHigh=13G**。  
 - 改回 9G：把 `ai-comfyui.service.d/zz-d8b-slice.conf` 的 `MemoryHigh=13G` 改回 `9G`，再做 `daemon-reload`，不用重啟服務。  
 - 全部回滾：`scripts/rollback_d8b.sh`（dry-run 仍然列出 14 個 `rm -f`）。
+
 ---
 
-## 15. 定案紀錄（2026-12-19，D8b 結案）
+## 15\. 定案紀錄（2026-12-19，D8b 結案）
 
 雙架構師看完 8b-4／8b-5／8b-6 三組對照後拍板：**`MemoryHigh=9G`，不選 13G，不需重跑**。
 
 ### 15.1 定案設定（實機已套用並驗證）
 
 | 項目 | 定案值 | 實機驗證 |
-| :-- | :-- | :-- |
+| :---- | :---- | :---- |
 | ComfyUI `--cache-none`（8b-1） | 保留 | cmdline 帶 `--cache-none` |
-| `ai.slice`（8b-2） | `MemoryMax=54G`、`MemoryHigh=50G` | `memory.max` = 57982058496 |
+| `ai.slice`（8b-2） | `MemoryMax=54G`、`MemoryHigh=50G` | `memory.max` \= 57982058496 |
 | `MemoryLow`（8b-4，5 層：`user.slice`／`user-1000.slice`／`user@1000.service`／`ai.slice`／`ai-llm-iq3s`） | 32G | 5 層 `memory.low` 都是 34359738368 |
 | `CPUWeight`（8b-3） | iq3s 與其他 5 個 LLM profile 1000、`mcp-gateway` 50 | iq3s `cpu.weight` 1000、gateway 50 |
-| ComfyUI `MemoryHigh`（8b-5） | **9G** | `memory.high` = **9663676416** |
+| ComfyUI `MemoryHigh`（8b-5） | **9G** | `memory.high` \= **9663676416** |
 
-- 從 8b-6 的 13G 改回 9G 時，只改了 `zz-d8b-slice.conf` 的一行並加註記，再做 `daemon-reload`。**沒有重啟服務、沒有重跑壓測**。`ai-comfyui`、`ai-llm-iq3s`、`mcp-gateway`、`ai-llm-sidecar` 四個服務都是 `active`。
+- 從 8b-6 的 13G 改回 9G 時，只改了 `zz-d8b-slice.conf` 的一行並加註記，再做 `daemon-reload`。**沒有重啟服務、沒有重跑壓測**。`ai-comfyui`、`ai-llm-iq3s`、`mcp-gateway`、`ai-llm-sidecar` 四個服務都是 `active`。  
 - 定案版的 conf 存放在 `evidence_d8b/units_applied/`。全部回滾用 `scripts/rollback_d8b.sh`；pre-D8b 備份在 `/mnt/c/ai_tools/d8b_slice_bak_20261218/`。
 
 ### 15.2 定案依據（8b-5 數據）
 
-- 安全面全過：`oom_kill`、oomd、kernel OOM、Xid 都是 0；ai.slice 峰值 40.07 GiB（上限 54G）；plasmashell 全程存活。
-- iq3s 卡頓 11.6 s（8b-4 是 81.4 s）；32K–64K 長文 18/18 都回 HTTP 200。
+- 安全面全過：`oom_kill`、oomd、kernel OOM、Xid 都是 0；ai.slice 峰值 40.07 GiB（上限 54G）；plasmashell 全程存活。  
+- iq3s 卡頓 11.6 s（8b-4 是 81.4 s）；32K–64K 長文 18/18 都回 HTTP 200。  
 - H3 18/18 success，中位數 99.56 s（+6.9%）。這個代價已被接受。
 
 ### 15.3 誠實記帳：還沒達到的部分
 
-- **32K 內的併發 decode 中位數是 47.7 tok/s**（沒有 Blender 時 48.8），**距離 50 tok/s 還差 2.3 tok/s**。
-- 無併發時的 S-Decode 實測 **50.3 tok/s**（49.6／50.3／50.8）。固定暖機時 36K–74K 長文的 decode：8b-6 是 50.0–52.4，8b-5 是 50.2–51.2。
-- 無併發的高上下文（74K／149K／229K）是 49.8／48.6／46.0，沒有達到 ≥ 50（§12.4，這是計算瓶頸，不是記憶體）。
-- 這些缺口**交給下一張工單 `M18-ENGINE-CHECK`**（包含 Strata 參數檢核）處理；必要時再走 Plan B（CCD 隔離）。
+- **32K 內的併發 decode 中位數是 47.7 tok/s**（沒有 Blender 時 48.8），**距離 50 tok/s 還差 2.3 tok/s**。  
+- 無併發時的 S-Decode 實測 **50.3 tok/s**（49.6／50.3／50.8）。固定暖機時 36K–74K 長文的 decode：8b-6 是 50.0–52.4，8b-5 是 50.2–51.2。  
+- 無併發的高上下文（74K／149K／229K）是 49.8／48.6／46.0，沒有達到 ≥ 50（§12.4，這是計算瓶頸，不是記憶體）。  
+- 這些缺口**交給下一張工單 `M18-ENGINE-CHECK`**（包含 Strata 參數檢核）處理；必要時再走 Plan B（CCD 隔離）。  
 - 桌面 `app.slice` ≥ 10 GiB、zram 不衝到 7G/8G 這兩項沒有達成。**`zram 8G → 16G` 另案評估**。
