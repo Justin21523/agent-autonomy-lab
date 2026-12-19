@@ -1,0 +1,19 @@
+test_bad_token_401 (__main__.Auth) ... ok
+test_no_token_401 (__main__.Auth) ... ok
+test_real_desktop_still_gated (__main__.Auth) ... ok
+test_421_comes_before_auth (__main__.HostOrigin) ... ok
+test_forged_host_421 (__main__.HostOrigin) ... ok
+test_forged_origin_421 (__main__.HostOrigin) ... ok
+test_legit_host_and_origin_200 (__main__.HostOrigin) ... ok
+test_cgroup (__main__.RedLines) ... ok
+test_listen_loopback_only (__main__.RedLines) ... ok
+test_versions (__main__.RedLines) ... ok
+test_allow_filter_still_denies (__main__.Regression) ... ok
+test_call_spoke_b_through_gateway (__main__.Regression) ... ok
+test_spoke_b_guard_still_denies (__main__.Regression) ... ok
+test_tools_equal_baseline (__main__.Regression) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.156s
+
+OK

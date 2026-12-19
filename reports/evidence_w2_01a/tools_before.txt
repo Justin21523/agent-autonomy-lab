@@ -1,0 +1,10 @@
+knowledge  tools=  4 json_chars=  1989 schema_chars=   930 est_tokens=  497
+web        tools= 25 json_chars= 22669 schema_chars= 14967 est_tokens= 5667
+web-read   tools=  8 json_chars=  7228 schema_chars=  4508 est_tokens= 1807
+create     tools= 10 json_chars=  6264 schema_chars=  2196 est_tokens= 1566
+game       tools=  4 json_chars=  2559 schema_chars=   937 est_tokens=  640
+desktop    tools= 14 json_chars=  7742 schema_chars=  5115 est_tokens= 1936
+3d_create  tools= 17 json_chars= 11161 schema_chars=  6270 est_tokens= 2790
+3d_game    tools=  6 json_chars=  4157 schema_chars=  2503 est_tokens= 1039
+3d_world   tools=  5 json_chars=  1932 schema_chars=  1066 est_tokens=  483
+total tools = 93 | spoke B = 28

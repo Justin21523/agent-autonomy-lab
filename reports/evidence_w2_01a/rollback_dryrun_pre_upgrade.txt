@@ -1,0 +1,11 @@
+snapshot OK: /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01a (sha256 verified, venv fastmcp 4.2.7)
+current venv fastmcp: 4.2.7
+== DRY RUN: nothing will be changed ==
+1. systemctl --user stop mcp-gateway
+2. move current venv and gateway.py requirements.lock.txt to /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01a_pre_rollback_<timestamp>/
+3. restore gateway.py from snapshot (unchanged now)
+3. restore requirements.lock.txt from snapshot (unchanged now)
+3. restore venv/ from snapshot
+4. systemctl --user start mcp-gateway
+5. health: unit active, :8770 on 127.0.0.1 only, Slice=ai.slice, venv 4.2.7, tools/list equals /mnt/c/ai_projects/agent-autonomy-lab/reports/evidence_w2_01a/tools_before.json
+DRY_RUN=OK

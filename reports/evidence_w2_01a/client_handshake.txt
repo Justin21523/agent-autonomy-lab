@@ -1,0 +1,3 @@
+client fastmcp 4.1.8 mcp 2.3.0
+127.0.0.1 initialize+tools/list OK {'knowledge': 4, 'web': 25, 'web-read': 8, 'create': 10, 'game': 4, 'desktop': 14, '3d_create': 17, '3d_game': 6, '3d_world': 5} total 93
+localhost initialize+tools/list OK {'knowledge': 4, 'web': 25, 'web-read': 8, 'create': 10, 'game': 4, 'desktop': 14, '3d_create': 17, '3d_game': 6, '3d_world': 5} total 93

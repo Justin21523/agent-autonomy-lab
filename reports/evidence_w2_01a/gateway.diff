@@ -1,0 +1,54 @@
+--- /mnt/c/ai_tools/mcp_gw_bak_m18_w2_01a/tree/gateway.py	2026-12-18 09:52:34.000000000 +0800
++++ /mnt/c/ai_tools/mcp-gateway/gateway.py	2026-12-19 20:28:06.224476064 +0800
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""mcp-gateway: local Streamable-HTTP MCP gateway (FastMCP 4.2.7 proxies).
++"""mcp-gateway: local Streamable-HTTP MCP gateway (FastMCP 4.2.9 proxies).
+   http://127.0.0.1:8770/mcp/knowledge -> rag-mcp (stdio, read-only; gpu-lease behaviour unchanged)
+   http://127.0.0.1:8770/mcp/web       -> pw-mcp-gated (stdio; W2 gate + sandbox; raw playwright is NOT exposed)
+   http://127.0.0.1:8770/mcp/create    -> blender_mcp.py (B2a; 6 tools; agent-exec sandbox, render under gpu-lease BATCH on the RTX 5080)
+@@ -11,6 +11,7 @@
+       Rollback: cp gateway.py.bak_p39_3dfactory gateway.py && systemctl --user restart mcp-gateway
+ Backends are lazy and per client: each Bearer token gets its own pw-mcp-gated instance (own browser, own W2 state);
+ the knowledge backend (rag-mcp, stateless) is also one instance per client. A dead backend (agent-run --timeout) is respawned on next use.
++Host/Origin: only 127.0.0.1:<port> and localhost:<port> are accepted; anything else gets 421 before auth (M18-W2-01a, DNS rebinding).
+ Auth: per-client Bearer tokens (env MCP_GW_TOKEN_<CLIENT>), loaded from the systemd EnvironmentFile (never logged).
+ Audit: one JSONL line per tools/call in /mnt/c/ai_projects/agent_audit/gateway_YYYYMMDD.jsonl:
+   ts, client, group, tool, args_sha256, duration_ms, ok  (argument text is never written)."""
+@@ -216,6 +217,27 @@
+         return False
+ 
+ 
++class HostOriginASGI:
++    """M18-W2-01a: DNS-rebinding guard, outermost layer. http_app() leaves FastMCP's own guard off, and that guard answers a bad
++    Origin with 403 and ignores ports, so the exact allowlist lives here. No Origin header = non-browser client = allowed."""
++    HOSTS = frozenset(f"{h}:{PORT}".encode() for h in ("127.0.0.1", "localhost"))
++    ORIGINS = frozenset(b"http://" + h for h in HOSTS)
++
++    def __init__(self, app): self.app = app
++
++    async def __call__(self, scope, receive, send):
++        if scope["type"] == "lifespan":
++            return await self.app(scope, receive, send)
++        headers = scope.get("headers", [])
++        hosts = [v.lower() for k, v in headers if k == b"host"]
++        origins = [v.lower() for k, v in headers if k == b"origin"]
++        if len(hosts) != 1 or hosts[0] not in self.HOSTS or any(o not in self.ORIGINS for o in origins):
++            if scope["type"] != "http":
++                return await send({"type": "websocket.close", "code": 1008})
++            return await JSONResponse({"error": "misdirected request"}, status_code=421)(scope, receive, send)
++        return await self.app(scope, receive, send)
++
++
+ class AuthASGI:
+     def __init__(self, app): self.app = app
+ 
+@@ -354,7 +376,7 @@
+                           *[r for a in sb_apps for r in a.routes]],
+                   lifespan=combine_lifespans(backends, k_app.lifespan, w_app.lifespan, r_app.lifespan, c_app.lifespan, g_app.lifespan, d_app.lifespan, real_app.lifespan,
+                                              *[a.lifespan for a in sb_apps]))
+-app = AuthASGI(inner)
++app = HostOriginASGI(AuthASGI(inner))
+ 
+ if __name__ == "__main__":
+     uvicorn.run(app, host=HOST, port=PORT, log_level="warning", lifespan="on")
