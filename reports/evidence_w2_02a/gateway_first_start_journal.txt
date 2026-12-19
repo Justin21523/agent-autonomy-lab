@@ -1,0 +1,18 @@
+12月 20 00:41:22 justin-Computer systemd[3278]: Started hermes-gateway.service - Hermes Agent Gateway - Messaging Platform Integration.
+12月 20 00:41:23 justin-Computer hermes[886472]: ⚠ A previous `hermes update` pulled new code but did not restart running gateways.
+12月 20 00:41:23 justin-Computer hermes[886472]:   Gateways may still be serving pre-update modules (mixed sys.modules).
+12月 20 00:41:23 justin-Computer hermes[886472]:   Run `hermes update` or `hermes gateway restart`.
+12月 20 00:41:25 justin-Computer hermes[886472]: ┌─────────────────────────────────────────────────────────┐
+12月 20 00:41:25 justin-Computer hermes[886472]: │           ☤ Hermes Gateway Starting...                 │
+12月 20 00:41:25 justin-Computer hermes[886472]: ├─────────────────────────────────────────────────────────┤
+12月 20 00:41:25 justin-Computer hermes[886472]: │  Messaging platforms + cron scheduler                    │
+12月 20 00:41:25 justin-Computer hermes[886472]: │  Press Ctrl+C to stop                                   │
+12月 20 00:41:25 justin-Computer hermes[886472]: └─────────────────────────────────────────────────────────┘
+12月 20 00:41:26 justin-Computer hermes[886472]: 2026-12-20 00:41:26,239 WARNING gateway.run: profile 'ailocal' is standalone (gateway.standalone: true); not served by this gateway. gateway.standalone is a temporary compatibility shim while multiplexing gaps ar
+12月 20 00:41:26 justin-Computer hermes[886472]: 2026-12-20 00:41:26,329 WARNING tools.mcp.client: MCP server 'pw': 'connect_timeout' is deprecated and will be removed in a future release (internal defaults are recommended)
+12月 20 00:41:26 justin-Computer hermes[886472]: 2026-12-20 00:41:26,329 WARNING tools.mcp.client: MCP server 'kwin': 'connect_timeout' is deprecated and will be removed in a future release (internal defaults are recommended)
+12月 20 00:41:26 justin-Computer hermes[886472]: 2026-12-20 00:41:26,330 WARNING tools.mcp.client: MCP server 'rag': 'connect_timeout' is deprecated and will be removed in a future release (internal defaults are recommended)
+12月 20 00:41:26 justin-Computer sudo[886584]: pam_unix(sudo:session): session opened for user root(uid=0) by justin(uid=1000)
+12月 20 00:41:26 justin-Computer sudo[886584]: justin :  PWD=/home/justin/.hermes/workspaces/sandbox ; USER=root ; COMMAND=/usr/local/sbin/agent-exec --net --timeout 3600 -- /mnt/c/ai_tools/agent/playwright/pw-mcp-inner.sh
+12月 20 00:41:27 justin-Computer hermes[886472]: 2026-12-20 00:41:27,615 WARNING agent.skill_commands: Skill 'plan' generates slash command '/plan' which collides with a core Hermes command; skipping auto-registration. Use '/skill plan' instead.
+12月 20 00:41:27 justin-Computer hermes[886472]: 2026-12-20 00:41:27,636 WARNING hermes_cli.commands: Discord /skill: 'reports' (from '/reports') collides on its 32-char clamp with a reserved gateway command name 'reports' — the skill will not appear in the /sk

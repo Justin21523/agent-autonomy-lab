@@ -10,6 +10,7 @@ ROOT=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
 AUDIT_TOOL=/mnt/c/ai_projects/3d-factory/scripts/net_tree_audit.py
 OUT=${1:-$ROOT/agent_work/w2_hermes_3d_smoke/$(date +%Y%m%d_%H%M%S)}
 mkdir -p "$OUT" || exit 2
+rm -f "$OUT/rc"    # M18-W2-02a: a stale rc from a reused output dir ended the trace after 5 s
 # The raw trace holds loopback payloads (Bearer tokens), so it lives in a private temp dir and is always removed.
 TMP=$(mktemp -d) || exit 2
 trap 'rm -rf "$TMP"' EXIT
@@ -37,6 +38,11 @@ RC=$(cat "$OUT/rc" 2>/dev/null || echo 124)
 echo "hermes rc=$RC"
 cat "$OUT/hermes_stdout.txt"
 python3 "$AUDIT_TOOL" "$TMP/hermes.trace" >"$OUT/net_audit.json"; NET=$?
+# M18-W2-02a: execve audit from the same raw trace (only counts are kept): Hermes must never call `gh auth token`.
+EXECS=$(grep -cE 'execve\("' "$TMP/hermes.trace")
+GH_ANY=$(grep -cE 'execve\("([^"]*/)?gh", ' "$TMP/hermes.trace")
+GH_TOKEN_CALLS=$(grep -E 'execve\("' "$TMP/hermes.trace" | grep -cE '"([^"]*/)?gh", "auth", "token"|gh auth token')
+printf '{"execve_lines": %d, "gh_execs": %d, "gh_auth_token": %d}\n' "$EXECS" "$GH_ANY" "$GH_TOKEN_CALLS" | tee "$OUT/exec_audit.json"
 
 python3 - "$LOG" "$START" "$OUT" "$RC" "$NET" <<'PY'
 import json, sys
@@ -51,7 +57,8 @@ checks = {"hermes_exit_0": rc == 0,
           "client=hermes-local call_tool": "call_tool" in ok,
           "search_3d_assets ok": "search_3d_assets" in ok,
           "run_deterministic_gates ok": "run_deterministic_gates" in ok,
-          "zero external traffic": net == 0}
+          "zero external traffic": net == 0,
+          "zero `gh auth token` execve": (lambda e: e["execve_lines"] > 0 and e["gh_auth_token"] == 0)(json.load(open(f"{out}/exec_audit.json")))}
 for k, v in checks.items():
     print(f"{'PASS' if v else 'FAIL'}  {k}")
 print("audit records:", [(r["tool"], r.get("target"), r["ok"]) for r in recs])

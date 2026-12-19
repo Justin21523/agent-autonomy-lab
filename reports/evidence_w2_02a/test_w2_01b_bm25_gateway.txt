@@ -1,0 +1,17 @@
+test_allowed_call_through_call_tool_is_audited (__main__.Audited.test_allowed_call_through_call_tool_is_audited) ... ok
+test_compressed_list_only_search_and_call (__main__.Listing.test_compressed_list_only_search_and_call) ... ok
+test_every_hidden_tool_is_searchable (__main__.Listing.test_every_hidden_tool_is_searchable) ... ok
+test_small_namespaces_unchanged (__main__.Listing.test_small_namespaces_unchanged) ... ok
+test_web_read_search_never_reveals_write_tools (__main__.Listing.test_web_read_search_never_reveals_write_tools) ... ok
+test_desktop_allow_list (__main__.NoBypass.test_desktop_allow_list) ... ok
+test_spoke_b_guard (__main__.NoBypass.test_spoke_b_guard) ... ok
+test_spoke_b_guard_arguments_as_json_string (__main__.NoBypass.test_spoke_b_guard_arguments_as_json_string) ... ok
+test_spoke_b_guard_direct_hidden_name (__main__.NoBypass.test_spoke_b_guard_direct_hidden_name) ... ok
+test_synthetic_tools_cannot_recurse (__main__.NoBypass.test_synthetic_tools_cannot_recurse) ... ok
+test_web_read_allow_list (__main__.NoBypass.test_web_read_allow_list) ... ok
+test_web_read_direct_hidden_name (__main__.NoBypass.test_web_read_direct_hidden_name) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.800s
+
+OK

@@ -1,0 +1,13 @@
+restore sha rc=0 mismatches=0 files=318586 symlinks=3273/3273
+backup: /home/justin/.hermes.bak_w2_02a_20261220_003410
+checksums OK
+would run: systemctl --user stop hermes-gateway.service tool-factory-bot.service openclaw-relay.path openclaw-relay.timer ws-watch.timer
+would run: /mnt/c/ai_tools/mcp-gateway/reload-clients
+would run: mv /home/justin/.hermes /home/justin/.hermes.failed_w2_02a_20261220_003524
+would run: cp -a /home/justin/.hermes.bak_w2_02a_20261220_003410/hermes /home/justin/.hermes
+would run: cp -a /home/justin/.hermes.bak_w2_02a_20261220_003410/outside/systemd/. /home/justin/.config/systemd/user/
+would run: cp -a /home/justin/.hermes.bak_w2_02a_20261220_003410/outside/bin/. /home/justin/.local/bin/
+would run: systemctl --user daemon-reload
+would run: systemctl --user start hermes-gateway.service tool-factory-bot.service openclaw-relay.path openclaw-relay.timer ws-watch.timer
+rollback done (dry-run=1)
+rehearsal dir removed

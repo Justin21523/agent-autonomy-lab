@@ -1,0 +1,9 @@
+{
+ "processes_traced": 198,
+ "inet_connects": 3,
+ "external": [],
+ "proxy_sink": [],
+ "udp_route_probes": 1,
+ "dns": [],
+ "violations": 0
+}

@@ -1,0 +1,128 @@
+{
+ "web-read": {
+  "result_chars": 1396,
+  "upstream_requests_for_one_client_request": 2,
+  "usage_reported_to_client": 1769,
+  "wire": [
+   {
+    "diff": [
+     {
+      "path": ".model",
+      "client": "llm-local/iq3s",
+      "engine": "qwen-local"
+     },
+     {
+      "path": ".reasoning_effort",
+      "client": "<absent>",
+      "engine": "none"
+     }
+    ],
+    "n_messages": 3,
+    "roles": [
+     "user",
+     "assistant",
+     "tool"
+    ],
+    "appended": [],
+    "first_messages_unchanged": true
+   },
+   {
+    "diff": [
+     {
+      "path": ".model",
+      "client": "llm-local/iq3s",
+      "engine": "qwen-local"
+     },
+     {
+      "path": ".reasoning_effort",
+      "client": "<absent>",
+      "engine": "none"
+     }
+    ],
+    "n_messages": 4,
+    "roles": [
+     "user",
+     "assistant",
+     "tool",
+     "user"
+    ],
+    "appended": [
+     "[SIDECAR_RECOVERY] Your previous tool call tool_call(0 chars) hit max_tokens and its JSON arguments were truncated, so it was discarded and NOT executed. Do NOT retry a full-file write. Re-issue the c"
+    ],
+    "first_messages_unchanged": true
+   }
+  ],
+  "each_wire_body_to_8080": [
+   847,
+   922
+  ],
+  "with_max_tokens_64_via_8082": {
+   "upstream_requests": 1,
+   "prompt_tokens": 847
+  },
+  "original_to_8080": 854
+ },
+ "web": {
+  "result_chars": 1865,
+  "upstream_requests_for_one_client_request": 2,
+  "usage_reported_to_client": 2037,
+  "wire": [
+   {
+    "diff": [
+     {
+      "path": ".model",
+      "client": "llm-local/iq3s",
+      "engine": "qwen-local"
+     },
+     {
+      "path": ".reasoning_effort",
+      "client": "<absent>",
+      "engine": "none"
+     }
+    ],
+    "n_messages": 3,
+    "roles": [
+     "user",
+     "assistant",
+     "tool"
+    ],
+    "appended": [],
+    "first_messages_unchanged": true
+   },
+   {
+    "diff": [
+     {
+      "path": ".model",
+      "client": "llm-local/iq3s",
+      "engine": "qwen-local"
+     },
+     {
+      "path": ".reasoning_effort",
+      "client": "<absent>",
+      "engine": "none"
+     }
+    ],
+    "n_messages": 4,
+    "roles": [
+     "user",
+     "assistant",
+     "tool",
+     "user"
+    ],
+    "appended": [
+     "[SIDECAR_RECOVERY] Your previous tool call tool_call(0 chars) hit max_tokens and its JSON arguments were truncated, so it was discarded and NOT executed. Do NOT retry a full-file write. Re-issue the c"
+    ],
+    "first_messages_unchanged": true
+   }
+  ],
+  "each_wire_body_to_8080": [
+   981,
+   1056
+  ],
+  "with_max_tokens_64_via_8082": {
+   "upstream_requests": 1,
+   "prompt_tokens": 981
+  },
+  "original_to_8080": 988
+ }
+}

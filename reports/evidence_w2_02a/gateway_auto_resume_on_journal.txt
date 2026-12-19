@@ -1,0 +1,23 @@
+12月 20 00:42:04 justin-Computer systemd[3278]: Stopping hermes-gateway.service - Hermes Agent Gateway - Messaging Platform Integration...
+12月 20 00:42:05 justin-Computer hermes[886472]: 2026-12-20 00:42:05,230 WARNING gateway.run: Shutdown context: signal=SIGTERM under_systemd=yes supervisor=systemd parent_pid=3278 parent_name=systemd loadavg_1m=1.70
+12月 20 00:42:08 justin-Computer sudo[886584]: pam_unix(sudo:session): session closed for user root
+12月 20 00:42:09 justin-Computer systemd[3278]: Stopped hermes-gateway.service - Hermes Agent Gateway - Messaging Platform Integration.
+12月 20 00:42:09 justin-Computer systemd[3278]: hermes-gateway.service: Consumed 8.532s CPU time over 46.756s wall clock time, 547.9M memory peak.
+12月 20 00:42:09 justin-Computer systemd[3278]: Started hermes-gateway.service - Hermes Agent Gateway - Messaging Platform Integration.
+12月 20 00:42:10 justin-Computer hermes[887120]: ⚠ A previous `hermes update` pulled new code but did not restart running gateways.
+12月 20 00:42:10 justin-Computer hermes[887120]:   Gateways may still be serving pre-update modules (mixed sys.modules).
+12月 20 00:42:10 justin-Computer hermes[887120]:   Run `hermes update` or `hermes gateway restart`.
+12月 20 00:42:11 justin-Computer hermes[887120]: ┌─────────────────────────────────────────────────────────┐
+12月 20 00:42:11 justin-Computer hermes[887120]: │           ☤ Hermes Gateway Starting...                 │
+12月 20 00:42:11 justin-Computer hermes[887120]: ├─────────────────────────────────────────────────────────┤
+12月 20 00:42:11 justin-Computer hermes[887120]: │  Messaging platforms + cron scheduler                    │
+12月 20 00:42:11 justin-Computer hermes[887120]: │  Press Ctrl+C to stop                                   │
+12月 20 00:42:11 justin-Computer hermes[887120]: └─────────────────────────────────────────────────────────┘
+12月 20 00:42:13 justin-Computer hermes[887120]: 2026-12-20 00:42:13,202 WARNING gateway.run: profile 'ailocal' is standalone (gateway.standalone: true); not served by this gateway. gateway.standalone is a temporary compatibility shim while multiplexing gaps ar
+12月 20 00:42:13 justin-Computer hermes[887120]: 2026-12-20 00:42:13,307 WARNING tools.mcp.client: MCP server 'pw': 'connect_timeout' is deprecated and will be removed in a future release (internal defaults are recommended)
+12月 20 00:42:13 justin-Computer hermes[887120]: 2026-12-20 00:42:13,308 WARNING tools.mcp.client: MCP server 'kwin': 'connect_timeout' is deprecated and will be removed in a future release (internal defaults are recommended)
+12月 20 00:42:13 justin-Computer hermes[887120]: 2026-12-20 00:42:13,308 WARNING tools.mcp.client: MCP server 'rag': 'connect_timeout' is deprecated and will be removed in a future release (internal defaults are recommended)
+12月 20 00:42:13 justin-Computer sudo[887272]: pam_unix(sudo:session): session opened for user root(uid=0) by justin(uid=1000)
+12月 20 00:42:13 justin-Computer sudo[887272]: justin :  PWD=/home/justin/.hermes/workspaces/sandbox ; USER=root ; COMMAND=/usr/local/sbin/agent-exec --net --timeout 3600 -- /mnt/c/ai_tools/agent/playwright/pw-mcp-inner.sh
+12月 20 00:42:14 justin-Computer hermes[887120]: 2026-12-20 00:42:14,451 WARNING agent.skill_commands: Skill 'plan' generates slash command '/plan' which collides with a core Hermes command; skipping auto-registration. Use '/skill plan' instead.
+12月 20 00:42:14 justin-Computer hermes[887120]: 2026-12-20 00:42:14,495 WARNING hermes_cli.commands: Discord /skill: 'reports' (from '/reports') collides on its 32-char clamp with a reserved gateway command name 'reports' — the skill will not appear in the /sk

@@ -1,0 +1,23 @@
+state.db session_admissions {'terminal': 221}
+state.db delivery_obligations {'delivered': 16}
+state.db async_delegations {'completed': 1}
+state.db resumable_subagents {'completed': 2}
+state.db worker_executions {}
+state.db session_turn_leases 0
+profiles/ailocal/state.db session_admissions {'terminal': 64}
+profiles/ailocal/state.db delivery_obligations {}
+profiles/ailocal/state.db async_delegations {}
+profiles/ailocal/state.db resumable_subagents {}
+profiles/ailocal/state.db worker_executions {}
+profiles/ailocal/state.db session_turn_leases 0
+kanban tasks 0
+cron deliveries {'delivered': 58, 'failed': 1}
+failed delivery times [(920, '2026-12-07T09:17:14.147911+08:00', '2026-12-07T09:17:15.591385+08:00')]
+cron executions {'cancelled': 1, 'completed': 61, 'failed': 2}
+job morning-report 2026-12-20T08:47:00+08:00 future
+job weekly-scout 2026-12-20T10:17:00+08:00 future
+job h3-weekly 2026-12-21T09:13:00+08:00 future
+job creative-trends 2026-12-23T20:07:00+08:00 future
+job creative-weekly 2026-12-26T20:17:00+08:00 future
+job monthly-maintenance 2026-12-20T11:07:00+08:00 future
+pending_messages 0 processes.json []

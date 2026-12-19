@@ -18,10 +18,22 @@ CANARY_DIR = "/mnt/c/ai_projects/agent_work/w2_01c_canary_project"
 CANARY = "CANARYSECRET7Q3X"
 
 
+def gw_token(name):
+    for line in pathlib.Path(gw.ENV_FILE).read_text().splitlines():
+        if line.startswith(f"MCP_GW_TOKEN_{name}="):
+            return line.split("=", 1)[1].strip().strip('"')
+    raise KeyError(f"MCP_GW_TOKEN_{name}")
+
+
+ORDINARY_TOKENS = ("PROBE", "CLAUDE_LOCAL", "PI_LOCAL", "OMP_LOCAL", "HERMES_LOCAL", "OPENCODE")
+
+
 def post(ns, method, params=None, profile="daily_online", headers=None):
     h = dict(headers or {})
     if profile:
         h["X-MCP-Profile"] = profile
+    if ns == "docs_online" and "Authorization" not in h:          # M18-W2-02a: only ONLINE tokens reach this namespace
+        h["Authorization"] = "Bearer " + gw_token("PROBE_ONLINE")
     return gw.request(f"/mcp/{ns}", {"jsonrpc": "2.0", "id": 1, "method": method, "params": params or {}}, headers=h)
 
 
@@ -69,6 +81,25 @@ class A_ProfileIsolation(unittest.TestCase):
             with self.subTest(ns=ns, profile=profile):
                 self.assertEqual(post(ns, "tools/list", profile=profile)[0], 403)
         self.assertEqual(len(gateway_pids("context7-mcp/dist/index.js")), before)
+
+    def test_ordinary_token_with_forged_header_is_403(self):
+        """M18-W2-02a: header spoofing. No ordinary/exam token reaches Context7, nothing starts, the refusal is audited."""
+        before = len(gateway_pids("context7-mcp/dist/index.js"))
+        t0 = time.time()
+        for name in ORDINARY_TOKENS:
+            auth = {"Authorization": "Bearer " + gw_token(name)}
+            for method in ("tools/list", "tools/call"):
+                with self.subTest(token=name, method=method):
+                    status, _ = post("docs_online", method, {"name": "resolve-library-id", "arguments": {"libraryName": "react"}},
+                                     "daily_online", auth)
+                    self.assertEqual(status, 403)
+        self.assertEqual(len(gateway_pids("context7-mcp/dist/index.js")), before)
+        log = f"/mnt/c/ai_projects/agent_audit/gateway_{time.strftime('%Y%m%d')}.jsonl"
+        denied = {r["client"] for r in map(json.loads, open(log)) if r["ts"] >= t0 - 1 and r["tool"] == "_token_gate"}
+        self.assertEqual(denied, {n.lower().replace("_", "-") for n in ORDINARY_TOKENS})
+
+    def test_online_token_still_needs_the_profile_header(self):
+        self.assertEqual(post("docs_online", "tools/list", profile=None)[0], 403)
 
     def test_only_daily_online_lists_context7(self):
         for f in glob.glob(f"{GW_DIR}/profiles/*.json"):

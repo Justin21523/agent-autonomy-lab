@@ -1,0 +1,1 @@
+{"webgl2": true, "args": ["--use-gl=angle", "--use-angle=gl-egl", "--render-node-override=/dev/dri/renderD129", "--ignore-gpu-blocklist", "--enable-gpu", "--enable-webgl", "--disable-background-networking", "--no-proxy-server", "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1", "--disable-component-update", "--no-pings", "--disable-domain-reliability"]}

@@ -1,0 +1,27 @@
+hermes: Hermes Agent v1.0.7 (2026.9.24) · stable · local 364f6582025d
+hermes rc=0
+兩項都已實際執行完畢（透過 3d_factory MCP 的 search_tools → call_tool），結果如下：
+
+1) search_3d_assets（query "lantern", top_k 3）
+- 後端：lancedb，回傳 3 筆命中，asset ids：
+  1. elven_glowing_vine_lantern（score 0.6953）
+  2. elven_glowing_vine_lantern_v25（score 0.6953）
+  3. elven_glowing_vine_lantern_v26b（score 0.6921）
+- 三者皆為 prop、12000 tris、未綁骨，tier1/tier2 QC 均通過；reuse_recommended 皆為 false（分數低於 min_score 0.75 預設門檻，僅列為命中）。
+
+2) run_deterministic_gates（baseline 與 current 常數相同：TIME_LIMIT_S=90, PICKUP_RADIUS=1.0）
+- 通過：passed = true。
+- Gate 3（AST 常數契約 diff）：兩個常數 easing_ratio 皆為 0，無違規（max_drop_ratio 0.1）。
+- 已簽發憑證：certificate_sha256 = c98ac12f56d1d48dd894976e409958d0943f51c8c88254274136beb7eff86ba9（game_git_sha 479a351，issued_at 2026-12-20T00:47:37+08:00）。
+
+結論：找到 3 個燈籠資產（皆為精靈燈籠柱的三個版本），deterministic gates 全數通過。
+{"execve_lines": 501, "gh_execs": 0, "gh_auth_token": 0}
+PASS  hermes_exit_0
+PASS  client=hermes-local search_tools
+PASS  client=hermes-local call_tool
+PASS  search_3d_assets ok
+PASS  run_deterministic_gates ok
+PASS  zero external traffic
+PASS  zero `gh auth token` execve
+audit records: [('search_tools', None, True), ('search_tools', None, True), ('search_3d_assets', None, True), ('call_tool', 'search_3d_assets', True), ('run_deterministic_gates', None, True), ('call_tool', 'run_deterministic_gates', True)]
+W2_HERMES_3D_SMOKE=PASS | evidence: reports/evidence_w2_02a/hermes_smoke
