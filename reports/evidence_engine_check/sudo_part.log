@@ -1,0 +1,37 @@
+start 西元2026年12月19日 (星期六) 13時52分44秒 CST
++ sudo systemctl stop h3-studio.service
+ComfyUI queue: {"queue_running": [], "queue_pending": []}
++ engine-switch q6
+engine-switch: iq3s -> q6
+ai-llm: stopping iq3s
+ai-llm: switched to q6 in 29.4 s (incl. 2 warm-up requests; mode=direct)
+ai-llm: model id(s): qwen-local
++ systemctl --user stop ai-comfyui
++ ai-llm iq3s-max
+ai-llm: stopping q6
+ai-llm: switched to iq3s-max in 24.3 s (incl. 2 warm-up requests; mode=direct)
+ai-llm: model id(s): qwen-local
+measurements done 西元2026年12月19日 (星期六) 14時13分56秒 CST
+== RESTORE ==
+engine-switch: iq3s-max -> iq3s
+ai-llm: stopping iq3s-max
+ai-llm: switched to iq3s in 27.8 s (incl. 2 warm-up requests; mode=direct)
+ai-llm: model id(s): qwen-local
+D8b five items + core ports:
+  OK   ai-comfyui cmdline has --cache-none
+  OK   ai-comfyui MemoryHigh = 9663676416
+  OK   ai.slice MemoryMax = 57982058496
+  OK   user.slice memory.low = 34359738368
+  OK   user-1000.slice memory.low = 34359738368
+  OK   user@1000.service memory.low = 34359738368
+  OK   ai.slice memory.low = 34359738368
+  OK   ai-llm-iq3s memory.low = 34359738368
+  OK   ai-llm-iq3s CPUWeight = 1000
+  OK   mcp-gateway CPUWeight = 50
+  OK   active LLM profile = iq3s
+  OK   :8080 listening
+  OK   :8082 listening
+  OK   :8188 listening
+  OK   :8770 listening
+  OK   h3-studio = active
+D8B_CHECK=ALL_OK

@@ -1,0 +1,40 @@
+{
+ "engine": "q6",
+ "ts": "2026-12-19 14:02:19",
+ "budget": 512,
+ "max_tokens": 8192,
+ "control": {
+  "label": "control_no_budget",
+  "request_extra": {},
+  "wall_s": 57.6,
+  "completion_tokens": 2406,
+  "reasoning_tokens": 1447,
+  "reasoning_measured_by": "tokenize",
+  "reasoning_chars": 3470,
+  "content_chars": 2178,
+  "content_nonempty": true,
+  "content_head": "# Seating Puzzle – Full Enumeration\n\n## Setting Up the Constraints\n\n| # | Rule |\n|---|------|\n| R1 | Ann ∉ {1, 5} → Ann ∈ {2, 3, 4} |\n| R2 | Ben < Cara and \\|Be",
+  "finish_reason": "stop"
+ },
+ "test": {
+  "label": "test_budget_512",
+  "request_extra": {
+   "thinking_budget_tokens": 512
+  },
+  "wall_s": 60.4,
+  "completion_tokens": 2669,
+  "reasoning_tokens": 511,
+  "reasoning_measured_by": "tokenize",
+  "reasoning_chars": 1277,
+  "content_chars": 4507,
+  "content_nonempty": true,
+  "content_head": "# Solving the Seating Puzzle\n\n## Setting Up\n\nChairs 1–5 (left to right). I'll enumerate valid **(Ben, Cara)** pairs first, since they carry the most constraints",
+  "finish_reason": "stop"
+ },
+ "verdict": {
+  "reasoning_le_budget": true,
+  "content_nonempty": true,
+  "clearly_shorter_than_control": true,
+  "PASS": true
+ }
+}

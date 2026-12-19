@@ -1,0 +1,75 @@
+# systemctl --user cat ai-llm-q6 (effective ExecStart)
+[Unit]
+Description=ai-llm q6 (Qwen3.8-27B Q6_K, llama.cpp Vulkan b9235, R9700, 127.0.0.1:8080)
+Conflicts=ai-llm-fast.service ai-llm-iq3s.service ai-llm-iq3s-max.service
+ConditionPathExists=!/etc/hf3u/R9700_RUNTIME_BLOCKED
+
+[Service]
+Type=simple
+Environment=CUDA_VISIBLE_DEVICES=
+Environment=HIP_VISIBLE_DEVICES=0
+Environment=ROCR_VISIBLE_DEVICES=0
+Environment=VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/radeon_icd.json
+Environment="MESA_VK_DEVICE_SELECT=1002:7551!"
+Environment=MESA_SHADER_CACHE_DIR=/var/cache/qwen-local-llm
+ExecStart=/mnt/c/ai_tools/llama.cpp-vulkan-r9700-b9235/build-vulkan/bin/llama-server \
+  -m /mnt/c/ai_models/llm/qwen/qwen3.8-27b-1.0/gguf-ud-q6-k/Qwen3.8-27B-UD-Q6_K.gguf \
+  -dev Vulkan0 \
+  -c 131072 \
+  -ngl all \
+  -ctk f16 \
+  -ctv f16 \
+  -b 2048 \
+  -ub 512 \
+  -np 1 \
+  -fa on \
+  --spec-type draft-mtp \
+  --spec-draft-n-max 3 \
+  --host 127.0.0.1 \
+  --port 8080 \
+  --alias qwen-local \
+  --jinja \
+  --chat-template-file /mnt/c/ai_tools/ai-llm/templates/qwen38-q6-midsystem.jinja
+TimeoutStartSec=240
+TimeoutStopSec=30
+Restart=no
+SyslogIdentifier=ai-llm-q6
+
+[Service]
+Environment=LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu
+
+[Service]
+MemoryHigh=34G
+MemoryMax=42G
+OOMScoreAdjust=600
+
+[Service]
+ExecStart=
+ExecStart=/mnt/c/ai_tools/llama.cpp-vulkan-r9700-b9235/build-vulkan/bin/llama-server \
+  -m /mnt/c/ai_models/llm/qwen/qwen3.8-27b-1.0/gguf-ud-q6-k/Qwen3.8-27B-UD-Q6_K.gguf \
+  -dev Vulkan0 \
+  -c 131072 \
+  -ngl all \
+  -ctk f16 \
+  -ctv f16 \
+  -b 2048 \
+  -ub 1024 \
+  -np 1 \
+  -fa on \
+  -ctxcp 8 \
+  -cram 2048 \
+  --spec-type draft-mtp \
+  --spec-draft-n-max 2 \
+  --host 127.0.0.1 \
+  --port 8080 \
+  --alias qwen-local \
+  --jinja \
+  --chat-template-file /mnt/c/ai_tools/ai-llm/templates/qwen38-q6-midsystem.jinja
+ExecStartPost=/bin/sh -c '/mnt/c/ai_tools/ai-llm/drop_pagecache.sh /mnt/c/ai_models/llm/qwen/qwen3.8-27b-1.0/gguf-ud-q6-k/Qwen3.8-27B-UD-Q6_K.gguf >> /mnt/c/ai_tools/ai-llm/logs/drop_pagecache.log 2>&1 &'
+
+[Service]
+Slice=ai.slice
+CPUWeight=1000
+
+# /proc cmdline
+/mnt/c/ai_tools/llama.cpp-vulkan-r9700-b9235/build-vulkan/bin/llama-server -m /mnt/c/ai_models/llm/qwen/qwen3.8-27b-1.0/gguf-ud-q6-k/Qwen3.8-27B-UD-Q6_K.gguf -dev Vulkan0 -c 131072 -ngl all -ctk f16 -ctv f16 -b 2048 -ub 1024 -np 1 -fa on -ctxcp 8 -cram 2048 --spec-type draft-mtp --spec-draft-n-max 2 --host 127.0.0.1 --port 8080 --alias qwen-local --jinja --chat-template-file /mnt/c/ai_tools/ai-llm/templates/qwen38-q6-midsystem.jinja 

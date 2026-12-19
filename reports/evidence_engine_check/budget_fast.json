@@ -1,0 +1,30 @@
+{
+ "engine": "fast",
+ "ts": "2026-12-19 13:04:20",
+ "budget": 512,
+ "max_tokens": 8192,
+ "control": {
+  "label": "control_no_budget",
+  "request_extra": {},
+  "wall_s": 24.9,
+  "completion_tokens": 2389,
+  "reasoning_tokens": 1565,
+  "reasoning_measured_by": "tokenize",
+  "reasoning_chars": 3333,
+  "content_chars": 2044,
+  "content_nonempty": true,
+  "content_head": "\n\n# Solving the Seating Puzzle\n\n## Setting Up\n\nChairs are numbered 1–5 (left to right). I'll test each allowed position for Ann (2, 3, or 4) and branch from the",
+  "finish_reason": "stop"
+ },
+ "test": {
+  "label": "test_budget_512",
+  "error": "<HTTPError 400: 'Bad Request'>",
+  "extra": {
+   "thinking_budget_tokens": 512
+  }
+ },
+ "verdict": {
+  "PASS": false,
+  "error": "KeyError('reasoning_tokens')"
+ }
+}

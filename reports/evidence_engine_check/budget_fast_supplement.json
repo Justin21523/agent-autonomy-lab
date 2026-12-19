@@ -1,0 +1,8 @@
+{"engine":"fast","note":"all via :8082, max_tokens=4096, 'What is 17*23? think briefly'",
+ "thinking_budget_tokens=512 (budget_probe test arm)":"HTTP 400 thinking_token_budget is not yet supported by the V2 model runner (sidecar fixes=[budget_vllm_512], think_budget=512)",
+ "same key sent directly to :8080":"HTTP 400, identical message",
+ "reasoning_effort=low":"HTTP 400 (same)",
+ "model=llm-local/fast, no keys (profile default_effort=low)":"HTTP 400 (same)",
+ "reasoning_effort=none":"HTTP 200, 78 tokens",
+ "chat_template_kwargs.enable_thinking=false":"HTTP 200, 78 tokens",
+ "no budget key, thinking on (control)":"HTTP 200, 2389 completion tokens, 1565 reasoning tokens (budget_fast.json)"}
