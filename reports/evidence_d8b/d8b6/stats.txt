@@ -1,0 +1,61 @@
+== 8b-4 (no MemoryHigh)  (23:38:13–00:09:48, samples 189)
+ short n 17 median 46.0 vals [38.6, 41.0, 41.1, 41.7, 43.4, 43.8, 45.0, 45.6, 46.0, 46.1, 46.2, 46.7, 46.9, 47.0, 47.2, 47.2, 48.8]
+  with blender n 12 median 45.3 | without n 5 median 47.0 [43.4, 46.7, 48.8, 47.0, 47.2]
+ short wall median 43.29
+ long n 17 http [200] median 47.1 min 16.1 max 49.4 prefill median 837.3
+ H3 20 success 20 median 93.17 range 88.82 100.45 vals [88.82, 89.45, 90.11, 91.06, 91.35, 91.48, 91.71, 92.53, 92.73, 92.92, 93.42, 93.45, 93.85, 94.0, 94.13, 95.05, 95.47, 96.04, 96.25, 100.45]
+ blender 82 published 27 median 17.3
+ iq3s cur min/med/max 25.92 27.84 28.28
+ iq3s psi max 36.28 samples>=5 44 stall total s 81.44
+ iq3s low events delta 3378915 high delta 0
+ comfy peak 16.51 high ev delta 0 comfy psi max 4.55 comfy stall s 5.77
+ ai.slice peak 43.54 oom_kill 0
+ app.slice min/med/max 2.81 3.87 6.16 MemAvail min 39.56 SwapFree min/last 3.12 6.05
+ zram first /dev/zram0 7.1G 2.5G 2.6G last /dev/zram0 7G 2.2G 2.3G max data 7G
+ swap (first,max,last GiB) {'ai-llm-iq3s': (0.65, 0.76, 0.66), 'ai-comfyui': (4.67, 4.81, 2.84), 'mcp-gateway': (0.07, 0.3, 0.29), 'app.slice': (2.86, 6.54, 4.8)}
+ oomd 0 xid 0 koom 0 plasma True brave min 30 sys psi some/full max 10.45 6.81
+== 8b-5 (MemoryHigh=9G)  (01:14:22–01:44:53, samples 183)
+ short n 19 median 47.7 vals [47.1, 47.1, 47.1, 47.5, 47.5, 47.5, 47.5, 47.7, 47.7, 47.7, 47.8, 48.0, 48.1, 48.7, 48.7, 48.7, 48.8, 48.9, 49.5]
+  with blender n 14 median 47.6 | without n 5 median 48.8 [47.8, 49.5, 48.7, 48.9, 48.8]
+ short wall median 44.99
+ long n 18 http [200] median 48.95 min 43.1 max 50.1 prefill median 889.95
+ H3 18 success 18 median 99.555 range 95.2 112.57 vals [95.2, 96.31, 96.38, 96.41, 97.12, 97.51, 97.65, 98.98, 99.41, 99.7, 99.97, 101.18, 101.48, 102.51, 103.96, 104.34, 105.04, 112.57]
+ blender 91 published 30 median 15.5
+ iq3s cur min/med/max 27.53 27.69 28.13
+ iq3s psi max 28.08 samples>=5 6 stall total s 11.57
+ iq3s low events delta 278402 high delta 0
+ comfy peak 9.0 high ev delta 535598 comfy psi max 15.02 comfy stall s 29.61
+ ai.slice peak 40.07 oom_kill 0
+ app.slice min/med/max 4.51 5.08 5.96 MemAvail min 39.59 SwapFree min/last 4.79 7.18
+ zram first /dev/zram0 6.5G 2.1G 2.3G last /dev/zram0 7.2G 2.2G 2.3G max data 7.4G
+ vmstat delta {'pswpin': 4097491, 'pswpout': 6459146, 'pgmajfault': 1910718, 'workingset_refault_file': 328925687} pswpin/out GiB 15.6 24.6
+ swap (first,max,last GiB) {'ai-llm-iq3s': (0.67, 0.68, 0.65), 'ai-comfyui': (1.38, 4.59, 2.5), 'mcp-gateway': (0.07, 0.07, 0.03), 'app.slice': (4.31, 4.49, 4.22)}
+ oomd 0 xid 0 koom 0 plasma True brave min 34 sys psi some/full max 8.18 7.66
+== 8b-6 (MemoryHigh=13G)  (11:57:35–12:28:09, samples 183)
+ short n 17 median 44.1 vals [34.7, 37.0, 40.3, 41.0, 41.6, 41.8, 42.7, 43.1, 44.1, 44.6, 44.7, 44.9, 45.2, 45.7, 46.6, 46.8, 47.2]
+  with blender n 13 median 43.1 | without n 4 median 45.3 [40.3, 44.9, 46.8, 45.7]
+ short wall median 40.95
+ long n 16 http [200] median 45.4 min 23.4 max 49.4 prefill median 815.3
+ H3 19 success 19 median 94.47 range 90.39 103.42 vals [90.39, 91.3, 91.93, 91.98, 92.44, 92.84, 93.18, 93.59, 94.28, 94.47, 95.04, 95.11, 95.13, 95.27, 96.03, 96.57, 97.1, 98.22, 103.42]
+ blender 75 published 25 median 18.8
+ iq3s cur min/med/max 24.74 27.55 28.04
+ iq3s psi max 38.12 samples>=5 70 stall total s 133.32
+ iq3s low events delta 5066658 high delta 0
+ comfy peak 13.0 high ev delta 105019 comfy psi max 5.91 comfy stall s 15.81
+ ai.slice peak 42.21 oom_kill 0
+ app.slice min/med/max 2.91 4.19 9.27 MemAvail min 38.96 SwapFree min/last 3.78 5.9
+ zram first /dev/zram0 5.4G 1.6G 1.8G last /dev/zram0 7.1G 2.1G 2.2G max data 7G
+ vmstat delta {'pswpin': 4856194, 'pswpout': 7293331, 'pgmajfault': 6609496, 'workingset_refault_file': 181495773} pswpin/out GiB 18.5 27.8
+ swap (first,max,last GiB) {'ai-llm-iq3s': (0.61, 0.96, 0.7), 'ai-comfyui': (2.54, 4.45, 2.5), 'mcp-gateway': (0.06, 0.29, 0.29), 'app.slice': (2.28, 6.62, 5.25)}
+ oomd 0 xid 0 koom 0 plasma True brave min 27 sys psi some/full max 11.77 9.02
+
+8b-6 timeseries
+|分鐘|ai.slice 峰值|iq3s 最低/最高|ComfyUI 峰值|ComfyUI high 事件增量|iq3s mem PSI 最高|app.slice 峰值|SwapFree 最低|pswpout 增量 (GiB)|
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+|0–5|42.1|26.9/27.8|13.0|3867|35.2|9.3|5.1|5.1|
+|5–10|42.2|26.0/27.9|13.0|23572|30.8|5.6|3.8|6.7|
+|10–15|41.3|24.7/28.0|13.0|12556|38.1|5.9|4.8|6.1|
+|15–20|41.9|27.1/28.0|13.0|19956|28.4|5.2|4.0|2.7|
+|20–25|42.0|26.3/28.0|13.0|19246|37.0|5.4|4.6|4.4|
+|25–30|41.7|26.7/28.0|13.0|22995|30.5|5.0|4.5|1.5|
+|30–31|40.5|27.3/27.6|12.8|853|0.0|4.8|5.1|0.3|

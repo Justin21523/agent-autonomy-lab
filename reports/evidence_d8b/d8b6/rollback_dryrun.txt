@@ -1,0 +1,25 @@
+[dry-run] rm -f /home/justin/.config/systemd/user/ai.slice
+[dry-run] rm -f /home/justin/.config/systemd/user/ai-llm-iq3s.service.d/zz-d8b-slice.conf
+[dry-run] rm -f /home/justin/.config/systemd/user/ai-llm-iq3s-max.service.d/zz-d8b-slice.conf
+[dry-run] rm -f /home/justin/.config/systemd/user/ai-llm-q6.service.d/zz-d8b-slice.conf
+[dry-run] rm -f /home/justin/.config/systemd/user/ai-llm-fast.service.d/zz-d8b-slice.conf
+[dry-run] rm -f /home/justin/.config/systemd/user/ai-llm-fast-mx.service.d/zz-d8b-slice.conf
+[dry-run] rm -f /home/justin/.config/systemd/user/ai-llm-cydonia.service.d/zz-d8b-slice.conf
+[dry-run] rm -f /home/justin/.config/systemd/user/ai-comfyui.service.d/zz-d8b-slice.conf
+[dry-run] rm -f /home/justin/.config/systemd/user/ai-llm-sidecar.service.d/zz-d8b-slice.conf
+[dry-run] rm -f /home/justin/.config/systemd/user/mcp-gateway.service.d/zz-d8b-slice.conf
+[dry-run] rm -f /home/justin/.config/systemd/user/ai-comfyui.service.d/zz-d8b-cachenone.conf
+[dry-run] rmdir --ignore-fail-on-non-empty /home/justin/.config/systemd/user/mcp-gateway.service.d
+[dry-run] sudo -n /usr/local/sbin/asudo rm -f /etc/systemd/system/user.slice.d/zz-d8b-memorylow.conf
+[dry-run] sudo -n /usr/local/sbin/asudo rmdir --ignore-fail-on-non-empty /etc/systemd/system/user.slice.d
+[dry-run] sudo -n /usr/local/sbin/asudo rm -f /etc/systemd/system/user-1000.slice.d/zz-d8b-memorylow.conf
+[dry-run] sudo -n /usr/local/sbin/asudo rmdir --ignore-fail-on-non-empty /etc/systemd/system/user-1000.slice.d
+[dry-run] sudo -n /usr/local/sbin/asudo rm -f /etc/systemd/system/user@1000.service.d/zz-d8b-memorylow.conf
+[dry-run] sudo -n /usr/local/sbin/asudo rmdir --ignore-fail-on-non-empty /etc/systemd/system/user@1000.service.d
+[dry-run] sudo -n /usr/local/sbin/asudo systemctl daemon-reload
+[dry-run] systemctl --user daemon-reload
+[dry-run] systemctl --user restart ai-llm-iq3s
+[dry-run] systemctl --user restart ai-llm-sidecar
+[dry-run] systemctl --user restart mcp-gateway
+[dry-run] systemctl --user restart ai-comfyui
+[dry-run] would wait for: ai-llm-iq3s ai-llm-sidecar mcp-gateway ai-comfyui -> active
