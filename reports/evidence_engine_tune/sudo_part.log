@@ -1,0 +1,71 @@
+start 西元2026年12月19日 (星期六) 17時48分09秒 CST
+== Part A: q6 ==
++ sudo systemctl stop h3-studio.service
++ engine-switch q6
+engine-switch: iq3s -> q6
+ai-llm: stopping iq3s
+ai-llm: switched to q6 in 31.2 s (incl. 2 warm-up requests; mode=direct)
+ai-llm: model id(s): qwen-local
+draft-mtp: present in journal
+code adr_toolcall tok/s [48.687843596388426, 48.56966947936753, 48.56636501294241] median 48.5697 accept 0.9255 ctok [2048, 2048, 2048] tools 2 valid True
+code py_module tok/s [47.79915021139688, 47.785780081160226, 47.7944974764482] median 47.7945 accept 0.9008 ctok [2048, 2048, 2048] tools 0 valid True
+code file_edit tok/s [49.60932054488377, 49.61650655894845, 49.63672244940744] median 49.6165 accept 0.9677 ctok [2048, 2048, 2048] tools 0 valid True
+GROUP code median 48.5697 mean 48.66 accept 0.9255
+prose manual_en tok/s [37.4796357748028, 37.48614403757986, 37.477768162306546] median 37.4796 accept 0.6005 ctok [2048, 2048, 2048] tools 0 valid True
+prose essay_zh tok/s [33.590054066917745, 33.58193783187638, 33.58059467527994] median 33.5819 accept 0.4834 ctok [1722, 1722, 1722] tools 0 valid True
+GROUP prose median 35.5307 mean 35.53 accept 0.542
+{"case": "effort_none", "status": 200, "ok": true, "content_chars": 67, "reasoning_chars": 0, "tool_calls": 0, "finish": "stop", "wall_s": 0.6, "content_head": "391, which is the product of multiplying seventeen by twenty-three."}
+{"case": "enable_thinking_false", "status": 200, "ok": true, "content_chars": 67, "reasoning_chars": 0, "tool_calls": 0, "finish": "stop", "wall_s": 0.6, "content_head": "391, which is the product of multiplying seventeen by twenty-three."}
+{"case": "effort_low", "status": 200, "ok": true, "content_chars": 2163, "reasoning_chars": 2542, "tool_calls": 0, "finish": "stop", "wall_s": 43.9, "content_head": "# Solving the Seating Puzzle\n\n## Setting Up\n\nChairs are numbered **1 2 3 4 5** (left → right). I'll apply each rule to n"}
+{"case": "effort_low_stream", "status": 200, "ok": true, "content_chars": 2163, "reasoning_chars": 2542, "tool_calls": 0, "finish": "stop", "wall_s": 43.8, "content_head": "# Solving the Seating Puzzle\n\n## Setting Up\n\nChairs are numbered **1 2 3 4 5** (left → right). I'll apply each rule to n"}
+{"case": "effort_medium", "status": 200, "ok": true, "content_chars": 2178, "reasoning_chars": 3470, "tool_calls": 0, "finish": "stop", "wall_s": 52.0, "content_head": "# Seating Puzzle – Full Enumeration\n\n## Setting Up the Constraints\n\n| # | Rule |\n|---|------|\n| R1 | Ann ∉ {1, 5} → Ann "}
+{"case": "profile_default", "status": 200, "ok": true, "content_chars": 2178, "reasoning_chars": 3470, "tool_calls": 0, "finish": "stop", "wall_s": 52.3, "content_head": "# Seating Puzzle – Full Enumeration\n\n## Setting Up the Constraints\n\n| # | Rule |\n|---|------|\n| R1 | Ann ∉ {1, 5} → Ann "}
+{"case": "budget_512_profile", "status": 200, "ok": true, "content_chars": 4507, "reasoning_chars": 1277, "tool_calls": 0, "finish": "stop", "wall_s": 59.7, "content_head": "# Solving the Seating Puzzle\n\n## Setting Up\n\nChairs 1–5 (left to right). I'll enumerate valid **(Ben, Cara)** pairs firs"}
+{"case": "tool_call_low", "status": 200, "ok": true, "content_chars": 0, "reasoning_chars": 45, "tool_calls": 1, "finish": "tool_calls", "wall_s": 2.2, "content_head": ""}
+{"case": "control_no_budget", "status": 200, "ok": true, "content_chars": 2178, "reasoning_chars": 3470, "tool_calls": 0, "finish": "stop", "wall_s": 52.4, "content_head": "# Seating Puzzle – Full Enumeration\n\n## Setting Up the Constraints\n\n| # | Rule |\n|---|------|\n| R1 | Ann ∉ {1, 5} → Ann "}
+{"case": "budget_512", "status": 200, "ok": true, "content_chars": 4507, "reasoning_chars": 1277, "tool_calls": 0, "finish": "stop", "wall_s": 59.5, "content_head": "# Solving the Seating Puzzle\n\n## Setting Up\n\nChairs 1–5 (left to right). I'll enumerate valid **(Ben, Cara)** pairs firs"}
+{"case": "budget_512_stream", "status": 200, "ok": true, "content_chars": 4507, "reasoning_chars": 1277, "tool_calls": 0, "finish": "stop", "wall_s": 59.6, "content_head": "# Solving the Seating Puzzle\n\n## Setting Up\n\nChairs 1–5 (left to right). I'll enumerate valid **(Ben, Cara)** pairs firs"}
+compare: {"control_no_budget": {"reasoning_tokens": 1447, "reasoning_chars": 3470, "content_chars": 2178, "status": 200, "wall_s": 52.4}, "budget_512": {"reasoning_tokens": 511, "reasoning_chars": 1277, "content_chars": 4507, "status": 200, "wall_s": 59.5, "le_budget": true, "clearly_shorter": true}, "budget_512_stream": {"reasoning_tokens": 511, "reasoning_chars": 1277, "content_chars": 4507, "status": 200, "wall_s": 59.6, "le_budget": true, "clearly_shorter": true}}
+log: {"requests": 11, "non_200_or_upstream_err": 0, "http_400": 0, "rescue_events": [], "think_cap": []}
+[q6] PASS
+contract q6 rc=0
+== Part B: iq3s-max memguard ==
++ systemctl --user daemon-reload
++ systemctl --user stop ai-comfyui
++ ai-llm iq3s-max
+ai-llm: stopping q6
+ai-llm: switched to iq3s-max in 27.0 s (incl. 2 warm-up requests; mode=direct)
+ai-llm: model id(s): qwen-local
+iq3s-max MemoryHigh=47244640256 MemoryMax=53687091200
+sdecode [51.5, 51.5, 51.6] median 51.5 ptok 95 valid True events {'high': 0, 'max': 0, 'oom_kill': 0, 'current_gib': 38.27}
+ctx65536 [51.6, 53.6, 52.3] median 52.3 ptok 65681 valid True events {'high': 0, 'max': 0, 'oom_kill': 0, 'current_gib': 41.13}
+ctx131072 [52.6, 51.7, 50.2] median 51.7 ptok 130118 valid True events {'high': 0, 'max': 0, 'oom_kill': 0, 'current_gib': 41.26}
+ctx200000 [51.2, 50.2, 46.7] median 50.2 ptok 206103 valid True events {'high': 0, 'max': 0, 'oom_kill': 0, 'current_gib': 40.09}
+VERDICT iq3s-max: high_delta=0 (before change: ~4400) sdecode_median=51.5 (target >=50, before 49.1) PASS
+measurements done 西元2026年12月19日 (星期六) 18時44分17秒 CST
+== Part C: RESTORE ==
++ systemctl --user start ai-comfyui
++ engine-switch iq3s
+engine-switch: iq3s-max -> iq3s
+ai-llm: stopping iq3s-max
+ai-llm: switched to iq3s in 28.3 s (incl. 2 warm-up requests; mode=direct)
+ai-llm: model id(s): qwen-local
++ sudo systemctl start h3-studio.service
+D8b five items + core ports:
+  OK   ai-comfyui cmdline has --cache-none
+  OK   ai-comfyui MemoryHigh = 9663676416
+  OK   ai.slice MemoryMax = 57982058496
+  OK   user.slice memory.low = 34359738368
+  OK   user-1000.slice memory.low = 34359738368
+  OK   user@1000.service memory.low = 34359738368
+  OK   ai.slice memory.low = 34359738368
+  OK   ai-llm-iq3s memory.low = 34359738368
+  OK   ai-llm-iq3s CPUWeight = 1000
+  OK   mcp-gateway CPUWeight = 50
+  OK   active LLM profile = iq3s
+  OK   :8080 listening
+  OK   :8082 listening
+  OK   :8188 listening
+  OK   :8770 listening
+  OK   h3-studio = active
+D8B_CHECK=ALL_OK

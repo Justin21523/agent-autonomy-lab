@@ -1,0 +1,2 @@
+code adr_toolcall tok/s [98.1, 98.05, 98.02] median 98.05 accept 0.8898 ctok [2048, 2048, 2048] tools 2 valid True
+GROUP code median 98.05 mean 98.05 accept 0.8898

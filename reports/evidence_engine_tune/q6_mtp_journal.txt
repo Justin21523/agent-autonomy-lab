@@ -1,0 +1,10 @@
+12月 19 17:48:44 justin-Computer ai-llm-q6[691804]: 0.22.059.521 I srv    load_model: creating MTP draft context against the target model '/mnt/c/ai_models/llm/qwen/qwen3.8-27b-1.0/gguf-ud-q6-k/Qwen3.8-27B-UD-Q6_K.gguf'
+12月 19 17:48:44 justin-Computer ai-llm-q6[691804]: 0.22.193.421 I common_speculative_impl_draft_mtp: adding speculative implementation 'draft-mtp'
+12月 19 17:48:44 justin-Computer ai-llm-q6[691804]: 0.22.193.427 I common_speculative_impl_draft_mtp: - n_max=2, n_min=0, p_min=0.00, n_embd=5120
+12月 19 17:48:44 justin-Computer ai-llm-q6[691804]: 0.22.193.428 I common_speculative_impl_draft_mtp: - gpu_layers=-1, cache_k=f16, cache_v=f16, ctx_tgt=yes, ctx_dft=yes, devices=[default]
+12月 19 17:48:44 justin-Computer ai-llm-q6[691804]: 0.22.193.522 I srv    load_model: speculative decoding context initialized
+12月 19 17:48:49 justin-Computer ai-llm-q6[691804]: 0.27.193.096 I slot print_timing: id  0 | task 0 | draft acceptance = 0.79592 (   78 accepted /    98 generated)
+12月 19 17:48:49 justin-Computer ai-llm-q6[691804]: 0.27.193.121 I statistics        draft-mtp: #calls(b,g,a) =    1     49     49, #gen drafts =     49, #acc drafts =    44, #gen tokens =     98, #acc tokens =    78, dur(b,g,a) = 0.004, 487.056, 0.049 ms
+12月 19 17:48:49 justin-Computer ai-llm-q6[691804]: 0.27.216.623 W srv   prompt_save:  - saving prompt with length 160, total state size = 160.258 MiB (draft: 0.628 MiB)
+12月 19 17:48:53 justin-Computer ai-llm-q6[691804]: 0.30.438.670 I slot print_timing: id  0 | task 52 | draft acceptance = 0.75248 (   76 accepted /   101 generated)
+12月 19 17:48:53 justin-Computer ai-llm-q6[691804]: 0.30.438.686 I statistics        draft-mtp: #calls(b,g,a) =    2    100    100, #gen drafts =    100, #acc drafts =    85, #gen tokens =    199, #acc tokens =   154, dur(b,g,a) = 0.004, 970.702, 0.097 ms

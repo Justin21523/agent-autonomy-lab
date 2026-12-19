@@ -1,0 +1,74 @@
+{
+ "ts": "2026-12-19 15:13:17",
+ "mode": "vllm",
+ "max_tokens": 2048,
+ "runs_per_prompt": 3,
+ "groups": {
+  "code": {
+   "prompts": {
+    "adr_toolcall": {
+     "warmup": {
+      "http": 200,
+      "wall_s": 21.54,
+      "prompt_tokens": 1266,
+      "completion_tokens": 2048,
+      "finish_reason": "tool_calls",
+      "tool_calls": 2,
+      "tok_s": 98.27,
+      "accept": 0.8898,
+      "drafted": 1796,
+      "accepted": 1598,
+      "contaminated": false
+     },
+     "runs": [
+      {
+       "http": 200,
+       "wall_s": 21.59,
+       "prompt_tokens": 1266,
+       "completion_tokens": 2048,
+       "finish_reason": "tool_calls",
+       "tool_calls": 2,
+       "tok_s": 98.1,
+       "accept": 0.8898,
+       "drafted": 1796,
+       "accepted": 1598,
+       "contaminated": false
+      },
+      {
+       "http": 200,
+       "wall_s": 21.6,
+       "prompt_tokens": 1266,
+       "completion_tokens": 2048,
+       "finish_reason": "tool_calls",
+       "tool_calls": 2,
+       "tok_s": 98.05,
+       "accept": 0.8898,
+       "drafted": 1796,
+       "accepted": 1598,
+       "contaminated": false
+      },
+      {
+       "http": 200,
+       "wall_s": 21.61,
+       "prompt_tokens": 1266,
+       "completion_tokens": 2048,
+       "finish_reason": "tool_calls",
+       "tool_calls": 2,
+       "tok_s": 98.02,
+       "accept": 0.8898,
+       "drafted": 1796,
+       "accepted": 1598,
+       "contaminated": false
+      }
+     ],
+     "median_tok_s": 98.05,
+     "median_accept": 0.8898,
+     "valid": true
+    }
+   },
+   "median_tok_s": 98.05,
+   "mean_tok_s": 98.05,
+   "median_accept": 0.8898
+  }
+ }
+}

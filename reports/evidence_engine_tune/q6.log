@@ -1,0 +1,7 @@
+code adr_toolcall tok/s [48.687843596388426, 48.56966947936753, 48.56636501294241] median 48.5697 accept 0.9255 ctok [2048, 2048, 2048] tools 2 valid True
+code py_module tok/s [47.79915021139688, 47.785780081160226, 47.7944974764482] median 47.7945 accept 0.9008 ctok [2048, 2048, 2048] tools 0 valid True
+code file_edit tok/s [49.60932054488377, 49.61650655894845, 49.63672244940744] median 49.6165 accept 0.9677 ctok [2048, 2048, 2048] tools 0 valid True
+GROUP code median 48.5697 mean 48.66 accept 0.9255
+prose manual_en tok/s [37.4796357748028, 37.48614403757986, 37.477768162306546] median 37.4796 accept 0.6005 ctok [2048, 2048, 2048] tools 0 valid True
+prose essay_zh tok/s [33.590054066917745, 33.58193783187638, 33.58059467527994] median 33.5819 accept 0.4834 ctok [1722, 1722, 1722] tools 0 valid True
+GROUP prose median 35.5307 mean 35.53 accept 0.542

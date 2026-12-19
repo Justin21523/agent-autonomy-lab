@@ -1,0 +1,11 @@
+--- /mnt/c/ai_tools/engine_tune_bak_20261219/units/ai-llm-fast.service	2026-11-25 21:43:42.971711486 +0800
++++ /home/justin/.config/systemd/user/ai-llm-fast.service	2026-12-19 15:28:17.676071640 +0800
+@@ -22,7 +22,7 @@
+ Environment=ENGINE_PORT=8080
+ EnvironmentFile=-/mnt/c/ai_tools/ai-llm/compat-shim/run/fast.env
+ ExecStartPre=-/usr/bin/podman rm -f --ignore ai-llm-fast
+-ExecStart=/usr/bin/podman run --rm --name ai-llm-fast --network slirp4netns \
++ExecStart=/usr/bin/podman run --rm --name ai-llm-fast --cgroup-parent=ai.slice --network slirp4netns \
+   --device /dev/kfd --device /dev/dri/renderD128 --device /dev/dri/renderD129 \
+   --group-add keep-groups --shm-size 4g --cap-add SYS_PTRACE --security-opt seccomp=unconfined \
+   -v /mnt/c/ai_models/llm/qwen/qwen3.8-27b-1.0/int4-autoround:/model:ro \

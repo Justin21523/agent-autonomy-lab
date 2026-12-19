@@ -1,0 +1,4 @@
+sdecode [51.5, 51.5, 51.6] median 51.5 ptok 95 valid True events {'high': 0, 'max': 0, 'oom_kill': 0, 'current_gib': 38.27}
+ctx65536 [51.6, 53.6, 52.3] median 52.3 ptok 65681 valid True events {'high': 0, 'max': 0, 'oom_kill': 0, 'current_gib': 41.13}
+ctx131072 [52.6, 51.7, 50.2] median 51.7 ptok 130118 valid True events {'high': 0, 'max': 0, 'oom_kill': 0, 'current_gib': 41.26}
+ctx200000 [51.2, 50.2, 46.7] median 50.2 ptok 206103 valid True events {'high': 0, 'max': 0, 'oom_kill': 0, 'current_gib': 40.09}

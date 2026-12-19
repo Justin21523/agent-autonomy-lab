@@ -1,0 +1,4 @@
+code py_module tok/s [98.21, 98.14, 98.16] median 98.16 accept 0.8753 ctok [2048, 2048, 2048] tools 0 valid True
+GROUP code median 98.16 mean 98.16 accept 0.8753
+prose manual_en tok/s [57.33, 57.31, 57.33] median 57.33 accept 0.4081 ctok [2048, 2048, 2048] tools 0 valid True
+GROUP prose median 57.33 mean 57.33 accept 0.4081

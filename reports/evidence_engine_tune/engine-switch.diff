@@ -1,0 +1,28 @@
+--- /mnt/c/ai_tools/engine_tune_bak_20261219/engine-switch	2026-12-19 15:00:18.896692338 +0800
++++ /mnt/c/ai_tools/ai-launcher/engine-switch	2026-12-19 15:00:35.714177539 +0800
+@@ -7,11 +7,24 @@
+ [ "$want" = status ] && { echo "engine: ${cur:-unknown}"; exit 0; }
+ case "$want" in fast|iq3s|q6) ;; *) echo "engine-switch: unknown engine '$want' (fast|iq3s|q6)" >&2; exit 2;; esac
+ [ "$want" = "$cur" ] && { echo "engine already $cur"; exit 0; }
++# M18-ENGINE-TUNE: a deliberately stopped ComfyUI is idle, not "busy".  Safe only if the unit is inactive/failed
++# AND no ComfyUI python process exists AND nothing listens on :8188.  Anything else stays fail-closed.
++comfy_stopped() {
++  local state
++  state=$(systemctl --user is-active ai-comfyui.service 2>/dev/null)
++  case "$state" in inactive|failed) ;; *) return 1 ;; esac
++  ps -eo comm=,args= | awk '$1 ~ /^python/' | sed 's/minimax-h3-comfyui//g' | grep -qi comfy && return 1
++  [ -n "$(ss -Hltn 'sport = :8188' 2>/dev/null)" ] && return 1
++  return 0
++}
+ why=()
+ st=$(gpu-lease status 2>&1)
+ echo "$st" | grep -q -E '^  leases: none' || why+=("gpu-lease has an active lease: $(echo "$st" | grep '^  leases:' | head -1)")
+ echo "$st" | grep -q -E '^  waiting: none' || why+=("gpu-lease has waiting requests")
+-echo "$st" | grep -q -E 'ComfyUI /queue: idle' || why+=("ComfyUI queue is not idle (H3 render in progress)")
++if ! echo "$st" | grep -q -E 'ComfyUI /queue: idle'; then
++  if echo "$st" | grep -q -E 'ComfyUI /queue: down' && comfy_stopped; then :   # service stopped on purpose -> idle
++  else why+=("ComfyUI queue is not idle (H3 render in progress, or ComfyUI is unreachable while not cleanly stopped)"); fi
++fi
+ if [ "$want" = q6 ]; then   # q6 needs the 5080 box quiet: refuse while h3-studio is active
+   systemctl is-active --quiet h3-studio.service && why+=("q6 is exclusive and h3-studio.service is active")
+ fi
