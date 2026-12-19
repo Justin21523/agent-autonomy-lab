@@ -1,0 +1,11 @@
+[02:00:42] stopping gateway
+[02:00:42] snapshot ok: version 2026.12.1, state.tar 86090 KB, openclaw.json saved -> /mnt/c/ai_projects/agent_work/openclaw_upgrade/20261220_015758/snapshot
+[02:00:42] switched: previous tree -> /mnt/c/ai_tools/agent/openclaw/app.prev_20261220_015758
+[02:00:42] first-boot hardening applied: skill-workshop off (no autonomous skills), auto update off
+[02:00:56] doctor --fix rc=0
+[02:03:50] check listening: PASS - listening on 127.0.0.1:18789, [::1]:18789
+[02:03:50] check plugin: PASS - m13-delivery loaded
+[02:03:50] check version: PASS - version line: 'OpenClaw 2026.12.16 (012a457)' (want 2026.12.16)
+[02:03:50] check hooks: PASS - hooks task ok=True id=20261220_020233_dab184
+[02:03:50] check isolation: PASS - isolation: PASS 33/33, FAIL 0, finished=True
+[02:03:50] OK: running 2026.12.16; previous tree /mnt/c/ai_tools/agent/openclaw/app.prev_20261220_015758, snapshot /mnt/c/ai_projects/agent_work/openclaw_upgrade/20261220_015758/snapshot

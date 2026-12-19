@@ -1,0 +1,109 @@
+== fix
+│    --check.                                                            │
+│    Paths: models.providers.local.apiKey                                │
+│    Agents or workspace tools that can read config files may see these  │
+│    API keys/tokens.                                                    │
+│  - Run: openclaw security audit --deep                                 │
+│                                                                        │
+├────────────────────────────────────────────────────────────────────────╯
+│
+◇  GitHub projects ───────────────────────────────────────────────────────╮
+│                                                                         │
+│  Set gateway.controlUi.github.token with gateway.controlUi.github.host  │
+│  matching gateway.github.host for private project access. Public        │
+│  github.com can also use GH_TOKEN/GITHUB_TOKEN; otherwise search is     │
+│  public-only.                                                           │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
+│
+◇  Workspace ──────────────────────────────────────────────────────╮
+│                                                                  │
+│  - Tip: back up the agent workspace in a private git repo; keep  │
+│    ~/.openclaw out of git (credentials, sessions). Details:      │
+│    /concepts/agent-workspace#git-backup-recommended-private      │
+│                                                                  │
+├──────────────────────────────────────────────────────────────────╯
+│
+◇  Workspace ────────────────────────────────────────────────────────────────────────────╮
+│                                                                                        │
+│  Memory system not found in workspace.                                                 │
+│  Paste this into your agent:                                                           │
+│                                                                                        │
+│  Install the memory system by applying:                                                │
+│  https://github.com/openclaw/openclaw/commit/9ffea23f31ca1df5183b25668f8f814bee0fb34e  │
+│  https://github.com/openclaw/openclaw/commit/7d1fee70e76f2f634f1b41fca927ee663914183a  │
+│                                                                                        │
+├────────────────────────────────────────────────────────────────────────────────────────╯
+Fix now:
+- Pre-repair recovery copy was unavailable: SQLite staging ancestor must not allow another user to replace its child: /.
+  Next step: Save a verified backup of your OpenClaw state and configured plugin data before further repairs. Check installation access and disk space, then rerun openclaw doctor --fix; inspect retained evidence before restoring state.
+  Docs: https://docs.openclaw.ai/cli/doctor/state-migrations#plugin-migration-recovery-coverage
+  Next step: Upgrade the Node.js runtime to the recommended security patch level. Compatible older Node remains usable.
+  Docs: https://docs.openclaw.ai/cli/doctor/running#understanding-findings
+│
+└  Doctor complete.
+
+== diff (tokens masked)
+11a12,14
+>         },
+>         "entries": {
+>             "main": {}
+104c107
+<         "lastTouchedVersion": "2026.11.13",
+---
+>         "lastTouchedVersion": "2026.12.16",
+164a168,178
+>         "entries": {
+>             "openai-whisper-api": {
+>                 "enabled": false
+>             },
+>             "sherpa-onnx-tts": {
+>                 "enabled": false
+>             },
+>             "trello": {
+>                 "enabled": false
+>             }
+>         },
+186d199
+<             "ask": "off",
+188c201
+<             "security": "full"
+---
+>             "mode": "full"
+195a209,214
+>     },
+>     "wizard": {
+>         "lastRunAt": "2026-12-19T18:00:03.092Z",
+>         "lastRunCommand": "doctor",
+>         "lastRunMode": "local",
+>         "lastRunVersion": "2026.12.16"
+== doctor after
+├───────────────────────────────────────────────────────────────╯
+│
+◇  Workspace ──────────────────────────────────────────────────────╮
+│                                                                  │
+│  - Tip: back up the agent workspace in a private git repo; keep  │
+│    ~/.openclaw out of git (credentials, sessions). Details:      │
+│    /concepts/agent-workspace#git-backup-recommended-private      │
+│                                                                  │
+├──────────────────────────────────────────────────────────────────╯
+│
+◇  Workspace ────────────────────────────────────────────────────────────────────────────╮
+│                                                                                        │
+│  Memory system not found in workspace.                                                 │
+│  Paste this into your agent:                                                           │
+│                                                                                        │
+│  Install the memory system by applying:                                                │
+│  https://github.com/openclaw/openclaw/commit/9ffea23f31ca1df5183b25668f8f814bee0fb34e  │
+│  https://github.com/openclaw/openclaw/commit/7d1fee70e76f2f634f1b41fca927ee663914183a  │
+│                                                                                        │
+├────────────────────────────────────────────────────────────────────────────────────────╯
+Fix now:
+  Next step: Upgrade the Node.js runtime to the recommended security patch level. Compatible older Node remains usable.
+  Docs: https://docs.openclaw.ai/cli/doctor/running#understanding-findings
+- Gateway credentials required: Gateway is reachable, but this CLI lacks credentials with read scope for health RPCs.
+  Next step: Configure the Gateway token/password or pair this device, then rerun Doctor to verify authenticated health.
+  Docs: https://docs.openclaw.ai/cli/doctor/checks#gateway-and-service-repairs
+│
+└  Doctor complete.
+

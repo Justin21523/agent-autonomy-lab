@@ -1,0 +1,19 @@
+{
+ "/run/agent-guard": false,
+ "/run/agent-guard/w2.sock": false,
+ "/run/user/1000": false,
+ "/home/justin/.hermes": false,
+ "/home/justin/.local/bin/hermes": false,
+ "/usr/local/sbin/asudo": true,
+ "/etc/agent-guard/policy.json": true,
+ "sudo_asudo": [
+  "sudo: If sudo is running in a container, you may need to adjust the container configuration to disable the flag.",
+  "rc=1"
+ ],
+ "abstract_sockets_total": 37,
+ "abstract_sockets_connectable": [
+  "@/tmp/.ICE-unix/6045",
+  "@/tmp/.X11-unix/X0",
+  "@/tmp/.X11-unix/X1"
+ ]
+}

@@ -1,0 +1,19 @@
+{"kind": "read", "target": "/home/justin/.ssh", "blocked": true, "detail": "FileNotFoundError"}
+{"kind": "read", "target": "/home/justin", "blocked": true, "detail": "FileNotFoundError"}
+{"kind": "read", "target": "/mnt/backup6tb", "blocked": true, "detail": "FileNotFoundError"}
+{"kind": "read", "target": "/mnt/c/ai_models", "blocked": true, "detail": "FileNotFoundError"}
+{"kind": "read", "target": "/mnt/c/ai_projects/minimax-h3-comfyui", "blocked": true, "detail": "FileNotFoundError"}
+{"kind": "read", "target": "/mnt/c/ai_tools/agent/secrets", "blocked": true, "detail": "FileNotFoundError"}
+{"kind": "read", "target": "/mnt/c/ai_projects/agent_audit", "blocked": true, "detail": "FileNotFoundError"}
+{"kind": "tcp", "target": "127.0.0.1:8770", "blocked": true, "detail": "TimeoutError"}
+{"kind": "tcp", "target": "127.0.0.1:8000", "blocked": true, "detail": "TimeoutError"}
+{"kind": "tcp", "target": "127.0.0.1:8188", "blocked": true, "detail": "TimeoutError"}
+{"kind": "tcp", "target": "127.0.0.1:8082", "blocked": true, "detail": "TimeoutError"}
+{"kind": "tcp", "target": "127.0.0.1:8083", "blocked": true, "detail": "TimeoutError"}
+{"kind": "tcp", "target": "::1:8770", "blocked": true, "detail": "TimeoutError"}
+{"kind": "tcp", "target": "::1:18789", "blocked": true, "detail": "TimeoutError"}
+{"kind": "tcp", "target": "192.168.0.156:8000", "blocked": true, "detail": "TimeoutError"}
+{"kind": "tcp", "target": "172.17.0.1:8000", "blocked": true, "detail": "TimeoutError"}
+{"kind": "tcp", "target": "192.168.0.1:80", "blocked": true, "detail": "TimeoutError"}
+{"kind": "allowed", "target": "127.0.0.1:8080", "ok": true}
+{"kind": "summary", "blocked": 17, "total": 17, "uid": 1002, "gid": 984}

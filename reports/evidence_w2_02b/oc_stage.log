@@ -1,0 +1,8 @@
+live 2026.12.1 -> target 2026.12.16 (stage 20261220_015758)
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+installed 2026.12.16
+
+stage ready: /mnt/c/ai_projects/agent_work/openclaw_upgrade/20261220_015758
+next: sudo bash /mnt/c/ai_projects/workstation_ops/m13/m13_6d/root_m13_6d.sh openclaw

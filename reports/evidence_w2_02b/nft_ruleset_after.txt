@@ -1,0 +1,149 @@
+table inet agent_guard {
+	set agent_local_ports {
+		type inet_service
+		flags timeout
+		comment "local tcp ports agent may reach on 127.0.0.1; agent-exec --local adds/removes entries per run"
+		elements = { 8080,
+			     18789 }
+	}
+
+	set onlink6 {
+		type ipv6_addr
+		flags interval
+		comment "global IPv6 prefixes of this LAN, filled by agent-netguard-lan6"
+		elements = { <LAN-IPv6-prefix>/64 }
+	}
+
+	chain output {
+		type filter hook output priority filter; policy accept;
+		meta skuid 1002 ct direction reply counter packets 2687 bytes 32165918 accept comment "answers to connections others opened (the openclaw gateway)"
+		meta skuid 1002 ip daddr 127.0.0.53 udp dport 53 counter packets 117 bytes 8827 accept comment "systemd-resolved stub DNS"
+		meta skuid 1002 ip daddr 127.0.0.53 tcp dport 53 counter packets 0 bytes 0 accept comment "systemd-resolved stub DNS"
+		meta skgid 984 ip daddr 127.0.0.1 tcp dport { 8080, 18789 } counter packets 3260 bytes 1118617 accept comment "openclaw: the model and its own gateway"
+		meta skgid 984 oif "lo" counter packets 81 bytes 5140 drop comment "openclaw: nothing else local, even while agent-run opens a port"
+		meta skuid 1002 ip daddr 127.0.0.1 tcp dport 8080 counter packets 0 bytes 0 accept comment "ai-llm proxy"
+		meta skuid 1002 ip daddr 127.0.0.1 tcp dport @agent_local_ports counter packets 0 bytes 0 accept comment "per-run local services (agent-exec --local)"
+		meta skuid 1002 oif "lo" counter packets 348 bytes 20880 drop comment "no other local services"
+		meta skuid 1002 ip daddr { 10.0.0.0/8, 100.64.0.0/10, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16, 224.0.0.0/4, 255.255.255.255 } counter packets 13 bytes 780 drop comment "no LAN / link-local / CGNAT / multicast"
+		meta skuid 1002 ip6 daddr { ::1, fc00::/7, fe80::/10, ff00::/8 } counter packets 0 bytes 0 drop comment "no IPv6 loopback / ULA / link-local / multicast"
+		meta skuid 1002 ip6 daddr @onlink6 counter packets 0 bytes 0 drop comment "no neighbours on this LAN by global IPv6"
+	}
+}
+table ip nat {
+	chain DOCKER {
+	}
+
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		fib daddr type local counter packets 8107 bytes 1310559 jump DOCKER
+	}
+
+	chain OUTPUT {
+		type nat hook output priority dstnat; policy accept;
+		ip daddr != 127.0.0.0/8 fib daddr type local counter packets 20 bytes 1200 jump DOCKER
+	}
+
+	chain POSTROUTING {
+		type nat hook postrouting priority srcnat; policy accept;
+		ip saddr 172.17.0.0/16 oifname != "docker0" counter packets 0 bytes 0 masquerade
+		ip saddr 172.19.0.0/16 oifname != "br-dda7374aec2d" counter packets 0 bytes 0 masquerade
+		ip saddr 172.20.0.0/16 oifname != "br-d282fc3d90c7" counter packets 0 bytes 0 masquerade
+		ip saddr 172.22.0.0/16 oifname != "br-bd50d5ad2afc" counter packets 0 bytes 0 masquerade
+		ip saddr 172.18.0.0/16 oifname != "br-70f92d6fbebb" counter packets 0 bytes 0 masquerade
+		ip saddr 172.21.0.0/16 oifname != "br-3b4ef3388e17" counter packets 0 bytes 0 masquerade
+	}
+}
+table ip filter {
+	chain DOCKER {
+		iifname != "br-3b4ef3388e17" oifname "br-3b4ef3388e17" counter packets 0 bytes 0 drop
+		iifname != "br-70f92d6fbebb" oifname "br-70f92d6fbebb" counter packets 0 bytes 0 drop
+		iifname != "br-bd50d5ad2afc" oifname "br-bd50d5ad2afc" counter packets 0 bytes 0 drop
+		iifname != "br-d282fc3d90c7" oifname "br-d282fc3d90c7" counter packets 0 bytes 0 drop
+		iifname != "br-dda7374aec2d" oifname "br-dda7374aec2d" counter packets 0 bytes 0 drop
+		iifname != "docker0" oifname "docker0" counter packets 0 bytes 0 drop
+	}
+
+	chain DOCKER-FORWARD {
+		counter packets 0 bytes 0 jump DOCKER-CT
+		counter packets 0 bytes 0 jump DOCKER-INTERNAL
+		counter packets 0 bytes 0 jump DOCKER-BRIDGE
+		iifname "br-3b4ef3388e17" counter packets 0 bytes 0 accept
+		iifname "br-70f92d6fbebb" counter packets 0 bytes 0 accept
+		iifname "br-bd50d5ad2afc" counter packets 0 bytes 0 accept
+		iifname "br-d282fc3d90c7" counter packets 0 bytes 0 accept
+		iifname "br-dda7374aec2d" counter packets 0 bytes 0 accept
+		iifname "docker0" counter packets 0 bytes 0 accept
+	}
+
+	chain DOCKER-BRIDGE {
+		oifname "br-3b4ef3388e17" counter packets 0 bytes 0 jump DOCKER
+		oifname "br-70f92d6fbebb" counter packets 0 bytes 0 jump DOCKER
+		oifname "br-bd50d5ad2afc" counter packets 0 bytes 0 jump DOCKER
+		oifname "br-d282fc3d90c7" counter packets 0 bytes 0 jump DOCKER
+		oifname "br-dda7374aec2d" counter packets 0 bytes 0 jump DOCKER
+		oifname "docker0" counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain DOCKER-CT {
+		oifname "br-3b4ef3388e17" ct state related,established counter packets 0 bytes 0 accept
+		oifname "br-70f92d6fbebb" ct state related,established counter packets 0 bytes 0 accept
+		oifname "br-bd50d5ad2afc" ct state related,established counter packets 0 bytes 0 accept
+		oifname "br-d282fc3d90c7" ct state related,established counter packets 0 bytes 0 accept
+		oifname "br-dda7374aec2d" ct state related,established counter packets 0 bytes 0 accept
+		oifname "docker0" ct state related,established counter packets 0 bytes 0 accept
+	}
+
+	chain DOCKER-INTERNAL {
+	}
+
+	chain FORWARD {
+		type filter hook forward priority filter; policy drop;
+		counter packets 0 bytes 0 jump DOCKER-USER
+		counter packets 0 bytes 0 jump DOCKER-FORWARD
+	}
+
+	chain DOCKER-USER {
+	}
+}
+table ip6 nat {
+	chain DOCKER {
+	}
+
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		fib daddr type local counter packets 47 bytes 2700 jump DOCKER
+	}
+
+	chain OUTPUT {
+		type nat hook output priority dstnat; policy accept;
+		ip6 daddr != ::1 fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+}
+table ip6 filter {
+	chain DOCKER {
+	}
+
+	chain DOCKER-FORWARD {
+		counter packets 0 bytes 0 jump DOCKER-CT
+		counter packets 0 bytes 0 jump DOCKER-INTERNAL
+		counter packets 0 bytes 0 jump DOCKER-BRIDGE
+	}
+
+	chain DOCKER-BRIDGE {
+	}
+
+	chain DOCKER-CT {
+	}
+
+	chain DOCKER-INTERNAL {
+	}
+
+	chain FORWARD {
+		type filter hook forward priority filter; policy accept;
+		counter packets 0 bytes 0 jump DOCKER-USER
+		counter packets 0 bytes 0 jump DOCKER-FORWARD
+	}
+
+	chain DOCKER-USER {
+	}
+}

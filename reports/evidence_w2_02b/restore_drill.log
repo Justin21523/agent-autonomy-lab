@@ -1,0 +1,8 @@
+restore-test program: 48253 files, 0 mismatches
+restore-test system: 18 files, 0 mismatches
+restore-test work: 23037 files, 0 mismatches
+restore-test oc2: 13 files, 0 mismatches
+RESTORE_TEST=PASS (0 mismatches)
+archives OK; backup version 2026.12.1, live 2026.12.1
+apply would: stop openclaw-gateway; mv /mnt/c/ai_tools/agent/openclaw/{app,node} and /mnt/c/ai_projects/agent_work/openclaw aside (*.rollback_<ts>); extract program.tar.zst and openclaw_work.tar.zst; replay ACL; start
+system files (units, nft, sandbox) are in /mnt/c/ai_tools/openclaw_bak_m18_w2_02b/system.tar.zst and are restored by hand only

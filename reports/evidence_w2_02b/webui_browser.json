@@ -1,0 +1,12 @@
+{
+ "http": 200,
+ "url_has_token": false,
+ "text_has_long_secret": false,
+ "page_errors": [],
+ "console_errors": [
+  "error: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+  "error: Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+ ],
+ "console_warnings": [],
+ "visible_text": "OpenClaw\nThis Gateway expects its token\n\nCouldn’t connect to 127.0.0.1:18789. Enter its token or password to continue.\n\nGateway URL\nGateway secret\nConnect\nPair with a code instead\nOn the computer running OpenClaw, run \nopenclaw gateway auth-token --show\n. Paste its token into Gateway secret.\nExample for the work profile: openclaw --profile work gateway auth-token --show\nIf no token is configured, run \nopenclaw doctor --generate-gateway-token\n on the gateway host.\nClick Connect again after updating the Gateway secret.\nShow details\nLearn more"
+}

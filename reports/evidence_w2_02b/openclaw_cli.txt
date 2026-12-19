@@ -1,0 +1,176 @@
+===== openclaw --version
+OpenClaw 2026.12.16 (012a457)
+===== openclaw mcp --help
+
+OpenClaw 2026.12.16 (012a457) — All your chats, one OpenClaw.
+
+Usage: openclaw mcp [options] [command]
+
+Manage OpenClaw mcp.servers config and channel bridge
+
+Options:
+  -h, --help  Display help for command
+
+Commands:
+  add         Add one MCP server from flags and check it before saving
+  configure   Update MCP server operator controls without replacing the server
+  doctor      Check configured MCP servers for static setup problems
+  list        List OpenClaw-managed MCP servers from mcp.servers
+  login       Authorize an OAuth MCP server
+  logout      Clear stored OAuth credentials for an MCP server
+  probe       Connect to configured MCP servers and list available capabilities
+  reload      Dispose cached MCP runtimes so new config is used on the next turn
+  serve       Expose OpenClaw channels over MCP stdio
+  set         Set one OpenClaw-managed MCP server from a JSON object
+  show        Show one OpenClaw-managed MCP server or the full mcp.servers
+              config
+  status      Show configured MCP server transport status without connecting
+  tools       Update per-server MCP tool include/exclude filters
+  unset       Remove one OpenClaw-managed MCP server
+===== openclaw mcp serve --help
+
+OpenClaw 2026.12.16 (012a457) — All your chats, one OpenClaw.
+
+Usage: openclaw mcp serve [options]
+
+Expose OpenClaw channels over MCP stdio
+
+Options:
+  --claude-channel-mode <mode>  Claude channel notification mode: auto, on, or
+                                off (default: "auto")
+  -h, --help                    Display help for command
+  --password <password>         Gateway password (if required)
+  --password-file <path>        Read gateway password from file
+  --token <token>               Gateway token (if required)
+  --token-file <path>           Read gateway token from file
+  --url <url>                   Gateway WebSocket URL (defaults to
+                                gateway.remote.url when configured)
+  -v, --verbose                 Verbose logging to stderr (default: false)
+===== openclaw mcp list
+OpenClaw-managed MCP servers (/work/openclaw/state/openclaw.json):
+- pw
+
+Note: this command only shows OpenClaw-managed mcp.servers entries and does not include mcporter servers from config/mcporter.json.
+===== openclaw skills --help
+
+OpenClaw 2026.12.16 (012a457) — All your chats, one OpenClaw.
+
+Usage: openclaw skills [options] [command]
+
+List and inspect available skills
+
+Options:
+  --agent <id>  Target agent workspace (defaults to cwd-inferred, then default
+                agent)
+  -h, --help    Display help for command
+  --json        Output as JSON (default: false)
+
+Commands:
+  check         Check which skills are ready, visible, or missing requirements
+  info          Show detailed information about a skill
+  install       Install a skill from ClawHub, git, or a local directory
+  library       Manage authenticated personal and team skill libraries
+  lint          Find missing file references in a local agent’s skills
+  list          List all available skills
+  search        Search ClawHub skills
+  update        Update ClawHub-installed skills in the active or shared managed
+                directory
+  verify        Verify a ClawHub skill with ClawHub
+
+Docs: https://docs.openclaw.ai/cli/skills
+
+===== openclaw skills list
+Skills (45/79 ready)
+┌───────────────┬──────────────────────────┬──────────────────────────────────────────────────────┬────────────────────┐
+│ Status        │ Skill                    │ Description                                          │ Source             │
+├───────────────┼──────────────────────────┼──────────────────────────────────────────────────────┼────────────────────┤
+│ △ needs setup │ 🔐 1password             │ Set up and use 1Password CLI for sign-in, desktop    │ openclaw-bundled   │
+│               │                          │ integration, and reading or injecting secrets.       │                    │
+│ ✓ ready       │ add-model-provider       │ Add and live-prove a model provider with non-        │ openclaw-custodian │
+│               │                          │ interactive config one-liners, without exposing      │                    │
+│               │                          │ credentials.                                         │                    │
+│ ✓ ready       │ ai-inbox                 │ 個人收件匣與專案文件的 RAG                           │ openclaw-extra     │
+│               │                          │ 入庫（文字、PDF、圖片）；查詢與說明用，不會自己搬移  │                    │
+│               │                          │ 或刪除檔案                                           │                    │
+│ ✓ ready       │ ai-llm                   │ R9700 本機 LLM 的 profile 清單與切換指令（只供查詢） │ openclaw-extra     │
+│ △ needs setup │ 📝 apple-notes           │ Create, view, edit, delete, search, move, or export  │ openclaw-bundled   │
+│               │                          │ Apple Notes via the memo CLI on macOS.               │                    │
+│ △ needs setup │ ⏰ apple-reminders       │ List, add, edit, complete, or delete Apple           │ openclaw-bundled   │
+│               │                          │ Reminders and reminder lists via remindctl.          │                    │
+│ ✓ ready       │ asset3d                  │ 用 asset3d 生成 3D 角色：指令、預設參數、限制        │ openclaw-extra     │
+│ ✓ ready       │ backup-audit             │ 掃描來源目錄與鏡像備份目錄中的平鋪備份檔案，依命名規 │ openclaw-extra     │
+│               │                          │ 則 `<前綴>_YYYYMMDD_HHMMSS_<名稱>`                   │                    │
+│               │                          │ 分組，比對兩側差異、SHA256SUMS 完整性，支援 known_   │                    │
+│               │                          │ incomplete.json 已知清單豁免，並對每組標記狀態（OK / │                    │
+│               │                          │ OK_MIRROR_ONL（自造工具，tool-factory 產生）         │                    │
+│ △ needs setup │ 🐻 bear-notes            │ Create, search, and manage Bear notes via grizzly    │ openclaw-bundled   │
+│               │                          │ CLI.                                                 │                    │
+│ △ needs setup │ 📰 blogwatcher           │ Monitor blogs and RSS/Atom feeds for updates using   │ openclaw-bundled   │
+│               │                          │ the blogwatcher CLI.                                 │                    │
+│ △ needs setup │ 🫐 blucli                │ BluOS CLI (blu) for discovery, playback, grouping,   │ openclaw-bundled   │
+│               │                          │ and volume.                                          │                    │
+│ △ needs setup │ 📸 camsnap               │ Capture frames or clips from RTSP/ONVIF cameras and  │ openclaw-bundled   │
+│               │                          │ local webcams, including USB pan/tilt/zoom control.  │                    │
+│ ✓ ready       │ clawhub                  │ Find an integration when asked to install, connect,  │ openclaw-bundled   │
+│               │                          │ or set up an app. Search ClawHub for plugins by      │                    │
+│               │                          │ default, or skills and agent Templates when          │                    │
+│               │                          │ requested; add Templates; install, verify, update,   │                    │
+│               │                          │ uninstall, publish, or sync skills.                  │                    │
+│ ✓ ready       │ clip-tag                 │ 使用 open_clip（ViT-B-                               │ openclaw-extra     │
+│               │                          │ 32）對指定資料夾內的圖片進行零樣本場景分類，輸出每張 │                    │
+│               │                          │ 圖前 5 個場景標籤與分數，結果以 JSON                 │                    │
+│               │                          │ 寫入輸出目錄，stdout 同步印出摘要。GPU 存取一律透過  │                    │
+│               │                          │ `gpu-lease run --class BATCH`                        │                    │
+│               │                          │ 取得。（自造工具，tool-factory 產生）                │                    │
+│ ✓ ready       │ cloud-image-bake         │ Bake, select, prove, and safely retire a Cloud       │ openclaw-custodian │
+│               │                          │ Worker image with crabbox and config one-liners.     │                    │
+│ △ needs setup │ 🧩 coding-agent          │ Delegate coding work to Codex, Claude Code, or       │ openclaw-bundled   │
+===== openclaw plugins list
+Warning: Persisted plugin registry no longer matches current plugin discovery or metadata; using derived plugin index. Run `openclaw plugins registry --refresh` to update the persisted registry.
+
+Plugins (3/82 enabled)
+Trust is provenance, not a code-safety guarantee.
+Source roots:
+  stock: /work/openclaw/app/node_modules/openclaw/dist/extensions
+  global: /work/openclaw/state/extensions
+
+┌──────────────────┬──────────────────┬──────────┬──────────┬──────────────────────────┬────────────┬──────────────────┐
+│ Name             │ ID               │ Format   │ Status   │ Source                   │ Version    │ Trust            │
+├──────────────────┼──────────────────┼──────────┼──────────┼──────────────────────────┼────────────┼──────────────────┤
+│ M13 delivery     │ m13-delivery     │ openclaw │ enabled  │ /work/openclaw/plugins/  │ 1.0.0      │ record-missing   │
+│                  │                  │          │          │ m13-delivery/index.js    │            │                  │
+│                  │                  │          │          │ Deliver the model's own  │            │                  │
+│                  │                  │          │          │ final answer (no extra   │            │                  │
+│                  │                  │          │          │ completion-check pass);  │            │                  │
+│                  │                  │          │          │ add session facts after  │            │                  │
+│                  │                  │          │          │ /new.                    │            │                  │
+│ A2A              │ a2a              │ openclaw │ disabled │ stock:a2a/index.js       │ 2026.12.16 │ bundled          │
+│                  │                  │          │          │ A2A v1.0 Agent-to-Agent  │            │                  │
+│                  │                  │          │          │ protocol channel plugin. │            │                  │
+│ Active Memory    │ active-memory    │ openclaw │ disabled │ stock:active-memory/     │            │ bundled          │
+│                  │                  │          │          │ index.js                 │            │                  │
+│                  │                  │          │          │ Runs bounded pre-reply   │            │                  │
+│                  │                  │          │          │ memory retrieval and     │            │                  │
+│                  │                  │          │          │ implements per-agent     │            │                  │
+│                  │                  │          │          │ Remember across          │            │                  │
+│                  │                  │          │          │ conversations for        │            │                  │
+│                  │                  │          │          │ eligible private         │            │                  │
+│                  │                  │          │          │ conversations.           │            │                  │
+│ @openclaw/admin- │ admin-http-rpc   │ openclaw │ disabled │ stock:admin-http-rpc/    │ 2026.12.16 │ bundled          │
+│ http-rpc         │                  │          │          │ index.js                 │            │                  │
+│                  │                  │          │          │ OpenClaw admin HTTP RPC  │            │                  │
+│                  │                  │          │          │ endpoint                 │            │                  │
+│ Advisor          │ advisor          │ openclaw │ disabled │ stock:advisor/index.js   │ 2026.12.16 │ bundled          │
+│                  │                  │          │          │ Reviews ongoing agent    │            │                  │
+│                  │                  │          │          │ work on the session's    │            │                  │
+│                  │                  │          │          │ own model and offers     │            │                  │
+│                  │                  │          │          │ one short correction.    │            │                  │
+│ Agent Guidance   │ agent-guidance   │ openclaw │ disabled │ stock:agent-guidance/    │ 2026.12.16 │ bundled          │
+│                  │                  │          │          │ index.js                 │            │                  │
+│                  │                  │          │          │ Shares instruction       │            │                  │
+│                  │                  │          │          │ files across selected    │            │                  │
+│                  │                  │          │          │ agents without editing   │            │                  │
+│                  │                  │          │          │ their workspace files.   │            │                  │
+===== openclaw cron list
+ID                                   Declaration              Name                     Schedule                         Next       Last       Status              Target    Delivery                                                         Agent ID   Owner                    Model               
+d8c5de71-67dc-4aae-9229-590522c585db memory-core:memory-dr... Memory Dreaming Promo... cron 0 3 * * * (exact)           in 51m     23h ago    ok                  isolated  not requested (not requested)                                    main       -                        -

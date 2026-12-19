@@ -1,0 +1,53 @@
+## before
+https://context7.com             200 exit=0
+https://mcp.context7.com/mcp     405 exit=0
+https://example.com              200 exit=0
+mcp.context7.com pinned 98.91.39.95 405 exit=0
+## dry-run
+DRY-RUN nothing changed
+--- /etc/hosts would gain:
+0.0.0.0 context7.com # exam-netguard
+:: context7.com # exam-netguard
+0.0.0.0 mcp.context7.com # exam-netguard
+:: mcp.context7.com # exam-netguard
+--- nft (auto off after 4h):
+table inet exam_guard
+delete table inet exam_guard
+table inet exam_guard {
+    set c7v4 { type ipv4_addr; elements = { 76.76.21.21, 98.91.39.95 } }
+    set c7v6 { type ipv6_addr;  }
+    chain output {
+        type filter hook output priority -5; policy accept;
+        oif "lo" accept
+        ip daddr @c7v4 counter reject
+        ip6 daddr @c7v6 counter reject
+    }
+    chain forward {
+        type filter hook forward priority -5; policy accept;
+        ip daddr @c7v4 counter reject
+        ip6 daddr @c7v6 counter reject
+    }
+}
+
+## on
+exam mode ON for 10m: Context7 blocked (76.76.21.21, 98.91.39.95)
+exam mode: ON; hosts sinkhole yes; nft yes; addresses ['76.76.21.21', '98.91.39.95']; rejected packets 4
+https://context7.com             000 exit=7
+https://mcp.context7.com/mcp     000 exit=7
+https://example.com              200 exit=0
+mcp.context7.com pinned 98.91.39.95 000 exit=7
+exam mode: ON; hosts sinkhole yes; nft yes; addresses ['76.76.21.21', '98.91.39.95']; rejected packets 5
+NEXT                            LEFT LAST PASSED UNIT                        ACTIVATES
+Sun 2026-12-20 02:15:57 CST 4min 59s -         - exam-netguard-refresh.timer exam-netguard-refresh.service
+Sun 2026-12-20 02:20:57 CST     9min -         - exam-netguard-ttl.timer     exam-netguard-ttl.service
+
+## off
+exam mode OFF
+exam mode: OFF
+https://context7.com             200 exit=0
+https://mcp.context7.com/mcp     405 exit=0
+https://example.com              200 exit=0
+mcp.context7.com pinned 98.91.39.95 405 exit=0
+hosts lines left: 0
+after ttl:
+exam mode: OFF
