@@ -1,0 +1,107 @@
+[
+ {
+  "engine": "iq3s",
+  "ts": "2026-12-19 14:34:22",
+  "url": "http://127.0.0.1:18082",
+  "cases": [
+   {
+    "case": "effort_none",
+    "status": 200,
+    "ok": true,
+    "content_chars": 36,
+    "reasoning_chars": 0,
+    "tool_calls": 0,
+    "finish": "stop",
+    "wall_s": 1.2,
+    "content_head": "391\nThe product of 17 and 23 is 391."
+   },
+   {
+    "case": "enable_thinking_false",
+    "status": 200,
+    "ok": true,
+    "content_chars": 36,
+    "reasoning_chars": 0,
+    "tool_calls": 0,
+    "finish": "stop",
+    "wall_s": 0.5,
+    "content_head": "391\nThe product of 17 and 23 is 391."
+   },
+   {
+    "case": "effort_low",
+    "status": 200,
+    "ok": true,
+    "content_chars": 1630,
+    "reasoning_chars": 2721,
+    "tool_calls": 0,
+    "finish": "stop",
+    "wall_s": 48.2,
+    "content_head": "# Solving the Seating Puzzle\n\n## Rules Recap\n1. Ann ∉ {1, 5}\n2. Ben < Cara (position), and |Ben − Cara| ≥ 2\n3. Dev and E"
+   },
+   {
+    "case": "effort_low_stream",
+    "status": 200,
+    "ok": true,
+    "content_chars": 1953,
+    "reasoning_chars": 2570,
+    "tool_calls": 0,
+    "finish": "stop",
+    "wall_s": 34.8,
+    "content_head": "# Solving the Seating Puzzle\n\n## Rules Recap\n| # | Rule |\n|---|------|\n| R1 | Ann ∉ {1, 5} |\n| R2 | Ben < Cara, gap ≥ 2 "
+   },
+   {
+    "case": "effort_medium",
+    "status": 200,
+    "ok": true,
+    "content_chars": 1785,
+    "reasoning_chars": 4848,
+    "tool_calls": 0,
+    "finish": "stop",
+    "wall_s": 47.2,
+    "content_head": "## Systematic Search\n\nI fix the **Dev–Eli adjacent pair** first (8 ordered placements), then place Ann, Ben, Cara in the"
+   },
+   {
+    "case": "profile_default",
+    "status": 200,
+    "ok": true,
+    "content_chars": 1785,
+    "reasoning_chars": 4848,
+    "tool_calls": 0,
+    "finish": "stop",
+    "wall_s": 44.8,
+    "content_head": "## Systematic Search\n\nI fix the **Dev–Eli adjacent pair** first (8 ordered placements), then place Ann, Ben, Cara in the"
+   },
+   {
+    "case": "budget_512_profile",
+    "status": 200,
+    "ok": true,
+    "content_chars": 1952,
+    "reasoning_chars": 1405,
+    "tool_calls": 0,
+    "finish": "stop",
+    "wall_s": 26.1,
+    "content_head": "## Systematic Search\n\n**Rules restated:**\n- R1: Ann ∉ {1, 5}\n- R2: Ben < Cara and Cara − Ben ≥ 2\n- R3: |Dev − Eli| = 1\n-"
+   },
+   {
+    "case": "tool_call_low",
+    "status": 200,
+    "ok": true,
+    "content_chars": 0,
+    "reasoning_chars": 130,
+    "tool_calls": 1,
+    "finish": "tool_calls",
+    "wall_s": 7.3,
+    "content_head": ""
+   }
+  ],
+  "compare": null,
+  "log": {
+   "requests": 8,
+   "non_200_or_upstream_err": 0,
+   "http_400": 0,
+   "rescue_events": [],
+   "think_cap": []
+  },
+  "failures": [],
+  "PASS": true
+ }
+]

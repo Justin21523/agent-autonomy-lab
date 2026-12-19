@@ -1,0 +1,6 @@
+snapshot integrity OK (33 files)
+[dry-run] would restore /mnt/c/ai_tools/ai-llm/sidecar/budget.py
+[dry-run] would restore /mnt/c/ai_tools/ai-llm/sidecar/sidecar.py
+[dry-run] would restore /mnt/c/ai_tools/ai-llm/sidecar/stream_guard.py
+files differing from snapshot: 3
+[dry-run] would run: systemctl --user restart ai-llm-sidecar.service, then check :8082 health and :8083

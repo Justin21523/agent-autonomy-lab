@@ -1,0 +1,3 @@
+snapshot integrity OK (33 files)
+files differing from snapshot: 0
+[dry-run] would run: systemctl --user restart ai-llm-sidecar.service, then check :8082 health and :8083

@@ -1,0 +1,30 @@
+    def test_vllm_cap_after_tool_retry_still_rescues(fast, mock):
+        mock.script("tr", [sse_resp(case3_stream()), sse_resp(think_chunks(n=300)), answer(True)])
+        r = fast.chat(freq(stream=True, tools=TOOLS, reasoning_effort="medium", max_tokens=8192), "tr")
+>       assert r["status"] == 200 and r["content"] == "RESCUED" and len(mock.chat_requests()) == 3
+E       AssertionError: assert (200 == 200 and 'LATE' == 'RESCUED'
+E         
+E         - RESCUED
+E         + LATE)
+
+tests/test_sidecar_w1_01.py:751: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_sidecar_w1_01.py::test_case5_engine_formats[vllm-thinking_token_budget]
+FAILED tests/test_sidecar_w1_01.py::test_vllm_upstream_never_gets_a_budget_key[fast]
+FAILED tests/test_sidecar_w1_01.py::test_vllm_upstream_never_gets_a_budget_key[fast-mx]
+FAILED tests/test_sidecar_w1_01.py::test_vllm_over_budget_is_cut_and_rescued[True-True]
+FAILED tests/test_sidecar_w1_01.py::test_vllm_over_budget_is_cut_and_rescued[True-False]
+FAILED tests/test_sidecar_w1_01.py::test_vllm_over_budget_is_cut_and_rescued[False-True]
+FAILED tests/test_sidecar_w1_01.py::test_vllm_over_budget_is_cut_and_rescued[False-False]
+FAILED tests/test_sidecar_w1_01.py::test_vllm_effort_levels_and_profile_default_are_capped[None]
+FAILED tests/test_sidecar_w1_01.py::test_vllm_effort_levels_and_profile_default_are_capped[low]
+FAILED tests/test_sidecar_w1_01.py::test_vllm_effort_levels_and_profile_default_are_capped[medium]
+FAILED tests/test_sidecar_w1_01.py::test_vllm_effort_levels_and_profile_default_are_capped[xhigh]
+FAILED tests/test_sidecar_w1_01.py::test_vllm_under_budget_is_untouched[False]
+FAILED tests/test_sidecar_w1_01.py::test_vllm_nonstream_tool_call_through_internal_stream
+FAILED tests/test_sidecar_w1_01.py::test_vllm_failed_rescue_still_answers[True-empty]
+FAILED tests/test_sidecar_w1_01.py::test_vllm_failed_rescue_still_answers[True-http500]
+FAILED tests/test_sidecar_w1_01.py::test_vllm_failed_rescue_still_answers[False-empty]
+FAILED tests/test_sidecar_w1_01.py::test_vllm_failed_rescue_still_answers[False-http500]
+FAILED tests/test_sidecar_w1_01.py::test_vllm_cap_after_tool_retry_still_rescues
+18 failed, 39 passed in 11.23s

@@ -50,13 +50,14 @@ class Mock:
         self.requests = []            # {"path","headers","json","case"}
         self.scripts = {}
         self.counts = {}
+        self.aborted = set()
         self.loop = asyncio.new_event_loop()
         self.ready = threading.Event()
         threading.Thread(target=self._run, daemon=True).start()
         assert self.ready.wait(5)
 
     def reset(self):
-        self.requests.clear(); self.scripts.clear(); self.counts.clear()
+        self.requests.clear(); self.scripts.clear(); self.counts.clear(); self.aborted.clear()
 
     def script(self, case, resps):
         self.scripts[case] = resps; self.counts[case] = 0
@@ -95,8 +96,10 @@ class Mock:
             if resp["kind"] == "sse":
                 w.write(b"HTTP/1.1 200 OK\r\ncontent-type: text/event-stream\r\ncache-control: no-cache\r\nconnection: close\r\n\r\n")
                 for ch in resp["chunks"]:
+                    if r.at_eof():                              # the sidecar hung up on us (budget cap)
+                        self.aborted.add(case); return
                     w.write(b"data: " + json.dumps(ch).encode() + b"\n\n"); await w.drain()
-                    await asyncio.sleep(0)
+                    await asyncio.sleep(resp.get("delay", 0))
                 if (js or {}).get("stream_options", {}).get("include_usage") and resp.get("usage"):
                     w.write(b"data: " + json.dumps({"id": "x", "object": "chat.completion.chunk", "choices": [], "usage": resp["usage"]}).encode() + b"\n\n")
                 w.write(b"data: [DONE]\n\n"); await w.drain()
@@ -545,7 +548,10 @@ def test_case5_engine_formats(backend, key):
     b = load("budget")
     r = {"reasoning_effort": "medium", "max_tokens": 8192}
     b.apply(r, backend, b.plan(r))
-    assert r[key] == 2048
+    if backend == "vllm":                                       # M18-W1-01b: the engine rejects `key` with HTTP 400 -> never sent
+        assert not set(b.BUDGET_KEYS) & set(r) and r["chat_template_kwargs"]["reasoning_effort"] == "medium"
+    else:
+        assert r[key] == 2048
     off = {"reasoning_effort": "none", "max_tokens": 8192, "reasoning_budget_tokens": 0}
     b.apply(off, backend, b.plan(off))
     assert off["chat_template_kwargs"]["enable_thinking"] is False
@@ -594,3 +600,153 @@ def test_telemetry_fields_usage_client_session(sc, mock):
     assert log["finish_reason"] == "stop" and log["reasoning_chars"] == 10 and log["content_chars"] == 5 and log["tool_calls_count"] == 0
     r2 = sc.chat(req(stream=True, stream_options={"include_usage": True}), "t1")
     assert r2["usage_chunks"] == 1, "client asked for usage: exactly one usage chunk"
+
+
+# ============================================================================================== M18-W1-01b : vllm has no upstream budget
+BUDGET_KEYS = ("thinking_budget_tokens", "reasoning_budget_tokens", "thinking_token_budget")
+FAST = {"model": "llm-local/fast", "messages": [{"role": "user", "content": "hello"}]}
+
+
+def freq(**kw):
+    b = json.loads(json.dumps(FAST)); b.update(kw); return b
+
+
+@pytest.fixture()
+def fast(mock):
+    mock.reset()
+    s = Sidecar(mock, engine="fast")
+    yield s
+    s.stop()
+
+
+def think_chunks(n=200, usage=True, piece="step by step reasoning. ", per=8, tail=("content", "LATE")):
+    """n reasoning chunks of `per` tokens each; usage=True adds vLLM's continuous_usage_stats."""
+    out = [ck({"role": "assistant"})]
+    for i in range(n):
+        u = {"usage": {"prompt_tokens": 10, "completion_tokens": per * (i + 1), "total_tokens": 10 + per * (i + 1)}} if usage else {}
+        out.append(ck({"reasoning_content": f"r{i:04d} " + piece}, **u))
+    out += [ck({tail[0]: tail[1]}), ck({}, "stop")]
+    return out
+
+
+def answer(stream, text="RESCUED"):
+    return (sse_resp([ck({"role": "assistant"}), ck({"content": text}), ck({}, "stop")]) if stream
+            else json_resp(content=text, finish="stop"))
+
+
+@pytest.mark.parametrize("engine", ["fast", "fast-mx"])
+def test_vllm_upstream_never_gets_a_budget_key(mock, engine):
+    mock.reset(); s = Sidecar(mock, engine=engine)
+    try:
+        mock.script("v1", [answer(False)])
+        bodies = [freq(), freq(reasoning_effort="low"), freq(reasoning_effort="medium"), freq(reasoning_effort="xhigh", max_tokens=16384),
+                  freq(thinking_budget_tokens=512), freq(reasoning_budget_tokens=512), freq(thinking_token_budget=512),
+                  freq(thinking_token_budget="512"), dict(freq(thinking_token_budget=512), model="qwen-local"),
+                  freq(reasoning_effort="none"), freq(enable_thinking=False), freq(max_tokens=1000)]
+        for b in bodies:
+            assert s.chat(b, "v1")["status"] == 200
+        sent = [q["json"] for q in mock.chat_requests()]
+        assert len(sent) == len(bodies)
+        for b, j in zip(bodies, sent):
+            assert not set(BUDGET_KEYS) & set(j), (b, j)
+        assert sent[0]["chat_template_kwargs"]["reasoning_effort"] == "low", "llm-local/fast profile default survives"
+        assert sent[2]["chat_template_kwargs"]["reasoning_effort"] == "medium"
+        for j in sent[-3:]:                                     # off -> passed straight through, sidecar does not cap or re-stream
+            assert j["chat_template_kwargs"]["enable_thinking"] is False and j.get("stream") is not True
+    finally:
+        s.stop()
+
+
+def test_q6_still_uses_the_upstream_key(mock):
+    mock.reset(); s = Sidecar(mock, engine="q6")
+    try:
+        mock.script("q", [answer(False)])
+        s.chat(freq(reasoning_effort="low"), "q")
+        j = mock.chat_requests()[-1]["json"]
+        assert j["thinking_budget_tokens"] == 1024 and not j.get("stream") and "stream_options" not in j
+    finally:
+        s.stop()
+
+
+@pytest.mark.parametrize("usage", [True, False])
+@pytest.mark.parametrize("stream", [True, False])
+def test_vllm_over_budget_is_cut_and_rescued(fast, mock, stream, usage):
+    mock.script("cap", [dict(sse_resp(think_chunks(usage=usage)), delay=0.005), answer(stream)])
+    r = fast.chat(freq(stream=stream, thinking_budget_tokens=64), "cap")
+    assert r["status"] == 200 and r["content"] == "RESCUED" and r["finish"] == "stop"
+    assert "r0000" in r["reasoning"] and "r0100" not in r["reasoning"] and "LATE" not in r["raw"].decode()
+    assert len(r["reasoning"]) <= (64 + 16) * 4
+    if usage:
+        assert r["reasoning"].count("step by step") == 8, "cut exactly at 64 tokens (8 per chunk)"
+    first, second = [q["json"] for q in mock.chat_requests()]
+    assert first["stream"] is True and first["stream_options"]["continuous_usage_stats"] is True
+    assert bool(second.get("stream")) is stream and "continuous_usage_stats" not in (second.get("stream_options") or {})
+    for j in (first, second):
+        assert not set(BUDGET_KEYS) & set(j)
+    assert second["chat_template_kwargs"]["enable_thinking"] is False
+    assert len(second["messages"][-1]["content"]) < 1100 and "[SIDECAR_BUDGET_RESCUE]" in second["messages"][-1]["content"]
+    for _ in range(100):
+        if "cap" in mock.aborted: break
+        time.sleep(0.02)
+    assert "cap" in mock.aborted, "the runaway upstream stream must be closed"
+    log = fast.last_log()
+    assert "reasoning_budget_capped" in log["rescue_event"] and "empty_content_rescue" in log["rescue_event"]
+    assert log["think_cap"]["budget"] == 64 and log["think_cap"]["measured_by"] == ("usage" if usage else "estimate")
+    st, b = fast.get("/api/alerts", fast.trace_port)
+    assert "REASONING_EXHAUSTED_CONTENT" in [a["kind"] for a in json.loads(b)["alerts"]]
+    if stream:
+        assert all("usage" not in c or not c.get("choices") for c in r["chunks"]), "per-chunk usage must not leak"
+
+
+@pytest.mark.parametrize("effort", [None, "low", "medium", "xhigh"])
+def test_vllm_effort_levels_and_profile_default_are_capped(fast, mock, effort):
+    mock.script("eff", [sse_resp(think_chunks(n=900, per=8)), answer(False)])
+    kw = {"reasoning_effort": effort} if effort else {}
+    r = fast.chat(freq(max_tokens=16384, **kw), "eff")
+    assert r["content"] == "RESCUED"
+    assert fast.last_log()["think_cap"]["budget"] == {None: 1024, "low": 1024, "medium": 2048, "xhigh": 6144}[effort]
+
+
+@pytest.mark.parametrize("stream", [True, False])
+def test_vllm_under_budget_is_untouched(fast, mock, stream):
+    chunks = think_chunks(n=4, tail=("content", "PLAIN ANSWER"))
+    chunks.append({"id": "cmpl-1", "object": "chat.completion.chunk", "choices": [], "usage": {"prompt_tokens": 10, "completion_tokens": 40, "total_tokens": 50}})
+    mock.script("u", [sse_resp(chunks)])
+    r = fast.chat(freq(stream=stream, reasoning_effort="low"), "u")
+    assert r["status"] == 200 and r["content"] == "PLAIN ANSWER" and r["finish"] == "stop" and r["reasoning"].count("step") == 8
+    assert len(mock.chat_requests()) == 1 and not fast.last_log().get("rescue_event")
+    if not stream:
+        assert r["json"]["object"] == "chat.completion" and r["json"]["usage"]["completion_tokens"] == 40
+
+
+def test_vllm_nonstream_tool_call_through_internal_stream(fast, mock):
+    mock.script("tc", [sse_resp(GOOD_CALL)])
+    r = fast.chat(freq(tools=TOOLS, reasoning_effort="low"), "tc")
+    assert r["finish"] == "tool_calls" and r["json"]["choices"][0]["message"]["content"] is None
+    assert json.loads(r["tool_calls"][0]["arguments"]) == {"path": "a.py", "content": "x"}
+
+
+@pytest.mark.parametrize("stream", [True, False])
+def test_vllm_content_already_started_is_never_cut(fast, mock, stream):
+    chunks = [ck({"role": "assistant"}), ck({"reasoning_content": "hmm"}), ck({"content": "A"})]
+    chunks += [ck({"content": "x" * 40}, usage={"completion_tokens": 100 * (i + 1)}) for i in range(20)] + [ck({}, "stop")]
+    mock.script("long", [sse_resp(chunks)])
+    r = fast.chat(freq(stream=stream, thinking_budget_tokens=64), "long")
+    assert r["content"] == "A" + "x" * 800 and len(mock.chat_requests()) == 1
+
+
+@pytest.mark.parametrize("second", ["empty", "http500"])
+@pytest.mark.parametrize("stream", [True, False])
+def test_vllm_failed_rescue_still_answers(fast, mock, stream, second):
+    bad = (answer(stream, "") if second == "empty" else {"kind": "status", "status": 500, "body": {"error": {"message": "boom"}}})
+    mock.script("f", [sse_resp(think_chunks()), bad])
+    r = fast.chat(freq(stream=stream, thinking_budget_tokens=64), "f")
+    assert r["status"] == 200 and r["content"].startswith("[sidecar]") and r["finish"] == "stop"
+    assert len(mock.chat_requests()) == 2
+
+
+def test_vllm_cap_after_tool_retry_still_rescues(fast, mock):
+    mock.script("tr", [sse_resp(case3_stream()), sse_resp(think_chunks(n=300)), answer(True)])
+    r = fast.chat(freq(stream=True, tools=TOOLS, reasoning_effort="medium", max_tokens=8192), "tr")
+    assert r["status"] == 200 and r["content"] == "RESCUED" and len(mock.chat_requests()) == 3
+    assert fast.last_log()["think_cap"]["budget"] == 1024
